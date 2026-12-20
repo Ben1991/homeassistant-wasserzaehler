@@ -17,7 +17,7 @@ R2 = 10 kΩ / 0,25 W von PC817 Pin 4 an 3V3. Bei 3,3 V beträgt der Pull-up-Stro
 
 R3 = 1 kΩ / 0,25 W zwischen PC817-Kollektor (Messpunkt mit R2) und GPIO4. Bei versehentlich HIGH geschaltetem GPIO und leitendem Optokoppler begrenzt R3 den Konfliktstrom auf ca. 3,3 mA; er ist kein 12-V-Überspannungsschutz. Der interne Pull-up ist deaktiviert, daher entfällt dessen zusätzlicher Strom. GPIO4 unter Last nachmessen: LOW ≤ 0,6 V, HIGH nahe 3,3 V und ≥ 2,8 V, nicht über 3V3.
 
-Nur der PC817-Ausgang über R3 hängt am GPIO. Kein Spannungsteiler und kein direkter NPN-Anschluss werden hier unterstützt. Die 5-V-Versorgung wird parallel verteilt; 12 V dürfen nicht am ESP32 anliegen. Ein nicht isolierter Wandler verbindet üblicherweise die Minusanschlüsse; dadurch ist die Gesamtanlage nicht galvanisch isoliert.
+Nur der PC817-Ausgang über R3 hängt am GPIO. Kein Spannungsteiler und kein direkter NPN-Anschluss werden hier unterstützt. Das ESP32-Board wird über USB-C mit 5 V versorgt. Seine 5V- und GND-Pins speisen den Step-up-Wandler. Dadurch besteht eine gemeinsame Masse und die Gesamtanlage ist nicht galvanisch isoliert. 12 V dürfen nicht am ESP32 anliegen. Die USB-C-Versorgung muss für Board und Sensor-Wandler ausreichend dimensioniert sein.
 
 ## Freigabecheckliste (noch offen)
 
