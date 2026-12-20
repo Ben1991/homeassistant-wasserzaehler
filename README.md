@@ -52,7 +52,7 @@ Die voreingestellte Impulsgröße von **1 Liter pro Impuls** ist eine Annahme. K
 | [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Prüfe Eingang, Ausgang, Polarität und Belastbarkeit. |
 | [PC817 DIP-4](https://www.amazon.de/s?k=PC817+DIP4&tag=bema19910e-21) | Einzelbauteil mit vier Pins, kein beliebiges Modul. Pinbelegung anhand des Herstellerdatenblatts prüfen. |
 | [Widerstände 1,5 kΩ, 10 kΩ und 1 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Je einer, mindestens 0,25 W: R1 = 1,5 kΩ (LED), R2 = 10 kΩ (Pull-up), R3 = 1 kΩ (Serienwiderstand zum GPIO). R1 = 2,2 kΩ ist nach erfolgreicher Prüfung als Alternative möglich. |
-| [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel](https://www.amazon.de/s?k=USB-C+Datenkabel&tag=bema19910e-21), [5-V-Netzteil](https://www.amazon.de/s?k=USB+Netzteil+5V&tag=bema19910e-21) | Verwende eine ausreichend belastbare, sicher netzgetrennte 5-V-Versorgung (z. B. 2 A) und ein USB-Datenkabel. Für den Ersttest eine geeignete strombegrenzte Versorgung. |
+| [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel und 5-V-USB-C-Netzteil](https://www.amazon.de/s?k=USB-C+Netzteil+5V&tag=bema19910e-21), [separate 5-V-Quelle für den Wandler](https://www.amazon.de/s?k=5V+Netzteil+2A&tag=bema19910e-21) | Das Board wird im Betrieb ausschließlich über USB-C versorgt. Der Step-up-Wandler erhält seine eigene 5-V-Versorgung. Beide Quellen sicher netzgetrennt; für den Ersttest am Wandler eine strombegrenzte Versorgung. Das USB-C-Datenkabel wird zum Flashen verwendet. |
 | [Multimeter](https://www.amazon.de/s?k=Multimeter+Gleichspannung&tag=bema19910e-21), [Lötzubehör](https://www.amazon.de/s?k=L%C3%B6tstation+Elektronik&tag=bema19910e-21), [Schrumpfschlauch](https://www.amazon.de/s?k=Schrumpfschlauch+Sortiment&tag=bema19910e-21) | Multimeter für DC-Spannung, Widerstand und Durchgang; Lötwerkzeug und Schrumpfschlauch zum Verbinden und Isolieren. Außerdem eine geeignete Lötunterlage. |
 | [Kunststoffgehäuse](https://www.amazon.de/s?k=Kunststoff+Elektronikgeh%C3%A4use&tag=bema19910e-21), [Montageband](https://www.amazon.de/s?k=abnehmbares+doppelseitiges+Montageband&tag=bema19910e-21) | Halterung und Gehäuse müssen für den Aufstellort geeignet sein. |
 
@@ -104,14 +104,14 @@ COM5 ist nur ein Beispiel: Ziehe den ESP32 kurz ab und stecke ihn wieder an, um 
 
 ### Was machen die Bauteile?
 
-- Das **5-V-Netzteil** versorgt den ESP32 und den Step-up-Wandler parallel.
+- Das **ESP32-Board** wird im Betrieb über ein eigenes **5-V-USB-C-Netzteil** versorgt. Der **Step-up-Wandler** hat eine getrennte 5-V-Versorgung. Es gibt keine verdrahtete Verbindung vom Wandler-Netzteil zum 5V- oder GND-Pin des ESP32. Der PC817 überträgt das Sensorsignal optisch zur ESP32-Seite.
 - Der **Wandler** erhöht 5 V auf 12 V für den Sensor. Die 12 V dürfen niemals an einen ESP32-Anschluss gelangen. Verwende diese Schaltung nur mit 12 V, nicht mit 24 oder 30 V.
 - Der **PC817** überträgt das Sensorsignal mittels Licht auf die 3,3-V-Signalseite des ESP32.
 - **R1 = 1,5 kΩ** begrenzt den LED-Strom im PC817. **R2 = 10 kΩ** zieht das Signal auf 3,3 V, wenn kein Metall erkannt wird (Pull-up). **R3 = 1 kΩ** begrenzt den Strom bei versehentlich als Ausgang konfiguriertem GPIO4; er schützt nicht zuverlässig gegen 12 V. R1 = 2,2 kΩ ist nur nach vollständiger erfolgreicher Prüfung eine Alternative.
 
 Ein Pull-up ist ein Widerstand, der einen Signaleingang auf einen klaren Ruhepegel zieht. Ohne ihn wäre das GPIO-Signal bei offenem Sensor-Ausgang elektrisch „in der Luft“ und könnte zufällig zwischen 0 und 1 wechseln. Hier hält **R2 den Eingang auf 3,3 V**, solange der PC817-Ausgang nicht durchschaltet. Erkennt der Sensor Metall, schaltet der PC817 das Signal gegen GND und GPIO4 liest LOW. R2 begrenzt dabei den Strom auf ungefähr 0,33 mA. Der ESP32-interne Pull-up ist in der Firmware absichtlich ausgeschaltet, weil R2 diese Aufgabe extern und nachvollziehbar übernimmt. **R2 muss daher eingebaut und korrekt mit 3V3 verbunden sein.**
 
-GND ist der elektrische Bezugspunkt (Minus). Bei einem nicht isolierten Wandler können beide Minusanschlüsse zusammenhängen. Das überbrückt den Wandler nicht, bedeutet aber, dass die gesamte Schaltung nicht galvanisch getrennt ist.
+GND ist der elektrische Bezugspunkt (Minus). ESP32-GND ist nur mit PC817-Pin 3 auf der Ausgangsseite verbunden. Die Minusleitung der Wandler-/Sensorversorgung bleibt auf der Sensorseite. So bleibt die Signalübertragung über den PC817 galvanisch getrennt. Verbinde die beiden Versorgungs-Minusse nicht miteinander.
 
 ![Anschluss- und Messplan mit M1–M11](docs/messplan-wasserzaehler.svg)
 
@@ -121,26 +121,24 @@ M1–M11 sind Messstellen, keine zusätzlichen Bauteile. Die Grafik zeigt Verbin
 
 ### 4.1 Erst nur den Wandler anschließen und prüfen
 
-1. Netzteil und USB abziehen. Miss die drei losen Widerstände nach [Prüfung A5–A7](docs/messanleitung.md#2-stufe-a--stromlos-prüfen). 220 Ω (220E) ist nicht 2,2 kΩ.
-2. Verbinde den 5-V-Pluspol der noch abgezogenen Versorgung mit Wandler IN+, Minus mit IN−.
+1. Beide 5-V-Versorgungen und USB-C abziehen. Miss die drei losen Widerstände nach [Prüfung A5–A7](docs/messanleitung.md#2-stufe-a--stromlos-prüfen). 220 Ω (220E) ist nicht 2,2 kΩ.
+2. Verbinde ausschließlich die 5-V-Quelle des Wandlers mit Wandler IN+ und IN−. Das ESP32-Board bleibt über USB-C und alle anderen Bauteile bleiben getrennt.
 3. Sensor, PC817 und ESP32 bleiben getrennt. Prüfe den Wandler zunächst stromlos (A1, A2, A14, A15).
 4. Schalte nur die strombegrenzte Versorgung des Wandlers ein und miss gemäß [Stufe B](docs/messanleitung.md#3-stufe-b--wandler-allein-einschalten): Eingang ca. 5 V (M2 schwarz, M1 rot), Ausgang ca. 12 V (M4 schwarz, M3 rot).
-5. Bei einstellbarem Wandler nach Herstelleranleitung 12,0 V einstellen und nachmessen. Bei falscher Spannung ausschalten. Erst bei richtigen Werten Netzteil wieder abziehen.
+5. Bei einstellbarem Wandler nach Herstelleranleitung 12,0 V einstellen und nachmessen. Bei falscher Spannung ausschalten. Danach die Wandler-Versorgung abziehen.
 
 ### 4.2 Sensor, PC817 und ESP32 verdrahten
 
-Stromversorgung bleibt abgezogen. Stelle die folgenden Verbindungen nacheinander her. GND und 5V des ESP32 werden von denselben 5-V-Versorgungspolen wie der Wandlereingang gespeist, nicht vom 12-V-Ausgang.
+Alle Versorgungen bleiben abgezogen. Stelle die folgenden Verbindungen nacheinander her. Das ESP32-Board bekommt später 5 V über USB-C. Es werden keine Drähte an ESP32-5V oder ESP32-GND zur Versorgung angeschlossen. Die Wandler-/Sensorversorgung bleibt elektrisch getrennt von der ESP32-Versorgung.
 
 | Schritt | Von | Nach |
 |---|---|---|
-| 1 | Versorgung +5 V | ESP32 5V (nur für ein Board mit vorgesehenem 5-V-Eingang) |
-| 2 | Versorgung Minus | ESP32 GND |
 | 3 | Sensor Braun | Wandler OUT+ (12 V) |
 | 4 | Sensor Blau | Wandler OUT− |
 | 5 | Wandler OUT+ | Ein Ende von R1 (1,5 kΩ) |
 | 6 | Anderes Ende von R1 | PC817 Pin 1 |
 | 7 | Sensor Schwarz | PC817 Pin 2 |
-| 8 | PC817 Pin 3 | ESP32 GND |
+| 8 | PC817 Pin 3 | ESP32 GND (Signalmasse, keine Versorgungsleitung) |
 | 9 | PC817 Pin 4 (M8) | Ein Ende von R2 (10 kΩ) |
 | 10 | Anderes Ende von R2 | ESP32 3V3 |
 | 11 | PC817 Pin 4 (M8) | Ein Ende von R3 (1 kΩ) |
@@ -151,18 +149,18 @@ Widerstände haben keine Polung. Kontrolliere jede Verbindung. Keine losen Dräh
 ### 4.3 Gesamten Aufbau prüfen – GPIO4 bleibt frei
 
 1. Führe stromlos erneut [Stufe A](docs/messanleitung.md#2-stufe-a--stromlos-prüfen) für alle jetzt verbundenen Teile aus (Widerstände nur einzeln messen, falls noch nicht geprüft).
-2. Schalte die strombegrenzte Versorgung ein; USB bleibt abgezogen. Führe die [Messungen C1–C6](docs/messanleitung.md#4-stufe-c--vollständiger-aufbau-ohne-gpio4-verbindung) aus. Die Spannung am ESP32 muss korrekt sein und am Messpunkt M8 zwischen ca. 3,3 V (kein Metall) und höchstens 0,5 V (Metall erkannt) wechseln.
+2. Versorge das ESP32-Board über sein USB-C-Netzteil und den Wandler über dessen getrennte strombegrenzte 5-V-Quelle. Kein USB-Datenkabel am PC anschließen. Führe die [Messungen C1–C6](docs/messanleitung.md#4-stufe-c--vollständiger-aufbau-ohne-gpio4-verbindung) aus. Am Messpunkt M8 muss das Signal zwischen ca. 3,3 V (kein Metall) und höchstens 0,5 V (Metall erkannt) wechseln.
 3. **Nicht weiterbauen, wenn auch nur eine Messung abweicht.** Strom trennen und fachkundig prüfen lassen. Die LED am Sensor allein reicht nicht aus.
 
 ### 4.4 GPIO4 zuletzt verbinden
 
-Nur wenn A–C vollständig bestanden wurden: Versorgung entfernen, das freie Ende von R3 an GPIO4 (M9) anschließen. Der ESP32 wurde bereits in Schritt 3 geflasht. Schalte die 5-V-Versorgung ein und führe die [Messungen D1–D3](docs/messanleitung.md#5-stufe-d--gpio4-verbinden-und-prüfen) aus. Bei einem falschen Wert sofort ausschalten.
+Nur wenn A–C vollständig bestanden wurden: Versorgung entfernen, das freie Ende von R3 an GPIO4 (M9) anschließen. Der ESP32 wurde bereits in Schritt 3 geflasht. Schalte beide getrennten Versorgungen ein: das USB-C-Netzteil für den ESP32 und die 5-V-Quelle für den Wandler. Führe die [Messungen D1–D3](docs/messanleitung.md#5-stufe-d--gpio4-verbinden-und-prüfen) aus. Bei einem falschen Wert sofort ausschalten.
 
 **Zwischenziel:** Alle statischen Messwerte stimmen. Das ist noch keine Freigabe für den Dauerbetrieb. Für Einschaltspitzen, Impulsform und weitere Prüfungen ist die [Hardwareprüfliste](docs/hardware-pruefung.md) maßgeblich; insbesondere reicht ein Multimeter dafür nicht. Lass diese Prüfungen fachkundig durchführen. Erst nach fachkundiger Prüfung der elektrischen Sicherheit auf der Werkbank, des Kurzschluss-/Überstromschutzes, des Gehäuses, der Zugentlastung und der Temperatur kommt eine Montage am Zähler infrage. Die Prüfung des Impulsfaktors folgt am montierten Zähler.
 
 ## 5. Home Assistant verbinden und Impulse testen
 
-Nach erfolgreicher elektrischer Prüfung kannst du den Leser auf der Werkbank mit Home Assistant verbinden. USB und externe 5-V-Versorgung niemals gleichzeitig anschließen.
+Nach erfolgreicher elektrischer Prüfung kannst du den Leser auf der Werkbank mit Home Assistant verbinden. Im Betrieb bleibt das Board am USB-C-Netzteil und der Wandler an seiner getrennten 5-V-Quelle. Verbinde die Wandler-Versorgung niemals mit ESP32-5V oder ESP32-GND.
 
 1. Öffne **Einstellungen → Geräte & Dienste**. Nimm das automatisch gefundene ESPHome-Gerät an oder füge die ESPHome-Integration manuell hinzu.
 2. Trage bei Bedarf die IP-Adresse aus Schritt 3 und den API-Schlüssel aus deiner `secrets.yaml` ein (nicht das OTA-Passwort).
@@ -216,13 +214,13 @@ Zur Offline-Erkennung und für Push-Nachrichten findest du fertige Vorlagen im O
 
 ## Updates und Fehlerbehebung
 
-Für ein Update sichere zuerst den Zählerstand, die Periodenwerte, den bisherigen Pulsfaktor und deine Einstellungen. Übernimm deine lokalen Secrets. Der Leser bleibt an seiner vorgesehenen 5-V-Versorgung; USB nicht zusätzlich anschließen. Wähle im ESPHome Device Builder **Install → Wirelessly** oder führe unter Windows im Projektordner folgenden Befehl aus (IP durch die Adresse deines Lesers ersetzen):
+Für ein Update sichere zuerst den Zählerstand, die Periodenwerte, den bisherigen Pulsfaktor und deine Einstellungen. Übernimm deine lokalen Secrets. Das Board bleibt über sein USB-C-Netzteil versorgt. Updates erfolgen drahtlos per OTA. Währenddessen kein USB-Datenkabel am PC anschließen. Die separate 5-V-Versorgung des Wandlers bleibt ausschließlich am Wandler. Wähle im ESPHome Device Builder **Install → Wirelessly** oder führe unter Windows im Projektordner folgenden Befehl aus (IP durch die Adresse deines Lesers ersetzen):
 
 ```powershell
 py -3.12 -m esphome run wasserzaehler.yaml --device 192.168.1.123
 ```
 
-Für ein erneutes USB-Flashen muss der ESP32 zuvor vollständig vom Aufbau getrennt werden. Die erste Installation aus der USB-Testfirmware muss per USB erfolgen, da diese kein WLAN enthält. Kontrolliere anschließend den Zählerstand und die Impulse.
+Für ein erneutes USB-Flashen USB-C-Netzteil vom Board abziehen und den ESP32 vollständig vom übrigen Aufbau trennen. Dann das USB-Datenkabel am PC anschließen. Die erste Installation aus der USB-Testfirmware muss per USB erfolgen, da diese kein WLAN enthält. Kontrolliere anschließend den Zählerstand und die Impulse.
 
 | Problem | Prüfen |
 |---|---|
