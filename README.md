@@ -17,7 +17,7 @@ Mit einem kleinen ESP32 und einem induktiven Sensor kannst du einen geeigneten a
 5. [Am Zähler montieren und kalibrieren](#6-am-wasserzähler-montieren-und-kalibrieren).
 6. [Tarife und Energiedashboard einrichten](#7-tarife-und-energiedashboard-einrichten).
 
-Die [Entitätenreferenz](docs/entitaeten.md) erklärt jede einzelne Home-Assistant-Entity mit Bedeutung, Einheit und Typ, Konfiguration bzw. Änderbarkeit und den Beziehungen zu anderen Messwerten, Einstellungen und Warnungen.
+Die [Entitätenreferenz](docs/entitaeten.md) erklärt jede einzelne Home-Assistant-Entity mit Bedeutung, Einheit und Typ, den Beziehungen zu anderen Messwerten, Einstellungen und Warnungen sowie den konkreten Eingabebereichen, Schrittweiten und Startwerten der Regler.
 
 ## Was bringt mir das?
 
