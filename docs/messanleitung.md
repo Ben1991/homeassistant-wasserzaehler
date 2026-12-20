@@ -1,10 +1,10 @@
 # Messanleitung – Wasserzähler mit PC817
 
-**Noch keine praktische Hardwarefreigabe.** Diese Anleitung ist für einen ESP32-C3 Super Mini, einen 5→12-V-Step-up-Wandler, einen Heschen NPN-NO-Sensor und einen einzelnen PC817 DIP-4 gedacht. Sie gilt nicht unverändert für Optokopplermodule. Verwende kein zuvor überhitztes Board.
+**Noch keine praktische Hardwarefreigabe.** Diese Anleitung ist für einen ESP32-C3 Super Mini mit eigener 5-V-USB-C-Versorgung, einen separat versorgten 5→12-V-Step-up-Wandler, einen Heschen NPN-NO-Sensor und einen einzelnen PC817 DIP-4 gedacht. Die beiden 5-V-Versorgungen bleiben elektrisch getrennt. Sie gilt nicht unverändert für Optokopplermodule. Verwende kein zuvor überhitztes Board.
 
 ![Anschlussplan mit den Messpunkten M1 bis M11](messplan-wasserzaehler.svg)
 
-Die violetten Markierungen zeigen die Stellen, an denen die Messspitzen angesetzt werden. Sie sind keine Bauteile oder zusätzlichen Verbindungen. M8 liegt **vor** R3 (PC817 Pin 4), M9 **nach** R3 (GPIO4). M6 bezeichnet in beiden Positionen den GND-Anschluss desselben ESP32. Die Zeichnung ist ein Anschlussplan, keine maßstabsgetreue Platinenabbildung: Aufdrucke und Datenblätter der tatsächlichen Teile prüfen.
+Die violetten Markierungen zeigen die Stellen, an denen die Messspitzen angesetzt werden. Sie sind keine Bauteile oder zusätzlichen Verbindungen. M8 liegt **vor** R3 (PC817 Pin 4), M9 **nach** R3 (GPIO4). M6 bezeichnet in beiden Positionen den GND-Anschluss desselben ESP32. Der ESP32 wird über USB-C versorgt. Es gibt keine verdrahtete Verbindung vom Step-up-Eingang zum ESP32-5V-Pin oder ESP32-GND. Die Zeichnung ist ein Anschlussplan, keine maßstabsgetreue Platinenabbildung: Aufdrucke und Datenblätter der tatsächlichen Teile prüfen.
 
 ## Wann kommt welche Messung?
 
@@ -13,11 +13,11 @@ Arbeite die [Aufbauanleitung](../README.md#4-aufbau-und-messungen) in dieser Rei
 | Wann? | Messungen | Was ist angeschlossen? |
 |---|---|---|
 | Vor dem Löten | A5–A7 | Nur die einzelnen Widerstände, keine Versorgung |
-| Wandler angeschlossen, noch ohne Strom | A1, A2, A14, A15 | Nur Wandler an der abgezogenen 5-V-Versorgungsleitung |
-| Wandler einschalten | B1, B2 | Nur Wandler an strombegrenzter 5-V-Versorgung |
-| Alles außer GPIO4 verdrahtet, wieder ohne Strom | A1–A4, A8–A16 (A5–A7 nur falls noch nicht geprüft) | Gesamter Aufbau, freies R3-Ende isoliert, Netzteil und USB abgezogen |
-| Aufbau unter Spannung, GPIO4 noch frei | C1–C6 | Gesamter Aufbau an 5 V, R3-Ende nicht an GPIO4 |
-| Nach bestandener Stufe C: stromlos R3 an GPIO4 anschließen | D1–D3 nach erneutem Einschalten | Gesamter Aufbau, kein USB |
+| Wandler angeschlossen, noch ohne Strom | A1, A2, A14, A15 | Nur Wandler an der abgezogenen eigenen 5-V-Versorgungsleitung |
+| Wandler einschalten | B1, B2 | Nur Wandler an strombegrenzter 5-V-Versorgung; USB-C am ESP32 abgezogen |
+| Alles außer GPIO4 verdrahtet, wieder ohne Strom | A1–A4, A8–A16 (A5–A7 nur falls noch nicht geprüft) | Gesamter Aufbau, freies R3-Ende isoliert, beide Versorgungen und USB abgezogen |
+| Aufbau unter Spannung, GPIO4 noch frei | C1–C6 | ESP32 über USB-C-Netzteil und Wandler über separate 5-V-Quelle, kein PC-USB |
+| Nach bestandener Stufe C: stromlos R3 an GPIO4 anschließen | D1–D3 nach erneutem Einschalten | Beide getrennten Versorgungen aktiv, kein PC-USB |
 
 Achte bei jedem Wechsel der Verdrahtung darauf, dass wirklich alle Stromquellen getrennt sind. Bei unklaren oder falsch gemessenen Werten nicht zur nächsten Stufe wechseln.
 
@@ -31,7 +31,7 @@ Achte bei jedem Wechsel der Verdrahtung darauf, dass wirklich alle Stromquellen 
 
 ## 2. Stufe A – stromlos prüfen
 
-Netzteil und USB abziehen, Entladung abwarten. Die folgenden Tabellen gelten jeweils für die bereits aufgebauten Teilstücke (siehe Ablauf oben). Nicht angeschlossene Teile bleiben getrennt. Prüfe vor Widerstand/Durchgang die Spannungsfreiheit der tatsächlich angeschlossenen Stromkreise. Bei Restspannung weiter warten; Kondensatoren nicht kurzschließen.
+USB-C-Netzteil des ESP32 und die 5-V-Quelle des Wandlers abziehen, Entladung abwarten. Die folgenden Tabellen gelten jeweils für die bereits aufgebauten Teilstücke (siehe Ablauf oben). Nicht angeschlossene Teile bleiben getrennt. Prüfe vor Widerstand/Durchgang die Spannungsfreiheit der tatsächlich angeschlossenen Stromkreise. Bei Restspannung weiter warten; Kondensatoren nicht kurzschließen.
 
 | Messung | Multimeter | Schwarze Spitze | Rote Spitze | Sollwert / Kontrolle |
 |---|---|---|---|---|
@@ -49,8 +49,10 @@ Die Bezeichnungen links/rechts/oben/unten beziehen sich auf die Grafik; Widerst�
 
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
-| A8 | Durchgang | M1 | M5 | Durchgang der 5-V-Verteilung |
-| A9 | Durchgang | M2 | M6 | Durchgang der GND-Verteilung |
+| A8 | Durchgang | 5-V-Quellen-Plus am Wandlerkabel | M1 Wandler IN+ | Durchgang der Wandler-Zuleitung |
+| A9 | Durchgang | 5-V-Quellen-Minus am Wandlerkabel | M2 Wandler IN− | Durchgang der Wandler-Zuleitung |
+
+A8 und A9 prüfen nur die Leitung von der separaten 5-V-Quelle zum Wandler. Zwischen dieser Quelle und ESP32-5V/GND darf kein Durchgang bestehen.
 | A10 | Durchgang | M3 | M10 | Durchgang der braunen Leitung |
 | A11 | Durchgang | M4 | M11 | Durchgang der blauen Leitung |
 | A12 | Durchgang | M6 | PC817 Pin 3 | Durchgang |
@@ -74,11 +76,11 @@ Bei negativem oder falschem Wert ausschalten, Polung und Wandler prüfen. Bei ei
 
 ## 4. Stufe C – vollständiger Aufbau ohne GPIO4-Verbindung
 
-Strombegrenzte Versorgung einschalten, USB bleibt getrennt. Beide Versorgungs- und Signalspannungen unter Last prüfen. Mit einem Stahlstück vor der blauen Sensorfläche testen; die Messspitzen bleiben dabei unverändert.
+Die separate strombegrenzte 5-V-Quelle des Wandlers und das 5-V-USB-C-Netzteil des ESP32 einschalten. Kein USB-Datenkabel am PC anschließen. Beide Versorgungsspannungen und die Signalspannung unter Last prüfen. Mit einem Stahlstück vor der blauen Sensorfläche testen; die Messspitzen bleiben dabei unverändert.
 
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
-| C1 | V⎓, 20 V | M6 ESP-GND | M5 ESP-5V | +4,75 bis +5,25 V |
+| C1 | V⎓, 20 V | M6 ESP-GND | M5 ESP-5V | +4,75 bis +5,25 V über USB-C |
 | C2 | V⎓, 20 V | M11 Sensor Blau | M10 Sensor Braun | +11,5 bis +12,5 V |
 | C3 | V⎓, 20 V | M6 ESP-GND | M7 ESP-3V3 | +3,15 bis +3,45 V; tatsächlichen Wert notieren |
 | C4 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Ohne Metall: mindestens 2,8 V, höchstens gemessene 3V3-Spannung (Messgerätetoleranz beachten) |
@@ -89,7 +91,7 @@ Strombegrenzte Versorgung einschalten, USB bleibt getrennt. Beide Versorgungs- u
 
 ## 5. Stufe D – GPIO4 verbinden und prüfen
 
-Erst A–C vollständig bestehen. Die Firmware sollte bereits nach [Schritt 3 der README](../README.md#3-firmware-installieren-noch-ohne-sensor) installiert sein. Falls nicht, zuerst alle Stromquellen abziehen, ESP32 vollständig vom übrigen Aufbau trennen, separat per USB flashen und USB wieder abziehen. Danach den ESP32 stromlos wieder wie im Plan anschließen und die Prüfungen A und C wiederholen. Schalte aus, ziehe die Versorgung ab und verbinde das freie Ende von R3 mit GPIO4 (M9). Schalte mit der vorgesehenen 5-V-Versorgung wieder ein.
+Erst A–C vollständig bestehen. Die Firmware sollte bereits nach [Schritt 3 der README](../README.md#3-firmware-installieren-noch-ohne-sensor) installiert sein. Falls nicht, zuerst beide Netzteile abziehen und den ESP32 vollständig vom übrigen Aufbau trennen. Per USB-Datenkabel am PC flashen, dann das Kabel wieder abziehen. Danach den ESP32 stromlos wieder wie im Plan anschließen und die Prüfungen A und C wiederholen. Schalte beide Versorgungen aus und ziehe sie ab. Verbinde das freie Ende von R3 mit GPIO4 (M9). Schalte danach das USB-C-Netzteil des ESP32 und die separate 5-V-Quelle des Wandlers wieder ein.
 
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
@@ -97,7 +99,7 @@ Erst A–C vollständig bestehen. Die Firmware sollte bereits nach [Schritt 3 de
 | D2 | V⎓, 20 V | M6 ESP-GND | M9 GPIO4 | Mit Metall: 0 bis 0,6 V |
 | D3 | V⎓, 20 V | M6 ESP-GND | M9 GPIO4 | Metall weg: wie D1; D2/D3 fünfmal wiederholen |
 
-Bei Abweichung ausschalten. Erst nach bestandener D1–D3 den Impulszähler in [Home Assistant](../README.md#5-home-assistant-verbinden-und-impulse-testen) prüfen: fünf getrennte Annäherungen ergeben fünf zusätzliche Impulse, Stillstand darf keinen weiteren Impuls ergeben. USB und externe Versorgung niemals parallel anschließen.
+Bei Abweichung beide Versorgungen ausschalten. Erst nach bestandener D1–D3 den Impulszähler in [Home Assistant](../README.md#5-home-assistant-verbinden-und-impulse-testen) prüfen: fünf getrennte Annäherungen ergeben fünf zusätzliche Impulse, Stillstand darf keinen weiteren Impuls ergeben. Das Wandler-Netzteil bleibt ausschließlich am Wandler. Es darf keine Verbindung von dort zu ESP32-5V oder ESP32-GND geben.
 
 ## 6. Was tun, wenn eine Messung nicht passt?
 
