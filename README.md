@@ -195,7 +195,7 @@ Alternativ kannst du die Logs drahtlos ansehen. Das spätere Energiedashboard wi
 | Wasser Abschlag pro Monat | Betrag einer normalen Abschlagszahlung; 0 deaktiviert Budgetwarnungen. |
 | Wasser Tarif konfiguriert | Einschalten, nachdem du die Preise geprüft hast. Bis dahin bleiben die Kostensensoren unbekannt. |
 | Wasser Tages-/Monats-/Jahresverbrauch einstellen | Optional: historische Werte, falls du sie zuverlässig kennst. |
-| Wasser Abrechnungsbeginn / Wasser Zählerstand Abrechnungsbeginn | Beginn (JJJJ-MM-TT) und damaliger Zählerstand laut Rechnung. |
+| Wasser Abrechnungsbeginn Datum / Wasser Zählerstand Abrechnungsbeginn | Datum im Kalender auswählen und damaligen Zählerstand laut Rechnung angeben. |
 | Wasser Abschläge pro Abrechnungsjahr | Anzahl der Abschlagszahlungen laut Vertrag. |
 | Wasser bisher gezahlte Abschläge einstellen / Wasser Anzahl bereits gezahlter Abschläge | Tatsächlich geleistete Zahlungen manuell nachführen. |
 | Wasser Referenz Jahresverbrauch | Erwartete m³ aus der letzten Jahresabrechnung, bis genug eigene Messdaten vorliegen. |
@@ -235,6 +235,14 @@ Für ein erneutes USB-Flashen muss der ESP32 zuvor vollständig vom Aufbau getre
 | Letzte Änderung vor Stunden | Bei Stillstand ist das normal. Prüfe den Heartbeat. |
 
 Bei Stromausfall gehen nicht erfasste Impulse verloren, und bei einem unerwarteten Reset können noch nicht gespeicherte Impulse verloren gehen. Unbekannte Zeitperioden werden nicht nachträglich geraten. Die Kosten sind geschätzt und keine Abrechnung. Abweichende Abwassergebühren, Gartenwasser, Tarifwechsel und Rückfluss werden nicht automatisch berücksichtigt. Prüfe den echten Zählerstand regelmäßig.
+
+
+### Hinweise zum Update auf den neuen Entwicklungsstand
+
+- **Abrechnungsbeginn Datum** ist jetzt ein echtes Datumsauswahlfeld (Home Assistant ab 2024.4). Der bisherige gespeicherte Textwert wird intern weiterverwendet; ein gültiges Datum erscheint automatisch im neuen Feld. Die frühere Textentität wird nicht mehr von der Firmware angeboten. Prüfe das Datum nach OTA und passe Automationen, die das alte Texteingabefeld verwenden, an die neue `date`-Entität an. Die alte Entität kann in Home Assistant als nicht verfügbar verbleiben. Das Datum darf zwischen 2000 und 2099 liegen; ein ungültiges oder abgelaufenes Datum ergibt keine aktuelle Vertragsabrechnung. Mit Startzählerstand −1 lässt sich die Abrechnung deaktivieren.
+- Monatliche und tägliche Grundkosten wachsen entsprechend dem bereits vergangenen Kalenderzeitraum; der Vormonat enthält den vollen Monatsgrundpreis. Budgetwarnungen beziehen sich auf die bisher angefallenen Kosten, nicht auf den gesamten zukünftigen Monatsgrundpreis.
+- Impulse ohne sichere Kalenderzuordnung werden nur im Gesamtzähler und im Diagnosewert **Wasser ohne gültige Uhrzeit erfasst** gezählt. Sie werden bei Zeitsynchronisation nicht nachträglich einem Tag zugeschlagen. Der Diagnosewert ist kumulativ, keine zusätzliche Verbrauchsmenge. Prüfe und korrigiere bei Bedarf bekannte Periodenmengen manuell.
+- Die bisherigen Namen und IDs der übrigen Entitäten bleiben für vorhandene Dashboards und Automationen erhalten. Mit der [Anleitung zu Anzeigenamen](docs/anzeigenamen.md) kannst du die verständlicheren Namen in Home Assistant übernehmen.
 
 ## Häufige Fragen
 
