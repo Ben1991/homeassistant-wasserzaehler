@@ -22,7 +22,7 @@ Development project: the old USB test firmware counted NPN sensor transitions on
 - [Related gas meter project](https://github.com/Ben1991/homeassistant-gaszaehler)
 - [Releases](https://github.com/Ben1991/homeassistant-wasserzaehler/releases)
 
-- [HA display names without entity ID changes](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/anzeigenamen.md)
+- [HA sensor names and migration](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/anzeigenamen.md)
 
 ## Search terminology
 
