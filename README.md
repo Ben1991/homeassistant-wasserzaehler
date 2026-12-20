@@ -65,7 +65,7 @@ Alle Verbindungen nur bei ausgeschaltetem Netzteil und abgezogenem USB-Kabel her
 |---|---|
 | 1 | Netzteil +5 V → Wandler IN+ und ESP32 5V (zwei separate Leitungen vom Netzteil). |
 | 2 | Netzteil Minus → Wandler IN− und ESP32 GND. GND bedeutet Bezugspunkt/Minus, nicht +5 V. |
-| 3 | ESP32 noch abtrennen. Nur den Wandler einschalten, OUT+ gegen OUT− messen und auf 12,0 V einstellen. Bei festem Wandler die Ausgangsspannung kontrollieren. Ausschalten. |
+| 3 | ESP32 noch abtrennen. Wandler auf Polarität und Kurzschluss prüfen (Prüfstufe A). Nur den Wandler einschalten, OUT+ gegen OUT− messen und auf 12,0 V einstellen. Bei festem Wandler die Ausgangsspannung kontrollieren. Ausschalten. |
 | 4 | Sensor Braun → Wandler OUT+; Sensor Blau → Wandler OUT−. |
 | 5 | Einen 1,5-kΩ-Widerstand zwischen Wandler OUT+ und PC817 Pin 1 (Anode) löten. |
 | 6 | Sensor Schwarz → PC817 Pin 2 (Kathode). Schwarz niemals direkt an GPIO4 anschließen. |
@@ -78,12 +78,58 @@ Beim PC817 bedeutet der Punkt auf der Oberseite Pin 1. Von oben betrachtet befin
 
 Der Wandler darf über einen gemeinsamen Minusanschluss verfügen: Dadurch wird er nicht überbrückt, weil er die positive Spannung erhöht. Ausgangsminus ist nicht mit der schwarzen Signalleitung gleichzusetzen. Bei einem nicht isolierten Wandler teilen sich beide Stromkreise GND; der Optokoppler schützt durch die getrennten Signalpfade, aber die gesamte Schaltung ist nicht galvanisch isoliert. Keine separate USB-Stromquelle parallel zur externen 5-V-Versorgung anschließen. Für die Erstinstallation den ESP32 vollständig vom übrigen Aufbau trennen.
 
-#### Vor dem Anschluss von GPIO4: Multimeter-Test
+#### Prüfung: erst wenn alles stimmt, geht es weiter
 
-1. Prüfe im stromlosen Zustand, ob die Verkabelung genau der Tabelle entspricht und keine Lötbrücke entstanden ist. Schließe dann einen unbeschädigten ESP32 wie beschrieben an 5 V an, GPIO4 bleibt frei.
-2. Schalte mit strombegrenzter 5-V-Versorgung ein. Miss die 5-V-Versorgung, am Sensor Braun gegen Blau etwa 12 V und am ESP32 3V3 gegen GND etwa 3,3 V.
-3. Schwarze Messspitze an ESP-GND, rote Messspitze an PC817 Pin 4. Ohne Metall muss der Wert nahe 3,3 V liegen (mindestens 2,8 V, nicht höher als die gemessene 3V3-Schiene). Mit Metall muss er unter 0,5 V liegen. Wiederhole mehrmals. Bei dauerhaft LOW, unklaren oder höheren Pegeln nicht anschließen.
-4. Ausschalten. GPIO4 verbinden, einschalten, beide Zustände und Impulse prüfen. Bei Überhitzung ausschalten. Mehrfach neu starten, verschiedene Durchflüsse und schließlich die Langzeitstabilität testen. Ein Multimeter kann kurze Spannungsspitzen nicht erkennen; für die endgültige Hardwarefreigabe Einschaltverhalten und Signal mit einem Oszilloskop prüfen.
+**Du brauchst ein Multimeter.** Lege die Schaltung auf eine trockene, nichtleitende Unterlage. Nutze beim ersten Einschalten eine geeignete strombegrenzte 5-V-Versorgung. Im Zweifel lass dir beim Messen helfen.
+
+**Prüfstufe A – ohne Strom**
+
+- Ziehe Netzteil und USB ab. Warte, bis die Schaltung entladen ist, und prüfe auf Gleichspannung 0 V.
+- Widerstände vor dem Einlöten einzeln messen: Multimeter auf Ω stellen, schwarze Leitung in COM, rote in V/Ω. Ein 1,5-kΩ-Widerstand zeigt ca. 1500 Ω; ein 10-kΩ-Widerstand ca. 10000 Ω. 220 Ω (220E) ist nicht 2,2 kΩ. Die Widerstände hier nicht beliebig austauschen.
+- Sichtkontrolle: Punkt auf dem PC817 = Pin 1. Keine losen Kupferdrähte, keine Lötbrücke zwischen benachbarten Pins. Prüfe jede Leitung anhand der obigen Tabelle, inklusive Plus und Minus des Wandlers.
+- Durchgangsprüfung bei stromloser Schaltung: einzelne Leitungsverbindungen müssen Durchgang haben. Prüfe auch, dass zwischen +5 V und GND bzw. OUT+ und OUT− keine dauerhaft niederohmige Verbindung besteht. Kurzes Piepen durch Kondensatoren ist möglich; ein anhaltendes Piepen ist Anlass zur Prüfung, nicht zur Inbetriebnahme. Bauteile können die Messung beeinflussen.
+- GPIO4 bleibt abgezogen. USB bleibt abgezogen.
+
+**Prüfstufe B – Wandler allein**
+
+Schwarze Messleitung in COM, rote in V/Ω (niemals A oder mA). Stelle auf Gleichspannung **V DC** (durchgezogene und gestrichelte Linie), bei manueller Bereichswahl zunächst 20 V oder größer. Widerstand und Durchgang nie unter Spannung messen. Halte die Messspitzen so, dass sie nicht zwei Pins gleichzeitig berühren.
+
+| Nummer | Schwarze Messspitze | Rote Messspitze | Erwartung / Weiter? |
+|---|---|---|---|
+| B1 | Wandler IN− | Wandler IN+ | Ca. +5,0 V (4,75–5,25 V als Prüfkorridor). Negativ oder außerhalb: ausschalten. |
+| B2 | Wandler OUT− | Wandler OUT+ | Ca. +12,0 V (11,5–12,5 V als Prüfkorridor). Negativ, 5 V oder zu hoch: ausschalten und Wandler prüfen. Bei einstellbarem Wandler nach Herstelleranleitung einstellen. |
+
+Ausschalten, erst dann Sensor und übrige Verdrahtung anschließen, GPIO4 bleibt abgezogen.
+
+**Prüfstufe C – gesamter Aufbau, GPIO4 noch frei**
+
+Schalte wieder mit Strombegrenzung ein. Wiederhole die Messungen unter Last; bei Geruch, Rauch, Hitze, häufigen Neustarts oder unerwartet hoher Stromaufnahme sofort ausschalten.
+
+| Nummer | Schwarze Messspitze | Rote Messspitze | Sollwert |
+|---|---|---|---|
+| C1 | ESP32 GND | ESP32 5V | +4,75 bis +5,25 V (wenn Board für 5 V ausgelegt). |
+| C2 | Sensor Blau / OUT− | Sensor Braun / OUT+ | +11,5 bis +12,5 V. |
+| C3 | ESP32 GND | ESP32 3V3 | Nahe +3,3 V (3,15–3,45 V als Prüfkorridor). |
+| C4 | ESP32 GND | PC817 Pin 4 (GPIO4 noch frei) | Ohne Metall mindestens 2,8 V, höchstens die gemessene 3V3-Spannung, abgesehen von Messgeräte-Toleranz. |
+| C5 | ESP32 GND | PC817 Pin 4 | Mit einem Stahlstück vor der Sensorfläche: 0 bis 0,5 V. |
+| C6 | ESP32 GND | PC817 Pin 4 | Stahlstück weg: wieder nahe 3,3 V. Mindestens fünfmal wiederholen. |
+
+**STOPP:** Eine Messung passt nicht? Schalte aus. Keinen weiteren Draht anschließen. Das gilt auch, wenn die Sensor-LED leuchtet oder der ESP im WLAN ist: Beides beweist nicht, dass der GPIO-Pegel korrekt ist.
+
+| Typischer Fehler | Was du jetzt prüfst (stromlos) |
+|---|---|
+| Messwert 12 V an Pin 4 / GPIO4 | Falsche Verdrahtung oder falsches Bauteil. Sofort ausschalten. Sensor-Schwarz darf nur an Pin 2. Bei 12 V am ESP-GPIO Board ersetzen. |
+| 0 V oder negativer Wert an der Versorgung | Messspitzen, Netzteil, Kabelfarben und Wandlerpolarität prüfen. |
+| 3V3 fehlt oder ESP wird sehr heiß | Falsche Versorgung, Lötbrücke oder defektes Board. Nicht am PC anschließen. |
+| PC817 Pin 4 immer 0 V | Metall entfernen; falsche Pinorientierung, Kurzschluss oder Sensor-Leckstrom prüfen lassen. |
+| PC817 Pin 4 immer ca. 3,3 V | Prüfe Sensorversorgung, Sensor-LED, Position, R1 und PC817 Pins 1/2/3/4. |
+| Widerstand falsch / 220E | Wert mit Ω-Messung am losen Widerstand prüfen; 220E = 220 Ω, 1,5 kΩ = 1500 Ω, 10 kΩ = 10000 Ω. |
+| Durchgangsprüfer piept zwischen Plus und Minus | Nicht einschalten; starke Lötbrücken/Kurzschluss ausschließen. |
+| Sensor-LED schaltet, ESP zählt nicht oder mehrfach | Erst statische Pegel prüfen, dann Impulsbreite, Entprellung, Verdrahtung und Ausrichtung. Keine Spannung erhöhen oder Filter blind verändern. |
+
+**Prüfstufe D – GPIO4 verbinden und Funktion testen**
+
+Nur nach bestandenen Prüfungen A–C: Netzteil ausschalten, Pin 4 an GPIO4 anschließen, wieder einschalten. Im Log oder in Home Assistant den Impulszähler beobachten. Metall fünfmal mit deutlichen Pausen annähern und entfernen: fünf zusätzliche Impulse, keine weiteren bei Stillstand. Mehrfach neu starten und danach kontrollieren, dass kein Verbrauch ohne Bewegung hinzugezählt wird. Für Hardwarefreigabe zusätzlich Einschalt-/Ausschaltverhalten und Signalform per Oszilloskop kontrollieren: Ein Multimeter kann kurze Spitzen nicht erfassen. Am echten Zähler mehrere Volumenmessungen und Temperatur-/Langzeittest durchführen.
 
 Weitere technische Hintergründe, Berechnungen und die Prüfliste zur Hardwarefreigabe findest du in [Hardwareprüfung](docs/hardware-pruefung.md). Die neue Schaltung ist noch nicht praktisch freigegeben.
 
