@@ -31,7 +31,7 @@ Die Tabelle dokumentiert alle von der ESPHome-Konfiguration veröffentlichten En
 | Wasser Gesamtpreis pro m³ | sensor | EUR/m³ | – | measurement | – |
 | Wasser Abschlag ausgeschöpft | sensor | % | – | – | – |
 | Wasser erkannte Impulse | sensor | Impulse | – | total_increasing | diagnostic |
-| Wasser ohne gültige Uhrzeit erfasst | sensor | m³ | water | – | diagnostic |
+| Wasser ohne gültige Uhrzeit erfasst | sensor | m³ | water | total_increasing | diagnostic |
 | Wasser Dauerverbrauch | sensor | min | duration | measurement | – |
 | Wasser Impulswert | sensor | L/Impuls | – | – | diagnostic |
 | Wasser Tagesdurchschnitt 7 Tage | sensor | m³/d | – | – | – |
@@ -91,7 +91,7 @@ Die Tabelle dokumentiert alle von der ESPHome-Konfiguration veröffentlichten En
 | Wasser ESPHome Version | sensor | – | – | – | diagnostic |
 | Wasser IP-Adresse | sensor | – | – | – | diagnostic |
 | Wasser WLAN Name | sensor | – | – | – | diagnostic |
-| Wasser Abrechnungsbeginn | text | – | – | – | config |
+| Wasser Abrechnungsbeginn Datum | date | – | – | – | config |
 | Wasser Tarif konfiguriert | switch | – | – | – | config |
 | Wasser Neustart | button | – | – | – | diagnostic |
 
@@ -127,15 +127,18 @@ ESPHome nutzt den Namen für die Entitätsidentität; eine firmwareseitige Umben
 | Wasser Dauerverbrauch | Wasser Dauer laufender Impulsserie |
 | Wasser letzter Impuls | Wasser letzter zeitlich zuordenbarer Impuls |
 
-## Bewusste Grenzen und offene Entscheidungen
+## Gemeinsame Berechnungsregeln und Migration
 
-- Wasser-Grundpreis wird zeitanteilig zugerechnet, im Gasprojekt voll zum Monatsbeginn. Die beiden Monatsbudgets haben deshalb leicht unterschiedliche Semantik; hier wurde die bewusste Berechnung nicht geändert.
-- Zählerstand und Periodenkalibrierung verwenden die Literauflösung der Eingabe und runden auf den tatsächlichen Pulsfaktor (z. B. 10 Liter). Eine Änderung des Faktors nach erster Speicherung benötigt Datenmigration.
-- Wasser erfasste Impulse ohne gültige Uhrzeit bleiben separat kumulativ erfasst; sie werden nicht automatisch einer Kalenderperiode zugeordnet.
+- Der Tarif-Schalter steuert geschätzte Kosten, Preis pro m³ und kostenbezogene Warnungen. Verbrauch und manuell gepflegte Zahlungen bleiben davon unabhängig.
+- Tages-, Monats- und Jahresgrundkosten werden anteilig berechnet; der Vormonat enthält den vollen Grundpreis. Der Vertragszeitraum verwendet weiterhin den zeitanteiligen Jahresgrundpreis.
+- Nicht zuordenbare Impulse bleiben im absoluten Zähler und einem kumulativen Diagnosewert erhalten, nicht in Kalenderperioden.
+- Das neue Datumsauswahlfeld benutzt den ursprünglichen, intern gespeicherten Textwert weiter. Vorhandene Installationen müssen nach OTA den Wert kontrollieren; das HA-Entitätsformat ändert sich von `text` zu `date`.
+- Die Impulsgröße bleibt eine Installationskonstante. Zählerstand und Periodenkalibrierung dürfen nicht ohne passende Datenmigration auf eine andere Impulsgröße umgestellt werden.
 
+Für die Anwendung der empfohlenen Anzeigenamen siehe [Anzeigenamen in Home Assistant](anzeigenamen.md).
 
 ## Technischer Review
 
-Die bestehende Entitätsidentität, alle bisherigen YAML-IDs, gespeicherten Globals, Initialwerte und Restore-Einstellungen wurden bei der Änderung beibehalten. Bestehende Dashboards nach OTA überprüfen. Die Tabellen wurden mit der YAML und den HA-Geräteklassendefinitionen abgeglichen. Die Konfigurationsvalidierung mit ESPHome 2026.11.3 und die Quellcodegenerierung sind lokal erfolgreich. Die vollständige Kompilierung läuft über die GitHub-CI; ein Lauf auf realer Hardware/HA wurde nicht durchgeführt.
+Die bisherigen YAML-IDs und gespeicherten Werte bleiben erhalten. Nur die alte Abrechnungsbeginn-Textentität wird intern und durch das neue Datumsauswahlfeld ersetzt. Die übrigen Entitätsidentitäten bleiben unverändert. Bestehende Dashboards nach OTA überprüfen. Die Tabellen wurden mit der YAML und den HA-Geräteklassendefinitionen abgeglichen. Die Firmware wird über die GitHub-CI validiert und kompiliert. Die OTA-Migration, Datumsauswahl und neuen Tarifregeln müssen am echten Gerät und in HA noch praktisch überprüft werden.
 
 Referenzen: [HA Sensor device/state classes](https://developers.home-assistant.io/docs/core/entity/sensor/), [HA Number device classes](https://developers.home-assistant.io/docs/core/entity/number/), [ESPHome Text Sensor](https://esphome.io/components/text_sensor/).
