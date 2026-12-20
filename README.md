@@ -15,6 +15,8 @@ Mit einem kleinen ESP32 und einem induktiven Sensor kannst du einen geeigneten a
 5. [Am Zähler montieren und kalibrieren](#6-am-wasserzähler-montieren-und-kalibrieren).
 6. [Tarife und Energiedashboard einrichten](#7-tarife-und-energiedashboard-einrichten).
 
+Eine vollständige Übersicht aller Messwerte, Einstellungen, Warnungen und Diagnosewerte sowie deren Einheiten und HA-Typen findest du in der [Entitätenübersicht](docs/entitaeten.md).
+
 ## Was bringt mir das?
 
 - Du siehst den aktuellen Durchfluss in Litern pro Minute sowie den Zählerstand und den Verbrauch für heute, den Monat und das Jahr.
