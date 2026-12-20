@@ -164,7 +164,7 @@ Nach erfolgreicher elektrischer Prüfung kannst du den Leser auf der Werkbank mi
 
 1. Öffne **Einstellungen → Geräte & Dienste**. Nimm das automatisch gefundene ESPHome-Gerät an oder füge die ESPHome-Integration manuell hinzu.
 2. Trage bei Bedarf die IP-Adresse aus Schritt 3 und den API-Schlüssel aus deiner `secrets.yaml` ein (nicht das OTA-Passwort).
-3. Öffne das Gerät **Wasserzähler**. Kontrolliere, dass **Online** aktiv ist und **Heartbeat** sich aktualisiert. Prüfe **Wasser Uhrzeit synchron**, bevor du Verbrauchswerte für Tag/Monat/Jahr einstellst.
+3. Öffne das Gerät **Wasserzähler**. Kontrolliere, dass **Online** aktiv ist und **Letztes Lebenszeichen** sich aktualisiert. Prüfe **Wasser Uhrzeit synchron**, bevor du Verbrauchswerte für Tag/Monat/Jahr einstellst.
 4. Suche die Diagnoseentität **Wasser erkannte Impulse** (ggf. unter Diagnose oder in Entwicklerwerkzeuge → Zustände). Notiere die Zahl.
 5. Nähere ein Stahlstück fünfmal langsam der Sensorfläche und entferne es jeweils vollständig. Nach dem nächsten Messwertintervall muss der Zähler um genau fünf steigen. Ohne Bewegung darf er nicht hochzählen. Wiederhole die Prüfung nach einem Neustart.
 
@@ -204,7 +204,7 @@ Beispiel (frei erfunden): 2 €/m³ Trinkwasser + 3 €/m³ Abwasser ergeben 5 �
 
 ### Energiedashboard
 
-Unter **Energie → Konfiguration → Wasser** fügst du den fortlaufenden Sensor **Wasserzählerstand** (m³, Geräteklasse Wasser, Zustandsklasse total_increasing) hinzu. Nicht **Wasserverbrauch aktuell** (L/min) oder die zurücksetzenden Periodensensoren wählen. Falls er nicht auswählbar ist, prüfe unter Entwicklerwerkzeuge → Zustände die Einheit, Geräte- und Zustandsklasse sowie, ob der Sensor einen gültigen Zahlenwert liefert. Die ersten Statistiken können verzögert erscheinen. Eine spätere manuelle Korrektur des Zählerstands kann die HA-Statistik beeinflussen.
+Unter **Energie → Konfiguration → Wasser** fügst du den fortlaufenden Sensor **Wasserzählerstand** (m³, Geräteklasse Wasser, Zustandsklasse total_increasing) hinzu. Nicht **Wasserdurchfluss aktuell** (L/min) oder die zurücksetzenden Periodensensoren wählen. Falls er nicht auswählbar ist, prüfe unter Entwicklerwerkzeuge → Zustände die Einheit, Geräte- und Zustandsklasse sowie, ob der Sensor einen gültigen Zahlenwert liefert. Die ersten Statistiken können verzögert erscheinen. Eine spätere manuelle Korrektur des Zählerstands kann die HA-Statistik beeinflussen.
 
 ### Diagnose und Warnungen
 
@@ -242,7 +242,7 @@ Bei Stromausfall gehen nicht erfasste Impulse verloren, und bei einem unerwartet
 - **Abrechnungsbeginn Datum** ist jetzt ein echtes Datumsauswahlfeld (Home Assistant ab 2024.4). Der bisherige gespeicherte Textwert wird intern weiterverwendet; ein gültiges Datum erscheint automatisch im neuen Feld. Die frühere Textentität wird nicht mehr von der Firmware angeboten. Prüfe das Datum nach OTA und passe Automationen, die das alte Texteingabefeld verwenden, an die neue `date`-Entität an. Die alte Entität kann in Home Assistant als nicht verfügbar verbleiben. Das Datum darf zwischen 2000 und 2099 liegen; ein ungültiges oder abgelaufenes Datum ergibt keine aktuelle Vertragsabrechnung. Mit Startzählerstand −1 lässt sich die Abrechnung deaktivieren.
 - Monatliche und tägliche Grundkosten wachsen entsprechend dem bereits vergangenen Kalenderzeitraum; der Vormonat enthält den vollen Monatsgrundpreis. Budgetwarnungen beziehen sich auf die bisher angefallenen Kosten, nicht auf den gesamten zukünftigen Monatsgrundpreis.
 - Impulse ohne sichere Kalenderzuordnung werden nur im Gesamtzähler und im Diagnosewert **Wasser ohne gültige Uhrzeit erfasst** gezählt. Sie werden bei Zeitsynchronisation nicht nachträglich einem Tag zugeschlagen. Der Diagnosewert ist kumulativ, keine zusätzliche Verbrauchsmenge. Prüfe und korrigiere bei Bedarf bekannte Periodenmengen manuell.
-- Die bisherigen Namen und IDs der übrigen Entitäten bleiben für vorhandene Dashboards und Automationen erhalten. Mit der [Anleitung zu Anzeigenamen](docs/anzeigenamen.md) kannst du die verständlicheren Namen in Home Assistant übernehmen.
+- Einige Sensoren erhalten direkt in der Firmware neue Namen und damit gegebenenfalls neue Entitäts-IDs. Andere Einstellungen und Zählerstände bleiben erhalten. Mit der [Übersicht zur Namensmigration](docs/anzeigenamen.md) kannst du vorhandene HA-Verweise auf die neuen Namen umstellen.
 
 ## Häufige Fragen
 
