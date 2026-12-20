@@ -11,11 +11,13 @@
 
 ## Dimensionierung bei stabilen 12 V
 
-R1 = 1,5 kΩ / 0,25 W in Reihe zur LED. Bei beispielhaften 1,2 V LED-Spannung und idealem Sensorausgang fließen (12 − 1,2) / 1500 = 7,2 mA. Bei 1,5 V Restspannung wären es etwa 6,2 mA. Ein theoretischer Kurzschluss statt LED und Sensor ergibt 8 mA und 0,096 W am Widerstand. Die Beispielspannungen sind Annahmen, keine gemessenen Sensorwerte. Nicht an 24 oder 30 V betreiben.
+R1 = 1,5 kΩ / 0,25 W in Reihe zur LED. Bei beispielhaften 1,2 V LED-Spannung und idealem Sensorausgang fließen (12 − 1,2) / 1500 = 7,2 mA. Bei 1,5 V Restspannung wären es etwa 6,2 mA. Ein theoretischer Kurzschluss statt LED und Sensor ergibt 8 mA und 0,096 W am Widerstand. Die Beispielspannungen sind Annahmen, keine gemessenen Sensorwerte. Nicht an 24 oder 30 V betreiben. Alternativ R1 = 2,2 kΩ: bei den gleichen Annahmen ca. 4,9 mA bzw. bei 1,5 V Restspannung 4,2 mA. Damit liegt die LED-Ansteuerung ggf. unter dem Datenblatt-Prüfpunkt von 5 mA; nur nach bestandener Pegel-, Impuls- und Temperaturprüfung am konkreten Aufbau verwenden.
 
 R2 = 10 kΩ / 0,25 W von PC817 Pin 4 an 3V3. Der Strom beträgt maximal etwa 0,33 mA zuzüglich typischer 0,073 mA durch den internen 45-kΩ-Pull-up. Dadurch ist wenig Kollektorstrom nötig. Der PC817 muss trotzdem bei tatsächlicher LED-Ansteuerung einen LOW-Pegel unter 0,5 V liefern und ausgeschaltet nahe 3,3 V bleiben. Leckstrom des Sensors kann den Optokoppler unerwünscht ansteuern; bei nicht korrekten Pegeln nicht improvisieren, sondern den konkreten Sensor prüfen.
 
-Nur der PC817-Ausgang hängt am GPIO. Kein Spannungsteiler und kein direkter NPN-Anschluss werden hier unterstützt. Die 5-V-Versorgung wird parallel verteilt; 12 V dürfen nicht am ESP32 anliegen. Ein nicht isolierter Wandler verbindet üblicherweise die Minusanschlüsse; dadurch ist die Gesamtanlage nicht galvanisch isoliert.
+R3 = 1 kΩ / 0,25 W zwischen PC817-Kollektor (Messpunkt mit R2) und GPIO4. Bei versehentlich HIGH geschaltetem GPIO und leitendem Optokoppler begrenzt R3 den Konfliktstrom auf ca. 3,3 mA; er ist kein 12-V-Überspannungsschutz. Bei LOW am Messpunkt (max. 0,5 V) ergibt sich mit typischem internem 45-kΩ-Pull-up ein zusätzlicher Spannungsanstieg von ca. 0,06 V. Da der interne Pull-up nur typisch spezifiziert ist, am GPIO4 unter Last nachmessen: LOW ≤ 0,6 V, HIGH nahe 3,3 V und ≥ 2,8 V, nicht über 3V3.
+
+Nur der PC817-Ausgang über R3 hängt am GPIO. Kein Spannungsteiler und kein direkter NPN-Anschluss werden hier unterstützt. Die 5-V-Versorgung wird parallel verteilt; 12 V dürfen nicht am ESP32 anliegen. Ein nicht isolierter Wandler verbindet üblicherweise die Minusanschlüsse; dadurch ist die Gesamtanlage nicht galvanisch isoliert.
 
 ## Freigabecheckliste (noch offen)
 
@@ -23,6 +25,7 @@ Nur der PC817-Ausgang hängt am GPIO. Kein Spannungsteiler und kein direkter NPN
 - [ ] Durchgangs- und Kurzschlussprüfung stromlos, dann strombegrenzte Versorgung.
 - [ ] 5 V / 12 V / 3,3 V unter Last messen; GPIO4 zunächst getrennt.
 - [ ] PC817 Pin 4: ohne Metall nahe 3,3 V (≥ 2,8 V), mit Metall < 0,5 V; keine Spannung oberhalb der 3V3-Schiene.
+- [ ] R3 eingebaut; Firmware vor Anschluss separat installiert; GPIO4 nach Anschluss erneut messen (LOW ≤ 0,6 V, HIGH ≥ 2,8 V und nicht über 3V3).
 - [ ] Einschalt-/Ausschaltverhalten und Impulsform per Oszilloskop prüfen, keine unzulässigen Pegel.
 - [ ] Bei metallischem Ziel reproduzierbare Impulse, keine Fehlzählung bei Stillstand oder Neustart.
 - [ ] Am Zähler mehrere Volumenmessungen bei verschiedenen Durchflüssen, Impulsfaktor und Filter prüfen.

@@ -36,7 +36,7 @@ Die voreingestellte Impulsgröße von **1 Liter pro Impuls** ist eine Annahme. K
 | [Heschen LJ18A3-8-Z/BX](https://www.amazon.de/s?k=Heschen+LJ18A3-8-Z%2FBX&tag=bema19910e-21) | NPN-Schließer (NO), 10–30 V DC, nominell 8 mm Schaltabstand. |
 | [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Prüfe Eingang, Ausgang, Polarität und Belastbarkeit. |
 | [PC817 DIP-4](https://www.amazon.de/s?k=PC817+DIP4&tag=bema19910e-21) | Einzelbauteil mit vier Pins, kein beliebiges Modul. Pinbelegung anhand des Herstellerdatenblatts prüfen. |
-| [Widerstände 1,5 kΩ und 10 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Je einer, mindestens 0,25 W. 1,5 kΩ begrenzt den LED-Strom, 10 kΩ ist der Pull-up am ESP32. |
+| [Widerstände 1,5 kΩ, 10 kΩ und 1 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Je einer, mindestens 0,25 W: R1 = 1,5 kΩ (LED), R2 = 10 kΩ (Pull-up), R3 = 1 kΩ (Serienwiderstand zum GPIO). R1 = 2,2 kΩ ist nach erfolgreicher Prüfung als Alternative möglich. |
 | [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel](https://www.amazon.de/s?k=USB-C+Datenkabel&tag=bema19910e-21), [5-V-Netzteil](https://www.amazon.de/s?k=USB+Netzteil+5V&tag=bema19910e-21) | Verwende eine ausreichend belastbare Stromversorgung und ein Datenkabel für das Flashen. |
 | [Multimeter](https://www.amazon.de/s?k=Multimeter+Gleichspannung&tag=bema19910e-21), [Lötzubehör](https://www.amazon.de/s?k=L%C3%B6tstation+Elektronik&tag=bema19910e-21), [Schrumpfschlauch](https://www.amazon.de/s?k=Schrumpfschlauch+Sortiment&tag=bema19910e-21) | Zum Prüfen, Verbinden und Isolieren auf der Werkbank. |
 | [Kunststoffgehäuse](https://www.amazon.de/s?k=Kunststoff+Elektronikgeh%C3%A4use&tag=bema19910e-21), [Montageband](https://www.amazon.de/s?k=abnehmbares+doppelseitiges+Montageband&tag=bema19910e-21) | Halterung und Gehäuse müssen für den Aufstellort geeignet sein. |
@@ -51,9 +51,9 @@ Arbeite stromlos auf einer trockenen Werkbank mit einem geeigneten 5-V-Kleinspan
 
 - **5 V:** Das Netzteil versorgt den ESP32 über seinen 5-V-Anschluss und gleichzeitig den Eingang des Step-up-Wandlers. Die beiden Verbraucher werden parallel angeschlossen, nicht hintereinander.
 - **12 V:** Der Wandler erhöht 5 V auf 12 V, damit der Heschen-Sensor (10–30 V) arbeiten kann. Diese Spannung darf niemals auf ESP32-Pins gelangen.
-- **3,3 V:** Der ESP32 stellt für sein digitales Signal 3,3 V bereit. Der Optokoppler überträgt das Signal mittels Licht: Sein Eingang enthält eine kleine LED, sein Ausgang einen lichtgesteuerten Schalter. Der 1,5-kΩ-Widerstand begrenzt den LED-Strom. Der 10-kΩ-Pull-up zieht die Signalleitung auf 3,3 V, wenn der Schalter offen ist. Erkennt der Sensor Metall, zieht der Optokoppler das Signal auf GND (0 V). Das passt zur invertierten GPIO4-Konfiguration.
+- **3,3 V:** Der ESP32 stellt für sein digitales Signal 3,3 V bereit. Der Optokoppler überträgt das Signal mittels Licht: Sein Eingang enthält eine kleine LED, sein Ausgang einen lichtgesteuerten Schalter. Der 1,5-kΩ-Widerstand begrenzt den LED-Strom. Der 10-kΩ-Pull-up zieht die Signalleitung auf 3,3 V, wenn der Schalter offen ist. Erkennt der Sensor Metall, zieht der Optokoppler das Signal auf GND (0 V). Das passt zur invertierten GPIO4-Konfiguration. Zwischen dem Messpunkt (PC817 Pin 4) und GPIO4 sitzt zusätzlich R3 = 1 kΩ. Er begrenzt Strom bei versehentlich als Ausgang konfiguriertem GPIO, schützt aber nicht zuverlässig gegen 12 V.
 
-![Anschlussplan mit PC817, 1,5-kΩ-Vorwiderstand und 10-kΩ-Pull-up](docs/loetplan-wasserzaehler.png)
+![Vollständiger Anschlussplan: Netzteil, Wandler, Sensor, PC817, R1 1,5 kΩ, R2 10 kΩ, R3 1 kΩ und GPIO4](docs/loetplan-wasserzaehler.png)
 
 [Anschlussplan in voller Auflösung öffnen](docs/loetplan-wasserzaehler.png)
 
@@ -67,12 +67,12 @@ Alle Verbindungen nur bei ausgeschaltetem Netzteil und abgezogenem USB-Kabel her
 | 2 | Netzteil Minus → Wandler IN− und ESP32 GND. GND bedeutet Bezugspunkt/Minus, nicht +5 V. |
 | 3 | ESP32 noch abtrennen. Wandler auf Polarität und Kurzschluss prüfen (Prüfstufe A). Nur den Wandler einschalten, OUT+ gegen OUT− messen und auf 12,0 V einstellen. Bei festem Wandler die Ausgangsspannung kontrollieren. Ausschalten. |
 | 4 | Sensor Braun → Wandler OUT+; Sensor Blau → Wandler OUT−. |
-| 5 | Einen 1,5-kΩ-Widerstand zwischen Wandler OUT+ und PC817 Pin 1 (Anode) löten. |
+| 5 | R1 (1,5 kΩ; alternativ 2,2 kΩ nach erfolgreicher Messprüfung) zwischen Wandler OUT+ und PC817 Pin 1 (Anode) löten. |
 | 6 | Sensor Schwarz → PC817 Pin 2 (Kathode). Schwarz niemals direkt an GPIO4 anschließen. |
 | 7 | PC817 Pin 3 (Emitter) → ESP32 GND. |
-| 8 | PC817 Pin 4 (Kollektor) → ein Ende des 10-kΩ-Widerstands. Das andere Ende → ESP32 3V3. |
-| 9 | Einen Draht von Pin 4 für GPIO4 vorbereiten, zunächst **nicht mit GPIO4 verbinden**. Lötstellen isolieren und auf Kurzschlüsse kontrollieren. |
-| 10 | Erst nach der unten beschriebenen Spannungsprüfung den vorbereiteten Draht stromlos mit GPIO4 verbinden. |
+| 8 | PC817 Pin 4 (Kollektor) → ein Ende von R2 (10 kΩ). Das andere Ende → ESP32 3V3. |
+| 9 | R3 (1 kΩ) an PC817 Pin 4 löten. Das freie Ende zeigt zum GPIO4, bleibt aber zunächst **unverbunden**. Lötstellen isolieren und auf Kurzschlüsse kontrollieren. |
+| 10 | Erst nach der unten beschriebenen Spannungsprüfung das freie Ende von R3 stromlos mit GPIO4 verbinden. |
 
 Beim PC817 bedeutet der Punkt auf der Oberseite Pin 1. Von oben betrachtet befindet sich bei Punkt oben links Pin 2 darunter, Pin 3 unten rechts und Pin 4 oben rechts. Nicht von der Lötseite abzählen. Verwende keinen unbekannten Optokoppler-Modulaufbau als Ersatz.
 
@@ -85,7 +85,7 @@ Der Wandler darf über einen gemeinsamen Minusanschluss verfügen: Dadurch wird 
 **Prüfstufe A – ohne Strom**
 
 - Ziehe Netzteil und USB ab. Warte, bis die Schaltung entladen ist, und prüfe auf Gleichspannung 0 V.
-- Widerstände vor dem Einlöten einzeln messen: Multimeter auf Ω stellen, schwarze Leitung in COM, rote in V/Ω. Ein 1,5-kΩ-Widerstand zeigt ca. 1500 Ω; ein 10-kΩ-Widerstand ca. 10000 Ω. 220 Ω (220E) ist nicht 2,2 kΩ. Die Widerstände hier nicht beliebig austauschen.
+- Widerstände vor dem Einlöten einzeln messen: Multimeter auf Ω stellen, schwarze Leitung in COM, rote in V/Ω. Ein 1,5-kΩ-Widerstand zeigt ca. 1500 Ω; ein 10-kΩ-Widerstand ca. 10000 Ω. 220 Ω (220E) ist nicht 2,2 kΩ. R3 = 1000 Ω. Falls R1 bereits 2,2 kΩ (2200 Ω) ist, zunächst nicht umlöten, sondern die vollständige Prüfung durchführen. R2 bleibt 10 kΩ, R3 bleibt 1 kΩ.
 - Sichtkontrolle: Punkt auf dem PC817 = Pin 1. Keine losen Kupferdrähte, keine Lötbrücke zwischen benachbarten Pins. Prüfe jede Leitung anhand der obigen Tabelle, inklusive Plus und Minus des Wandlers.
 - Durchgangsprüfung bei stromloser Schaltung: einzelne Leitungsverbindungen müssen Durchgang haben. Prüfe auch, dass zwischen +5 V und GND bzw. OUT+ und OUT− keine dauerhaft niederohmige Verbindung besteht. Kurzes Piepen durch Kondensatoren ist möglich; ein anhaltendes Piepen ist Anlass zur Prüfung, nicht zur Inbetriebnahme. Bauteile können die Messung beeinflussen.
 - GPIO4 bleibt abgezogen. USB bleibt abgezogen.
@@ -129,9 +129,9 @@ Schalte wieder mit Strombegrenzung ein. Wiederhole die Messungen unter Last; bei
 
 **Prüfstufe D – GPIO4 verbinden und Funktion testen**
 
-Nur nach bestandenen Prüfungen A–C: Netzteil ausschalten, Pin 4 an GPIO4 anschließen, wieder einschalten. Im Log oder in Home Assistant den Impulszähler beobachten. Metall fünfmal mit deutlichen Pausen annähern und entfernen: fünf zusätzliche Impulse, keine weiteren bei Stillstand. Mehrfach neu starten und danach kontrollieren, dass kein Verbrauch ohne Bewegung hinzugezählt wird. Für Hardwarefreigabe zusätzlich Einschalt-/Ausschaltverhalten und Signalform per Oszilloskop kontrollieren: Ein Multimeter kann kurze Spitzen nicht erfassen. Am echten Zähler mehrere Volumenmessungen und Temperatur-/Langzeittest durchführen.
+Nur nach bestandenen Prüfungen A–C: ESP32 zunächst getrennt flashen (siehe Abschnitt 3), Netzteil ausschalten, das freie Ende von R3 an GPIO4 anschließen, wieder einschalten. Wiederhole die Signalprüfung unter tatsächlicher GPIO-Last direkt am GPIO4: ohne Metall nahe 3,3 V (mindestens 2,8 V, nicht oberhalb 3V3), mit Metall höchstens 0,6 V. Bei Abweichung sofort ausschalten. Im Log oder in Home Assistant den Impulszähler beobachten. Metall fünfmal mit deutlichen Pausen annähern und entfernen: fünf zusätzliche Impulse, keine weiteren bei Stillstand. Mehrfach neu starten und danach kontrollieren, dass kein Verbrauch ohne Bewegung hinzugezählt wird. Für Hardwarefreigabe zusätzlich Einschalt-/Ausschaltverhalten und Signalform per Oszilloskop kontrollieren: Ein Multimeter kann kurze Spitzen nicht erfassen. Am echten Zähler mehrere Volumenmessungen und Temperatur-/Langzeittest durchführen.
 
-Weitere technische Hintergründe, Berechnungen und die Prüfliste zur Hardwarefreigabe findest du in [Hardwareprüfung](docs/hardware-pruefung.md). Die neue Schaltung ist noch nicht praktisch freigegeben.
+Weitere technische Hintergründe, Berechnungen und die Prüfliste zur Hardwarefreigabe findest du in [Hardwareprüfung](docs/hardware-pruefung.md). Die neue Schaltung einschließlich R3 ist noch nicht praktisch freigegeben. Verwende ein geeignetes, kurzschlussgeschütztes 5-V-Kleinspannungsnetzteil mit sicherer Netztrennung und einen für die reale Last spezifizierten Wandler. Vor Dauerbetrieb Überstromschutz passend zur Stromaufnahme und Leitungsbelastbarkeit vorsehen; keine offenen Lötstellen oder losen Steckkontakte in feuchter Umgebung.
 
 ## 3. Software installieren
 
