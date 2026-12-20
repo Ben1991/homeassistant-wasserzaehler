@@ -4,6 +4,8 @@ Mit einem kleinen ESP32 und einem induktiven Sensor kannst du einen geeigneten a
 
 **Stand V2:** Die USB-Testfirmware wurde mit einem ESP32-C3 Super Mini und einem NPN-Sensor am Labortest erfolgreich ausgeführt. Die frühere Testverdrahtung ist nach einem Überhitzungsvorfall nicht als sicherer Aufbau anzusehen. Die folgende überarbeitete PC817-Schaltung ist anhand der Datenblätter und rechnerisch geprüft, aber noch nicht am realen Aufbau erprobt. Auch Impulsfaktor und vollständige V2 sind noch nicht im Praxiseinsatz bestätigt. Verwende die alte direkte Verdrahtung nicht mehr.
 
+> **Hinweis zu Sicherheit und Haftung:** DIY-Verbrauchsleser, kein geeichtes Messgerät und keine Sicherheitseinrichtung. Bitte lies vor dem Aufbau die [Haftungshinweise und den Disclaimer](DISCLAIMER.md). Gesetzlich zwingende Ansprüche bleiben unberührt.
+
 ## Was bringt mir das?
 
 - Du siehst den aktuellen Durchfluss in Litern pro Minute sowie den Zählerstand und den Verbrauch für heute, den Monat und das Jahr.
@@ -53,9 +55,9 @@ Arbeite stromlos auf einer trockenen Werkbank mit einem geeigneten 5-V-Kleinspan
 - **12 V:** Der Wandler erhöht 5 V auf 12 V, damit der Heschen-Sensor (10–30 V) arbeiten kann. Diese Spannung darf niemals auf ESP32-Pins gelangen.
 - **3,3 V:** Der ESP32 stellt für sein digitales Signal 3,3 V bereit. Der Optokoppler überträgt das Signal mittels Licht: Sein Eingang enthält eine kleine LED, sein Ausgang einen lichtgesteuerten Schalter. Der 1,5-kΩ-Widerstand begrenzt den LED-Strom. Der 10-kΩ-Pull-up zieht die Signalleitung auf 3,3 V, wenn der Schalter offen ist. Erkennt der Sensor Metall, zieht der Optokoppler das Signal auf GND (0 V). Das passt zur invertierten GPIO4-Konfiguration. Zwischen dem Messpunkt (PC817 Pin 4) und GPIO4 sitzt zusätzlich R3 = 1 kΩ. Er begrenzt Strom bei versehentlich als Ausgang konfiguriertem GPIO, schützt aber nicht zuverlässig gegen 12 V.
 
-![Vollständiger Anschlussplan: Netzteil, Wandler, Sensor, PC817, R1 1,5 kΩ, R2 10 kΩ, R3 1 kΩ und GPIO4](docs/loetplan-wasserzaehler.png)
+![Vollständiger Anschluss- und Messplan mit M1–M11](docs/messplan-wasserzaehler.svg)
 
-[Anschlussplan in voller Auflösung öffnen](docs/loetplan-wasserzaehler.png)
+[Anschluss- und Messplan in voller Auflösung öffnen](docs/messplan-wasserzaehler.svg) · [Schritt-für-Schritt-Messanleitung mit Multimeter-Einstellung, Messspitzen und Sollwerten](docs/messanleitung.md)
 
 #### Lötanleitung – eine Verbindung nach der anderen
 
@@ -80,7 +82,7 @@ Der Wandler darf über einen gemeinsamen Minusanschluss verfügen: Dadurch wird 
 
 #### Prüfung: erst wenn alles stimmt, geht es weiter
 
-**Du brauchst ein Multimeter.** Lege die Schaltung auf eine trockene, nichtleitende Unterlage. Nutze beim ersten Einschalten eine geeignete strombegrenzte 5-V-Versorgung. Im Zweifel lass dir beim Messen helfen.
+**Du brauchst ein Multimeter.** Die [ausführliche Messanleitung mit nummerierten Messpunkten M1–M11](docs/messanleitung.md) ist für jede einzelne Messung verbindlich; der folgende Abschnitt fasst die Prüfstufen zusammen. Lege die Schaltung auf eine trockene, nichtleitende Unterlage. Nutze beim ersten Einschalten eine geeignete strombegrenzte 5-V-Versorgung. Im Zweifel lass dir beim Messen helfen.
 
 **Prüfstufe A – ohne Strom**
 
@@ -96,8 +98,8 @@ Schwarze Messleitung in COM, rote in V/Ω (niemals A oder mA). Stelle auf Gleich
 
 | Nummer | Schwarze Messspitze | Rote Messspitze | Erwartung / Weiter? |
 |---|---|---|---|
-| B1 | Wandler IN− | Wandler IN+ | Ca. +5,0 V (4,75–5,25 V als Prüfkorridor). Negativ oder außerhalb: ausschalten. |
-| B2 | Wandler OUT− | Wandler OUT+ | Ca. +12,0 V (11,5–12,5 V als Prüfkorridor). Negativ, 5 V oder zu hoch: ausschalten und Wandler prüfen. Bei einstellbarem Wandler nach Herstelleranleitung einstellen. |
+| B1 | M2 Wandler IN− | M1 Wandler IN+ | Ca. +5,0 V (4,75–5,25 V als Prüfkorridor). Negativ oder außerhalb: ausschalten. |
+| B2 | M4 Wandler OUT− | M3 Wandler OUT+ | Ca. +12,0 V (11,5–12,5 V als Prüfkorridor). Negativ, 5 V oder zu hoch: ausschalten und Wandler prüfen. Bei einstellbarem Wandler nach Herstelleranleitung einstellen. |
 
 Ausschalten, erst dann Sensor und übrige Verdrahtung anschließen, GPIO4 bleibt abgezogen.
 
@@ -107,12 +109,12 @@ Schalte wieder mit Strombegrenzung ein. Wiederhole die Messungen unter Last; bei
 
 | Nummer | Schwarze Messspitze | Rote Messspitze | Sollwert |
 |---|---|---|---|
-| C1 | ESP32 GND | ESP32 5V | +4,75 bis +5,25 V (wenn Board für 5 V ausgelegt). |
-| C2 | Sensor Blau / OUT− | Sensor Braun / OUT+ | +11,5 bis +12,5 V. |
-| C3 | ESP32 GND | ESP32 3V3 | Nahe +3,3 V (3,15–3,45 V als Prüfkorridor). |
-| C4 | ESP32 GND | PC817 Pin 4 (GPIO4 noch frei) | Ohne Metall mindestens 2,8 V, höchstens die gemessene 3V3-Spannung, abgesehen von Messgeräte-Toleranz. |
-| C5 | ESP32 GND | PC817 Pin 4 | Mit einem Stahlstück vor der Sensorfläche: 0 bis 0,5 V. |
-| C6 | ESP32 GND | PC817 Pin 4 | Stahlstück weg: wieder nahe 3,3 V. Mindestens fünfmal wiederholen. |
+| C1 | M6 ESP32 GND | M5 ESP32 5V | +4,75 bis +5,25 V (wenn Board für 5 V ausgelegt). |
+| C2 | M11 Sensor Blau / OUT− | M10 Sensor Braun / OUT+ | +11,5 bis +12,5 V. |
+| C3 | M6 ESP32 GND | M7 ESP32 3V3 | Nahe +3,3 V (3,15–3,45 V als Prüfkorridor). |
+| C4 | M6 ESP32 GND | M8 PC817 Pin 4 (GPIO4 noch frei) | Ohne Metall mindestens 2,8 V, höchstens die gemessene 3V3-Spannung, abgesehen von Messgeräte-Toleranz. |
+| C5 | M6 ESP32 GND | M8 PC817 Pin 4 | Mit einem Stahlstück vor der Sensorfläche: 0 bis 0,5 V. |
+| C6 | M6 ESP32 GND | M8 PC817 Pin 4 | Stahlstück weg: wieder nahe 3,3 V. Mindestens fünfmal wiederholen. |
 
 **STOPP:** Eine Messung passt nicht? Schalte aus. Keinen weiteren Draht anschließen. Das gilt auch, wenn die Sensor-LED leuchtet oder der ESP im WLAN ist: Beides beweist nicht, dass der GPIO-Pegel korrekt ist.
 
@@ -129,7 +131,7 @@ Schalte wieder mit Strombegrenzung ein. Wiederhole die Messungen unter Last; bei
 
 **Prüfstufe D – GPIO4 verbinden und Funktion testen**
 
-Nur nach bestandenen Prüfungen A–C: ESP32 zunächst getrennt flashen (siehe Abschnitt 3), Netzteil ausschalten, das freie Ende von R3 an GPIO4 anschließen, wieder einschalten. Wiederhole die Signalprüfung unter tatsächlicher GPIO-Last direkt am GPIO4: ohne Metall nahe 3,3 V (mindestens 2,8 V, nicht oberhalb 3V3), mit Metall höchstens 0,6 V. Bei Abweichung sofort ausschalten. Im Log oder in Home Assistant den Impulszähler beobachten. Metall fünfmal mit deutlichen Pausen annähern und entfernen: fünf zusätzliche Impulse, keine weiteren bei Stillstand. Mehrfach neu starten und danach kontrollieren, dass kein Verbrauch ohne Bewegung hinzugezählt wird. Für Hardwarefreigabe zusätzlich Einschalt-/Ausschaltverhalten und Signalform per Oszilloskop kontrollieren: Ein Multimeter kann kurze Spitzen nicht erfassen. Am echten Zähler mehrere Volumenmessungen und Temperatur-/Langzeittest durchführen.
+Nur nach bestandenen Prüfungen A–C: ESP32 zunächst getrennt flashen (siehe Abschnitt 3), Netzteil ausschalten, das freie Ende von R3 an GPIO4 anschließen, wieder einschalten. Wiederhole die Signalprüfung unter tatsächlicher GPIO-Last direkt am GPIO4 (schwarze Spitze M6, rote Spitze M9, V⎓/20 V): ohne Metall nahe 3,3 V (mindestens 2,8 V, nicht oberhalb 3V3), mit Metall höchstens 0,6 V. Bei Abweichung sofort ausschalten. Im Log oder in Home Assistant den Impulszähler beobachten. Metall fünfmal mit deutlichen Pausen annähern und entfernen: fünf zusätzliche Impulse, keine weiteren bei Stillstand. Mehrfach neu starten und danach kontrollieren, dass kein Verbrauch ohne Bewegung hinzugezählt wird. Für Hardwarefreigabe zusätzlich Einschalt-/Ausschaltverhalten und Signalform per Oszilloskop kontrollieren: Ein Multimeter kann kurze Spitzen nicht erfassen. Am echten Zähler mehrere Volumenmessungen und Temperatur-/Langzeittest durchführen.
 
 Weitere technische Hintergründe, Berechnungen und die Prüfliste zur Hardwarefreigabe findest du in [Hardwareprüfung](docs/hardware-pruefung.md). Die neue Schaltung einschließlich R3 ist noch nicht praktisch freigegeben. Verwende ein geeignetes, kurzschlussgeschütztes 5-V-Kleinspannungsnetzteil mit sicherer Netztrennung und einen für die reale Last spezifizierten Wandler. Vor Dauerbetrieb Überstromschutz passend zur Stromaufnahme und Leitungsbelastbarkeit vorsehen; keine offenen Lötstellen oder losen Steckkontakte in feuchter Umgebung.
 
