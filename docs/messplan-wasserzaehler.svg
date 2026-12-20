@@ -10,11 +10,11 @@ text{font-family:DejaVu Sans,Arial,sans-serif;fill:#18324b;font-size:24px}
 <text x="40" y="99">ESP32-C3 · PC817 (DIP-4) · NPN NO · 5 V → 12 V</text>
 <text x="470" y="155" class="m">M1–M11 = Messstellen für die Prüfspitzen, keine weiteren Bauteile.</text>
 <rect x="45" y="135" width="340" height="120" rx="14" class="box"/>
-<text x="63" y="174" class="b">5-V-Netzteil</text><text x="65" y="213">+5 V</text><text x="238" y="213">GND / −</text>
-<path d="M100 255V350 M100 290H1240V470" class="wire red"/>
-<path d="M280 255V350 M280 320H1400V470" class="wire blue"/>
+<text x="63" y="174" class="b" style="font-size:24px">5-V-Quelle für Wandler</text><text x="65" y="213">+5 V</text><text x="238" y="213">GND / −</text>
+<path d="M100 255V350" class="wire red"/>
+<path d="M280 255V350" class="wire blue"/>
 <circle cx="100" cy="290" r="8" fill="#b83230"/><circle cx="280" cy="320" r="8" fill="#285a9a"/>
-<text x="470" y="277" class="b">5 V und GND parallel verteilen</text>
+<text x="470" y="277" class="b" style="font-size:22px">Nur diese Quelle versorgt den Wandler</text>
 <rect x="45" y="350" width="340" height="170" rx="14" class="box"/>
 <text x="63" y="390" class="b">Step-up 5 → 12 V</text>
 <text x="63" y="433" class="m">M1 IN+</text><text x="222" y="433" class="m">M2 IN−</text>
@@ -37,7 +37,7 @@ text{font-family:DejaVu Sans,Arial,sans-serif;fill:#18324b;font-size:24px}
 <g style="font-weight:bold;fill:white"><text x="696" y="662" style="fill:white">1</text><text x="696" y="752" style="fill:white">2</text><text x="852" y="662" style="fill:white">4</text><text x="852" y="752" style="fill:white">3</text></g>
 <rect x="1150" y="470" width="305" height="355" rx="14" class="box"/>
 <text x="1165" y="506" class="b">ESP32-C3</text>
-<text x="1192" y="546" class="m">M5 5V</text><text x="1324" y="546" class="m">M6 GND</text>
+<text x="1192" y="546" class="m">M5 5V / USB-C</text><text x="1324" y="546" class="m">M6 GND</text>
 <text x="1165" y="598" class="m">M7 3V3</text><text x="1165" y="673" class="m">M9 GPIO4</text><text x="1165" y="779" class="m">M6 GND</text>
 <path d="M1150 591H1100V510H960V540" class="wire red"/>
 <text x="907" y="490" class="b">R2: 10 kΩ</text>
@@ -55,7 +55,7 @@ text{font-family:DejaVu Sans,Arial,sans-serif;fill:#18324b;font-size:24px}
 <text x="420" y="832" class="s">* R1 = 2,2 kΩ nur nach bestandener Messprüfung.</text>
 <text x="420" y="858" class="s">Kreuzung ohne Punkt = keine Verbindung. R1/R2/R3: je ≥ 0,25 W.</text>
 <rect x="40" y="878" width="1420" height="130" rx="14" fill="#fff1df" stroke="#db9f58" stroke-width="3"/>
-<text x="58" y="909" class="b" style="fill:#914600">Erst messen, dann GPIO4 anschließen!</text>
+<text x="58" y="909" class="b" style="fill:#914600">ESP32 nur über USB-C versorgen!</text>
 <text x="58" y="948">M6 schwarz / M8 rot: ohne Metall nahe 3,3 V; mit Metall 0–0,5 V.</text>
-<text x="58" y="984">M9 erst nach Prüfung verbinden. Kein USB parallel zu 5 V. Niemals 12 V am ESP.</text>
+<text x="58" y="984">M9 erst nach Prüfung. Wandler-5V nicht mit ESP32-5V/GND verbinden. Niemals 12 V am ESP.</text>
 </svg>
