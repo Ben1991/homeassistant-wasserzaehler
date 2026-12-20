@@ -441,7 +441,7 @@ sensor:
 
   - platform: template
     id: water_flow
-    name: "Wasserverbrauch aktuell"
+    name: "Wasserdurchfluss aktuell"
     unit_of_measurement: "L/min"
     accuracy_decimals: 2
     device_class: volume_flow_rate
@@ -559,7 +559,7 @@ sensor:
 
   - platform: template
     id: water_run_minutes
-    name: "Wasser Dauerverbrauch"
+    name: "Dauer des laufenden Wasserverbrauchs"
     unit_of_measurement: "min"
     accuracy_decimals: 1
     device_class: duration
@@ -663,7 +663,7 @@ sensor:
 
   - platform: template
     id: water_forecast_volume
-    name: "Wasser Jahresverbrauch Prognose"
+    name: "Voraussichtlicher Wasser-Jahresverbrauch"
     unit_of_measurement: "m³"
     accuracy_decimals: 3
     device_class: water
@@ -679,7 +679,7 @@ sensor:
 
   - platform: template
     id: water_forecast_balance
-    name: "Wasser Nachzahlung Prognose"
+    name: "Voraussichtlicher Wasser-Abrechnungssaldo"
     unit_of_measurement: "EUR"
     accuracy_decimals: 2
     device_class: monetary
@@ -687,7 +687,7 @@ sensor:
 
   - platform: template
     id: water_forecast_payment
-    name: "Wasser empfohlener Abschlag"
+    name: "Empfohlener Betrag je Wasser-Abschlagszahlung"
     unit_of_measurement: "EUR"
     accuracy_decimals: 2
     device_class: monetary
@@ -1185,7 +1185,7 @@ text_sensor:
   # Zeitstempel wechselt auch ohne Wasserverbrauch. HA erkennt offline,
   # wenn dieser nicht mehr ankommt (oder die API-Verbindung abbricht).
   - platform: template
-    name: Heartbeat
+    name: "Letztes Lebenszeichen"
     id: water_heartbeat
     device_class: timestamp
     entity_category: diagnostic
