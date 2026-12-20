@@ -1,5 +1,5 @@
 # Wasserzaehler V2 – ESP32-C3 Super Mini, Diehl ALTAIR, NPN NO, GPIO4.
-# NUR geprueftes 3,3-V-Signal oder Optokoppler an GPIO4 anschliessen.
+# NPN-Sensor nur ueber den PC817-Signalpfad aus der README anschliessen; niemals 12 V an GPIO4.
 # Annahme: 1 Liter/Impuls, vor Kalibrierung anhand realen Verbrauchs pruefen.
 # Nach Kalibrierung Pulsfaktor nicht ohne Migration aendern.
 # Vor dem Update Zaehlerstand und bisherige Periodenwerte sichern.

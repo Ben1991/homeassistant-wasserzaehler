@@ -2,7 +2,7 @@
 
 Mit einem kleinen ESP32 und einem induktiven Sensor kannst du einen geeigneten analogen Wasserzähler auslesen und deinen Wasserverbrauch in Home Assistant überwachen. Du siehst, wie viel Wasser gerade fließt, wie sich dein Verbrauch entwickelt und ob deine Abschläge voraussichtlich ausreichen. Die Auswertung läuft lokal, ohne Cloud und ohne Abo.
 
-**Stand V2:** Die USB-Testfirmware wurde mit einem ESP32-C3 Super Mini und einem NPN-Sensor am Labortest erfolgreich ausgeführt. Die Impulserkennung funktioniert. Die endgültige Montage, der Impulsfaktor am echten Wasserzähler und die vollständige V2 müssen noch im Praxiseinsatz bestätigt werden.
+**Stand V2:** Die USB-Testfirmware wurde mit einem ESP32-C3 Super Mini und einem NPN-Sensor am Labortest erfolgreich ausgeführt. Die frühere Testverdrahtung ist nach einem Überhitzungsvorfall nicht als sicherer Aufbau anzusehen. Die folgende überarbeitete PC817-Schaltung ist anhand der Datenblätter und rechnerisch geprüft, aber noch nicht am realen Aufbau erprobt. Auch Impulsfaktor und vollständige V2 sind noch nicht im Praxiseinsatz bestätigt. Verwende die alte direkte Verdrahtung nicht mehr.
 
 ## Was bringt mir das?
 
@@ -19,7 +19,7 @@ Ein induktiver Sensor erkennt eine bewegliche metallische Fläche im Zählwerk. 
 
 | Zähler | Status |
 |---|---|
-| Diehl Metering ALTAIR mit beweglicher metallischer Fläche | Zielmodell des Projekts; der Sensortest ist bestanden, die Zählung am montierten Zähler noch nicht bestätigt. |
+| Diehl Metering ALTAIR mit beweglicher metallischer Fläche | Zielmodell des Projekts; die Zählung am montierten Zähler ist noch nicht bestätigt. |
 | [ALTAIR V3](https://www.diehl.com/metering/de/produkte-loesungen/produkte/wasserzaehler/altair-v3-de/) | Hersteller unterstützt IZAR-Module; Eigenschaften des DIY-Abgriffs müssen an der konkreten Variante geprüft werden. |
 | [ALTAIR MCI V5](https://www.diehl.com/metering/de/produkte-loesungen/produkte/wasserzaehler/altair-mci-v5-de/) | Hersteller dokumentiert einen vorbereiteten Impulsausgang mit 1 l/Impuls. Das ist keine Bestätigung der DIY-Sensor-Kompatibilität. |
 | Andere mechanische Zähler | Nur bei geeigneter metallischer Zielfläche und einem reproduzierbaren Impulssignal. Nicht getestet. |
@@ -35,27 +35,57 @@ Die voreingestellte Impulsgröße von **1 Liter pro Impuls** ist eine Annahme. K
 | [ESP32-C3 Super Mini](https://www.amazon.de/s?k=ESP32-C3+Super+Mini&tag=bema19910e-21) | Die Firmware ist für dieses Board und GPIO4 ausgelegt. |
 | [Heschen LJ18A3-8-Z/BX](https://www.amazon.de/s?k=Heschen+LJ18A3-8-Z%2FBX&tag=bema19910e-21) | NPN-Schließer (NO), 10–30 V DC, nominell 8 mm Schaltabstand. |
 | [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Prüfe Eingang, Ausgang, Polarität und Belastbarkeit. |
-| [Optokoppler-Eingangsmodul](https://www.amazon.de/s?k=Optokoppler+12V+Eingang+3.3V+Ausgang&tag=bema19910e-21) | Empfohlen: ein für NPN-Signale geeigneter 12-V-Eingang und ein passiver Open-Collector-Ausgang mit 3,3-V-Pull-up. |
-| [2,2-kΩ-Widerstand](https://www.amazon.de/s?k=2.2k+Ohm+Metallfilm+Widerstand&tag=bema19910e-21) | Pull-up für einen geeigneten Open-Collector-Ausgang. |
+| [PC817 DIP-4](https://www.amazon.de/s?k=PC817+DIP4&tag=bema19910e-21) | Einzelbauteil mit vier Pins, kein beliebiges Modul. Pinbelegung anhand des Herstellerdatenblatts prüfen. |
+| [Widerstände 1,5 kΩ und 10 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Je einer, mindestens 0,25 W. 1,5 kΩ begrenzt den LED-Strom, 10 kΩ ist der Pull-up am ESP32. |
 | [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel](https://www.amazon.de/s?k=USB-C+Datenkabel&tag=bema19910e-21), [5-V-Netzteil](https://www.amazon.de/s?k=USB+Netzteil+5V&tag=bema19910e-21) | Verwende eine ausreichend belastbare Stromversorgung und ein Datenkabel für das Flashen. |
 | [Multimeter](https://www.amazon.de/s?k=Multimeter+Gleichspannung&tag=bema19910e-21), [Lötzubehör](https://www.amazon.de/s?k=L%C3%B6tstation+Elektronik&tag=bema19910e-21), [Schrumpfschlauch](https://www.amazon.de/s?k=Schrumpfschlauch+Sortiment&tag=bema19910e-21) | Zum Prüfen, Verbinden und Isolieren auf der Werkbank. |
 | [Kunststoffgehäuse](https://www.amazon.de/s?k=Kunststoff+Elektronikgeh%C3%A4use&tag=bema19910e-21), [Montageband](https://www.amazon.de/s?k=abnehmbares+doppelseitiges+Montageband&tag=bema19910e-21) | Halterung und Gehäuse müssen für den Aufstellort geeignet sein. |
 
 ### Sicherheit und Anschluss
 
-Arbeite stromlos auf einer trockenen Werkbank. Öffne das Zählwerk nicht, entferne keine Plomben und belaste keine wasserführenden Leitungen. Verwende eine zulässige, abnehmbare Halterung. Das Gerät ist keine Sicherheitseinrichtung und kann einen Wasserschaden nicht zuverlässig verhindern. Verwende es nicht als alleinige Steuerung einer Wasserabsperrung.
+**Wichtig: Alte direkte Verdrahtung nicht weiterverwenden.** Wenn ein ESP32 sehr heiß geworden ist oder möglicherweise 12 V an einem GPIO anlagen, trenne alle Stromquellen und ersetze das Board. Es kann auch dann beschädigt sein, wenn es noch startet. Nicht erneut am PC anschließen. Bei Hitze, Geruch oder Rauch sofort ausschalten.
 
-Der [Heschen-Sensor](https://heschen.com/de/products/lj18a3-8-z-bx) benötigt eine höhere Spannung als der ESP32. Verbinde niemals 12 V mit GPIO4 oder 3V3. Empfohlen wird eine geeignete Signaltrennung:
+Arbeite stromlos auf einer trockenen Werkbank mit einem geeigneten 5-V-Kleinspannungsnetzteil (z. B. 2 A) und Strombegrenzung für den Ersttest. Keine Netzspannungsarbeiten. Die Schaltung benötigt ein Multimeter. Wenn du noch nie gelötet oder gemessen hast, lass den Erstaufbau von einer erfahrenen Person kontrollieren. Öffne das Zählwerk nicht und entferne keine Plomben. Das System ist keine Sicherheitseinrichtung.
 
-![Lötplan Wasserzähler: 5-V- und 12-V-Versorgung, NPN-Sensor, Optokoppler, 2,2-kΩ-Pull-up und GPIO4](docs/loetplan-wasserzaehler.png)
+#### Warum brauchen wir drei Spannungen?
+
+- **5 V:** Das Netzteil versorgt den ESP32 über seinen 5-V-Anschluss und gleichzeitig den Eingang des Step-up-Wandlers. Die beiden Verbraucher werden parallel angeschlossen, nicht hintereinander.
+- **12 V:** Der Wandler erhöht 5 V auf 12 V, damit der Heschen-Sensor (10–30 V) arbeiten kann. Diese Spannung darf niemals auf ESP32-Pins gelangen.
+- **3,3 V:** Der ESP32 stellt für sein digitales Signal 3,3 V bereit. Der Optokoppler überträgt das Signal mittels Licht: Sein Eingang enthält eine kleine LED, sein Ausgang einen lichtgesteuerten Schalter. Der 1,5-kΩ-Widerstand begrenzt den LED-Strom. Der 10-kΩ-Pull-up zieht die Signalleitung auf 3,3 V, wenn der Schalter offen ist. Erkennt der Sensor Metall, zieht der Optokoppler das Signal auf GND (0 V). Das passt zur invertierten GPIO4-Konfiguration.
+
+![Anschlussplan mit PC817, 1,5-kΩ-Vorwiderstand und 10-kΩ-Pull-up](docs/loetplan-wasserzaehler.png)
 
 [Anschlussplan in voller Auflösung öffnen](docs/loetplan-wasserzaehler.png)
 
-Die braune Sensorader kommt an 12 V (OUT+), die blaue an OUT− und die schwarze an den Signaleingang des Optokopplers. Dessen Ausgang verbindet GPIO4 bei erkanntem Metall mit GND. Der Widerstand liegt zwischen **3V3 und GPIO4**, nicht zwischen 12 V und dem ESP32. Die Grafik stellt die Anschlüsse schematisch dar, nicht die tatsächliche Pin-Anordnung der Platinen.
+#### Lötanleitung – eine Verbindung nach der anderen
 
-Der Plan setzt ein fertiges, für 12 V ausgelegtes Optokoppler-Eingangsmodul mit passivem Kollektor-/Emitter-Ausgang voraus, nicht eine nackte Optokoppler-LED. Prüfe die Anschlussbezeichnungen und die NPN-Kompatibilität anhand seines Datenblatts. Bei gemeinsamer Stromversorgung mit nicht isoliertem Wandler besteht keine vollständige galvanische Trennung der Stromkreise. Spannungswandler-Ausgänge vor dem Anschluss messen. Ein direkter Anschluss ohne Optokoppler ist nur bei einem nachweislich 3,3-V-kompatiblen Open-Collector-Signal zulässig; NPN allein garantiert das nicht. Bei einem nicht isolierten Wandler sind die Minusanschlüsse üblicherweise intern verbunden. Prüfe das im stromlosen Zustand.
+Alle Verbindungen nur bei ausgeschaltetem Netzteil und abgezogenem USB-Kabel herstellen. Die Grafik zeigt Netze, keine maßstabsgetreue Platinenbelegung. Prüfe die Aufdrucke am tatsächlichen Board und Wandler. Widerstände haben keine Polung.
 
-Lasse GPIO4 zunächst getrennt und prüfe das Ausgangssignal mit Pull-up gegen ESP32-GND: ohne Metall ungefähr 3,3 V, bei Metall ungefähr 0 V. Die Schaltung darf nie eine höhere Spannung an den GPIO abgeben. Ist die Ausgangsschaltung unklar, verwende Signaltrennung statt zu experimentieren.
+| Schritt | Verbindung |
+|---|---|
+| 1 | Netzteil +5 V → Wandler IN+ und ESP32 5V (zwei separate Leitungen vom Netzteil). |
+| 2 | Netzteil Minus → Wandler IN− und ESP32 GND. GND bedeutet Bezugspunkt/Minus, nicht +5 V. |
+| 3 | ESP32 noch abtrennen. Nur den Wandler einschalten, OUT+ gegen OUT− messen und auf 12,0 V einstellen. Bei festem Wandler die Ausgangsspannung kontrollieren. Ausschalten. |
+| 4 | Sensor Braun → Wandler OUT+; Sensor Blau → Wandler OUT−. |
+| 5 | Einen 1,5-kΩ-Widerstand zwischen Wandler OUT+ und PC817 Pin 1 (Anode) löten. |
+| 6 | Sensor Schwarz → PC817 Pin 2 (Kathode). Schwarz niemals direkt an GPIO4 anschließen. |
+| 7 | PC817 Pin 3 (Emitter) → ESP32 GND. |
+| 8 | PC817 Pin 4 (Kollektor) → ein Ende des 10-kΩ-Widerstands. Das andere Ende → ESP32 3V3. |
+| 9 | Einen Draht von Pin 4 für GPIO4 vorbereiten, zunächst **nicht mit GPIO4 verbinden**. Lötstellen isolieren und auf Kurzschlüsse kontrollieren. |
+| 10 | Erst nach der unten beschriebenen Spannungsprüfung den vorbereiteten Draht stromlos mit GPIO4 verbinden. |
+
+Beim PC817 bedeutet der Punkt auf der Oberseite Pin 1. Von oben betrachtet befindet sich bei Punkt oben links Pin 2 darunter, Pin 3 unten rechts und Pin 4 oben rechts. Nicht von der Lötseite abzählen. Verwende keinen unbekannten Optokoppler-Modulaufbau als Ersatz.
+
+Der Wandler darf über einen gemeinsamen Minusanschluss verfügen: Dadurch wird er nicht überbrückt, weil er die positive Spannung erhöht. Ausgangsminus ist nicht mit der schwarzen Signalleitung gleichzusetzen. Bei einem nicht isolierten Wandler teilen sich beide Stromkreise GND; der Optokoppler schützt durch die getrennten Signalpfade, aber die gesamte Schaltung ist nicht galvanisch isoliert. Keine separate USB-Stromquelle parallel zur externen 5-V-Versorgung anschließen. Für die Erstinstallation den ESP32 vollständig vom übrigen Aufbau trennen.
+
+#### Vor dem Anschluss von GPIO4: Multimeter-Test
+
+1. Prüfe im stromlosen Zustand, ob die Verkabelung genau der Tabelle entspricht und keine Lötbrücke entstanden ist. Schließe dann einen unbeschädigten ESP32 wie beschrieben an 5 V an, GPIO4 bleibt frei.
+2. Schalte mit strombegrenzter 5-V-Versorgung ein. Miss die 5-V-Versorgung, am Sensor Braun gegen Blau etwa 12 V und am ESP32 3V3 gegen GND etwa 3,3 V.
+3. Schwarze Messspitze an ESP-GND, rote Messspitze an PC817 Pin 4. Ohne Metall muss der Wert nahe 3,3 V liegen (mindestens 2,8 V, nicht höher als die gemessene 3V3-Schiene). Mit Metall muss er unter 0,5 V liegen. Wiederhole mehrmals. Bei dauerhaft LOW, unklaren oder höheren Pegeln nicht anschließen.
+4. Ausschalten. GPIO4 verbinden, einschalten, beide Zustände und Impulse prüfen. Bei Überhitzung ausschalten. Mehrfach neu starten, verschiedene Durchflüsse und schließlich die Langzeitstabilität testen. Ein Multimeter kann kurze Spannungsspitzen nicht erkennen; für die endgültige Hardwarefreigabe Einschaltverhalten und Signal mit einem Oszilloskop prüfen.
+
+Weitere technische Hintergründe, Berechnungen und die Prüfliste zur Hardwarefreigabe findest du in [Hardwareprüfung](docs/hardware-pruefung.md). Die neue Schaltung ist noch nicht praktisch freigegeben.
 
 ## 3. Software installieren
 
@@ -80,7 +110,7 @@ Trage in die lokale `secrets.yaml` den WLAN-Namen und das Passwort sowie einen z
 
 1. Installiere und starte den ESPHome Device Builder, sofern deine HA-Installationsart ihn unterstützt.
 2. Importiere die YAML oder lege sie im ESPHome-Konfigurationsordner ab. Ergänze die Secrets.
-3. Verbinde den ESP32 über USB, wähle **Install** und die USB-Installation. Alternativ lade die Factory-Firmware herunter und flashe sie über [ESPHome Web](https://web.esphome.io/).
+3. Trenne den ESP32 vollständig von Sensor, Wandler und externer Stromversorgung. Verbinde ihn über USB, wähle **Install** und die USB-Installation. Alternativ lade die Factory-Firmware herunter und flashe sie über [ESPHome Web](https://web.esphome.io/).
 4. Nach dem Flashen zeigen die Logs die Verbindung zum WLAN und die IP-Adresse an.
 
 ### Alternativ unter Windows
@@ -102,7 +132,7 @@ py -3.12 -c "import secrets,base64; print(base64.b64encode(secrets.token_bytes(3
 
 ## 4. Sensor am Wasserzähler testen
 
-1. Prüfe zunächst auf der Werkbank, ob der Sensor mit einem Metallstück reproduzierbar schaltet. Der ESP32 muss dabei pro Erkennung einen Impuls zählen.
+1. Nach der Spannungsprüfung und stromlosen Verbindung von GPIO4 prüfe zunächst auf der Werkbank, ob der Sensor mit einem Metallstück reproduzierbar schaltet. Der ESP32 muss dabei pro Erkennung einen Impuls zählen.
 2. Befestige den Sensor mit einer geeigneten nichtmetallischen Halterung am Zählwerk, ohne dieses zu verändern. Richte ihn so aus, dass er bei einer Umdrehung der metallischen Fläche einmal ein- und ausschaltet.
 3. Lies den Zähler ab, lass beispielsweise 10–20 Liter Wasser laufen und vergleiche den neuen mechanischen Zählerstand mit den zusätzlich gezählten Impulsen. Berechne: Liter pro Impuls = gemessene Liter / gezählte Impulse. Wiederhole die Messung bei verschiedenen Durchflüssen.
 4. Übernimm den bestätigten Impulsfaktor in der YAML und flashe gegebenenfalls nochmals. Setze danach den digitalen Zählerstand. Die Erkennung einer Bewegung allein bestätigt den korrekten Volumenfaktor nicht.
@@ -146,6 +176,7 @@ Für ein Update sichere zuerst den Zählerstand, die Periodenwerte, den bisherig
 | Problem | Prüfen |
 |---|---|
 | ESP32 wird nicht erkannt | Datenkabel, USB-Anschluss, COM-Port und ggf. Boot-Modus prüfen. |
+| ESP32 wird ungewöhnlich heiß | Sofort stromlos machen, nicht am PC anschließen; Verdrahtung und Versorgung prüfen, beschädigtes Board ersetzen. |
 | Dauerhaft HIGH/LOW oder keine Impulse | Sensorversorgung, Pegel am getrennten GPIO, Halterung und Metallziel kontrollieren. |
 | Verbrauch zu hoch oder zu niedrig | Impulsfaktor real messen; auf doppelte oder fehlende Impulse achten. |
 | WLAN-Verbindung fehlt | 2,4-GHz-WLAN, Secrets, Empfang, IP-Adresse kontrollieren. |
