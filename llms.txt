@@ -22,6 +22,8 @@ Development project: the old USB test firmware counted NPN sensor transitions on
 - [Related gas meter project](https://github.com/Ben1991/homeassistant-gaszaehler)
 - [Releases](https://github.com/Ben1991/homeassistant-wasserzaehler/releases)
 
+- [HA display names without entity ID changes](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/anzeigenamen.md)
+
 ## Search terminology
 
 German: analoge Wasseruhr auslesen, Wasserzähler ESPHome, Wasserverbrauch messen, induktiver Näherungssensor, LJ18A3-8-Z/BX, PC817, Diehl ALTAIR, Wasser Energiedashboard, Wasserkosten. English: Home Assistant water meter reader, ESPHome water pulse counter, ESP32 inductive proximity sensor, water consumption monitoring, wastewater costs, water flow, leak indication.
