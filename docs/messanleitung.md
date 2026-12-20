@@ -6,17 +6,32 @@
 
 Die violetten Markierungen zeigen die Stellen, an denen die Messspitzen angesetzt werden. Sie sind keine Bauteile oder zusätzlichen Verbindungen. M8 liegt **vor** R3 (PC817 Pin 4), M9 **nach** R3 (GPIO4). M6 bezeichnet in beiden Positionen den GND-Anschluss desselben ESP32. Die Zeichnung ist ein Anschlussplan, keine maßstabsgetreue Platinenabbildung: Aufdrucke und Datenblätter der tatsächlichen Teile prüfen.
 
+## Wann kommt welche Messung?
+
+Arbeite die [Aufbauanleitung](../README.md#4-aufbau-und-messungen) in dieser Reihenfolge ab. Die Firmware wird vorher auf dem losen ESP32 installiert.
+
+| Wann? | Messungen | Was ist angeschlossen? |
+|---|---|---|
+| Vor dem Löten | A5–A7 | Nur die einzelnen Widerstände, keine Versorgung |
+| Wandler angeschlossen, noch ohne Strom | A1, A2, A14, A15 | Nur Wandler an der abgezogenen 5-V-Versorgungsleitung |
+| Wandler einschalten | B1, B2 | Nur Wandler an strombegrenzter 5-V-Versorgung |
+| Alles außer GPIO4 verdrahtet, wieder ohne Strom | A1–A4, A8–A16 (A5–A7 nur falls noch nicht geprüft) | Gesamter Aufbau, freies R3-Ende isoliert, Netzteil und USB abgezogen |
+| Aufbau unter Spannung, GPIO4 noch frei | C1–C6 | Gesamter Aufbau an 5 V, R3-Ende nicht an GPIO4 |
+| Nach bestandener Stufe C: stromlos R3 an GPIO4 anschließen | D1–D3 nach erneutem Einschalten | Gesamter Aufbau, kein USB |
+
+Achte bei jedem Wechsel der Verdrahtung darauf, dass wirklich alle Stromquellen getrennt sind. Bei unklaren oder falsch gemessenen Werten nicht zur nächsten Stufe wechseln.
+
 ## 1. Multimeter vorbereiten
 
 - Schwarzes Kabel in **COM**, rotes in **V/Ω** (oft VΩHz). Niemals die A- oder mA-Buchse benutzen; eine Strommessung parallel zur Versorgung kann einen Kurzschluss erzeugen.
-- Für Spannung: **V⎓ / DC V** (durchgezogene Linie über gestrichelter Linie), nicht V~. Automatische Bereichswahl oder bei manueller Wahl 20 V; bei unbekannter Spannung zunächst höher. Für alle Spannungsmessungen gilt dieselbe Einstellung.
+- Für Spannung: **V⎓ / DC V** (durchgezogene Linie über gestrichelter Linie), nicht V~. Automatische Bereichswahl oder bei manueller Wahl 20 V; bei unbekannter Spannung zunächst höher. Für alle Spannungsmessungen gilt dieselbe Einstellung. Ein negatives Vorzeichen bedeutet bei den erwarteten positiven Versorgungsspannungen: Messspitzen oder Verdrahtung prüfen, vorher ausschalten.
 - Für Widerstände: **Ω**, automatische Bereichswahl oder 20 kΩ. Nur stromlos und am einzelnen, elektrisch getrennten Widerstand messen.
 - Für Durchgang: Symbol Lautsprecher/Schallwellen. Halte die Spitzen kurz zusammen: Das Gerät sollte piepen bzw. nahezu 0 Ω anzeigen; voneinander getrennt sollte es OL anzeigen. Nur stromlos messen.
 - Stelle die Schaltung auf eine trockene, nichtleitende Unterlage. Verwende isolierte Messspitzen, möglichst geeignete isolierte Messklemmen. Keine benachbarten Pins mit einer Spitze überbrücken. Vor jedem Umstecken, Löten oder Wechsel zwischen Spannung und Widerstand alle Versorgungen entfernen. Bei fehlender Erfahrung Hilfe holen.
 
 ## 2. Stufe A – stromlos prüfen
 
-Netzteil und USB abziehen, Entladung abwarten. Die folgende Tabelle gilt jeweils für die bereits aufgebauten Teilstücke. Nicht angeschlossene Teile bleiben getrennt. Prüfe vor Widerstand/Durchgang die Spannungsfreiheit der tatsächlich angeschlossenen Stromkreise. Bei Restspannung weiter warten; Kondensatoren nicht kurzschließen.
+Netzteil und USB abziehen, Entladung abwarten. Die folgenden Tabellen gelten jeweils für die bereits aufgebauten Teilstücke (siehe Ablauf oben). Nicht angeschlossene Teile bleiben getrennt. Prüfe vor Widerstand/Durchgang die Spannungsfreiheit der tatsächlich angeschlossenen Stromkreise. Bei Restspannung weiter warten; Kondensatoren nicht kurzschließen.
 
 | Messung | Multimeter | Schwarze Spitze | Rote Spitze | Sollwert / Kontrolle |
 |---|---|---|---|---|
@@ -74,7 +89,7 @@ Strombegrenzte Versorgung einschalten, USB bleibt getrennt. Beide Versorgungs- u
 
 ## 5. Stufe D – GPIO4 verbinden und prüfen
 
-Erst A–C vollständig bestehen. Ausschalten, den ESP32 vollständig vom Rest trennen, separat per USB flashen. USB wieder abziehen. Stromlos den ESP32 wieder anschließen und das freie Ende von R3 an GPIO4 (M9) löten. Mit der vorgesehenen 5-V-Versorgung einschalten.
+Erst A–C vollständig bestehen. Die Firmware sollte bereits nach [Schritt 3 der README](../README.md#3-firmware-installieren-noch-ohne-sensor) installiert sein. Falls nicht, zuerst alle Stromquellen abziehen, ESP32 vollständig vom übrigen Aufbau trennen, separat per USB flashen und USB wieder abziehen. Danach den ESP32 stromlos wieder wie im Plan anschließen und die Prüfungen A und C wiederholen. Schalte aus, ziehe die Versorgung ab und verbinde das freie Ende von R3 mit GPIO4 (M9). Schalte mit der vorgesehenen 5-V-Versorgung wieder ein.
 
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
@@ -82,6 +97,20 @@ Erst A–C vollständig bestehen. Ausschalten, den ESP32 vollständig vom Rest t
 | D2 | V⎓, 20 V | M6 ESP-GND | M9 GPIO4 | Mit Metall: 0 bis 0,6 V |
 | D3 | V⎓, 20 V | M6 ESP-GND | M9 GPIO4 | Metall weg: wie D1; D2/D3 fünfmal wiederholen |
 
-Bei Abweichung ausschalten. Impulszähler im Log oder Home Assistant prüfen: fünf getrennte Annäherungen ergeben fünf Impulse, Stillstand darf keinen weiteren Impuls ergeben. USB und externe Versorgung niemals parallel anschließen.
+Bei Abweichung ausschalten. Erst nach bestandener D1–D3 den Impulszähler in [Home Assistant](../README.md#5-home-assistant-verbinden-und-impulse-testen) prüfen: fünf getrennte Annäherungen ergeben fünf zusätzliche Impulse, Stillstand darf keinen weiteren Impuls ergeben. USB und externe Versorgung niemals parallel anschließen.
+
+## 6. Was tun, wenn eine Messung nicht passt?
+
+| Beobachtung | Mögliche Ursache / nächster Schritt |
+|---|---|
+| B2 zeigt ungefähr 5 V statt 12 V | Falscher Wandler, falsche Anschlüsse oder nicht eingestellt. Strom trennen und Herstelleranleitung prüfen. |
+| C3 zeigt keine 3,3 V oder der ESP wird heiß | Falsche Versorgung, Lötbrücke oder defektes Board. Sofort ausschalten, beschädigtes Board nicht am PC anschließen. |
+| M8 zeigt dauerhaft 0 V | Metall entfernen; PC817-Pinbelegung, Kurzschluss oder Sensor-Leckstrom prüfen lassen. |
+| M8 zeigt dauerhaft ca. 3,3 V | Sensorversorgung, Zielabstand, R1 und PC817-Eingang prüfen lassen. |
+| M8 oder M9 zeigt eine Spannung über 3V3 | Sofort ausschalten, Verdrahtung fachkundig prüfen lassen. Bei möglicher GPIO-Überspannung Board ersetzen. |
+| M8 schaltet richtig, aber M9 nicht | R3-Wert, Verbindung und GPIO-Konfiguration prüfen lassen. |
+| Sensor-LED leuchtet, aber in HA werden keine Impulse gezählt | Erst C/D prüfen; danach Impulsbreite, Ausrichtung, Firmware und Diagnoseentität kontrollieren. |
+
+Nicht durch höhere Versorgungsspannungen, direkte GPIO-Verbindungen oder blind geänderte Firmwarefilter versuchen, einen Fehler zu beheben.
 
 **Grenze des Multimeters:** Es zeigt vor allem statische Pegel. Kurze Spannungsspitzen und Impulsformen lassen sich damit nicht zuverlässig beurteilen. Für die endgültige Hardwarefreigabe sind zusätzlich eine geeignete Oszilloskopmessung, Neustart-, Temperatur-, Dauer- und Volumenprüfungen erforderlich. Siehe [Hardwareprüfung](hardware-pruefung.md) und [Disclaimer](../DISCLAIMER.md).
