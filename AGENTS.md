@@ -10,3 +10,9 @@ Dieses Repository enthält die ESPHome-Firmware für einen lokalen Wasserzähler
 - Verändere nur die nötigen Dateien. Bewahre die Lizenz und CLA. Behaupte keine bestandenen Hardwaretests, die nicht durchgeführt wurden.
 - Prüfe YAML, ESPHome-Konfiguration und Kompilierung mit der Version aus requirements.txt. Die CI compiliert ohne Upload. Bei Änderungen der Logik prüfe repräsentative Berechnungen und dokumentiere die Testgrenzen.
 - Erkläre neue Entitäten und Änderungen in verständlichem Deutsch. Halte die README und die Hinweise für Updates aktuell.
+
+## Auffindbarkeit und Projektübersicht
+
+Halte `llms.txt`, den englischen Kurzüberblick und die FAQ der README bei Änderungen an Funktionen, Kompatibilität, Hardwarefreigabe oder Lizenz konsistent. Die Übersicht dient der Orientierung, nicht als Ersatz für die Firmware, die vollständige Anleitung oder die Sicherheitsprüfung. Verwende natürliche Suchbegriffe und unterscheide bestätigte Tests von Annahmen.
+
+Die ursprüngliche interne Textkomponente für den Abrechnungsbeginn ist der persistente Speicher der Datumsentität: Name, ID, Restore-Einstellung und Datentyp nicht ändern. Kein automatisches Aktivieren eines unbekannten Tarifs. Unzuordenbare Impulse nicht auf Kalenderperioden verteilen. Grundkosten in beiden Projekten zeitanteilig berechnen. Die in docs/anzeigenamen.md dokumentierten Sensorumbenennungen wurden ausdrücklich freigegeben. Keine weiteren Entitätsnamen ohne dokumentierte Migrationsentscheidung ändern.

@@ -1,0 +1,31 @@
+# Home Assistant Wasserzähler – ESPHome, ESP32 und induktiver Sensor
+
+> A local ESPHome water meter reader for Home Assistant using an ESP32-C3, an inductive NPN proximity sensor and a PC817 signal interface. Tracks water volume (m³), flow (L/min), estimated drinking-water and wastewater costs, budget alerts and connectivity. The Diehl Metering ALTAIR is the target meter; the revised circuit and full V2 setup are not yet practically validated.
+
+DIY-Wasserleser für geeignete analoge Wasserzähler mit beweglicher Metallfläche: ESP32-C3, induktiver NPN-Sensor und PC817-Signalankopplung. ESPHome überträgt Verbrauch und geschätzte Wasser- und Abwasserkosten lokal an Home Assistant. Entwicklungsprojekt ohne Hardwarefreigabe.
+
+## Status and limits
+
+Development project: the old USB test firmware counted NPN sensor transitions on a bench, but the previous direct wiring is unsafe and must not be used. The revised PC817 circuit, full V2 firmware and mounted meter pulse factor are not yet practically confirmed. Diehl Metering ALTAIR is the target, ALTAIR V3 and MCI V5 are documented manufacturer variants, not verified DIY compatibility. 1 L/pulse is an assumed starting value; calibrate. Never apply 12 V to an ESP32 GPIO. Qualified electrical review and full hardware checks required; no modification to meter, seals or plumbing. Firmware CI is not hardware validation. Cost estimates are not bills, and alerts are not safety devices. This is source-available software (GPL-3.0-only with Commons Clause), not OSI open source. Main is the development branch; consult releases for published versions.
+
+## Documentation
+
+- [German setup guide and compatibility](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/README.md)
+- [ESPHome firmware (source of truth for settings and entities)](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/wasserzaehler.yaml)
+- [Entity reference](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/entitaeten.md)
+- [Electrical measurement checklist](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/messanleitung.md)
+- [Additional settings and troubleshooting](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/weitere-einstellungen.md)
+- [Safety and disclaimer](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/DISCLAIMER.md)
+- [Agent development guidance](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/AGENTS.md)
+- [License (GPL-3.0-only with Commons Clause, source available)](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/LICENSE)
+- [Hardware review and outstanding tests](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/hardware-pruefung.md)
+- [Related gas meter project](https://github.com/Ben1991/homeassistant-gaszaehler)
+- [Releases](https://github.com/Ben1991/homeassistant-wasserzaehler/releases)
+
+- [HA sensor names and migration](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/anzeigenamen.md)
+
+## Search terminology
+
+German: analoge Wasseruhr auslesen, Wasserzähler ESPHome, Wasserverbrauch messen, induktiver Näherungssensor, LJ18A3-8-Z/BX, PC817, Diehl ALTAIR, Wasser Energiedashboard, Wasserkosten. English: Home Assistant water meter reader, ESPHome water pulse counter, ESP32 inductive proximity sensor, water consumption monitoring, wastewater costs, water flow, leak indication.
+
+No private credentials, meter identifiers or billing documents should be posted publicly. Refer to the current firmware and safety documentation rather than inferring wiring or configuration from this summary.

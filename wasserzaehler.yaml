@@ -214,7 +214,8 @@ interval:
           const double factor = ${liters_per_pulse} / 1000.0;
           const auto now = id(ha_time).now();
           const uint32_t day = now.year * 10000u + now.month * 100u + now.day_of_month;
-          const bool valid = now.is_valid() && id(daily_date) == day;
+          const bool valid = now.is_valid() && id(daily_date) == day &&
+              id(monthly_date) == now.year * 100u + now.month && id(yearly_year) == static_cast<uint32_t>(now.year);
           const float day_volume = valid ? id(daily_pulses) * factor : NAN;
           const float month_volume = valid ? id(monthly_pulses) * factor : NAN;
           const float year_volume = valid ? id(yearly_pulses) * factor : NAN;
@@ -418,7 +419,8 @@ sensor:
               id(water_sync_periods).execute();
               const auto now = id(ha_time).now();
               const uint32_t day = now.year * 10000u + now.month * 100u + now.day_of_month;
-              if (now.is_valid() && id(daily_date) == day) {
+              if (now.is_valid() && id(daily_date) == day &&
+                  id(monthly_date) == now.year * 100u + now.month && id(yearly_year) == static_cast<uint32_t>(now.year)) {
                 id(daily_pulses) += delta;
                 id(monthly_pulses) += delta;
                 id(yearly_pulses) += delta;
@@ -439,7 +441,7 @@ sensor:
 
   - platform: template
     id: water_flow
-    name: "Wasserverbrauch aktuell"
+    name: "Wasserdurchfluss aktuell"
     unit_of_measurement: "L/min"
     accuracy_decimals: 2
     device_class: volume_flow_rate
@@ -551,12 +553,13 @@ sensor:
     unit_of_measurement: "m³"
     accuracy_decimals: 3
     device_class: water
+    state_class: total_increasing
     entity_category: diagnostic
     update_interval: never
 
   - platform: template
     id: water_run_minutes
-    name: "Wasser Dauerverbrauch"
+    name: "Dauer des laufenden Wasserverbrauchs"
     unit_of_measurement: "min"
     accuracy_decimals: 1
     device_class: duration
@@ -660,7 +663,7 @@ sensor:
 
   - platform: template
     id: water_forecast_volume
-    name: "Wasser Jahresverbrauch Prognose"
+    name: "Voraussichtlicher Wasser-Jahresverbrauch"
     unit_of_measurement: "m³"
     accuracy_decimals: 3
     device_class: water
@@ -676,7 +679,7 @@ sensor:
 
   - platform: template
     id: water_forecast_balance
-    name: "Wasser Nachzahlung Prognose"
+    name: "Voraussichtlicher Wasser-Abrechnungssaldo"
     unit_of_measurement: "EUR"
     accuracy_decimals: 2
     device_class: monetary
@@ -684,7 +687,7 @@ sensor:
 
   - platform: template
     id: water_forecast_payment
-    name: "Wasser empfohlener Abschlag"
+    name: "Empfohlener Betrag je Wasser-Abschlagszahlung"
     unit_of_measurement: "EUR"
     accuracy_decimals: 2
     device_class: monetary
@@ -1065,6 +1068,8 @@ text:
   - platform: template
     name: Wasser Abrechnungsbeginn
     id: water_bill_start_date
+    # Keep the original name and storage key for OTA migration.
+    internal: true
     entity_category: config
     mode: text
     min_length: 0
@@ -1072,6 +1077,45 @@ text:
     optimistic: true
     restore_value: true
     initial_value: ""
+
+# The legacy template text keeps its original preference key and is the only
+# stored date. The new date entity reads and writes that value, so OTA upgrades
+# and subsequent restarts do not require a separate migration flag or copy.
+datetime:
+  - platform: template
+    type: date
+    id: water_bill_start_picker
+    name: Wasser Abrechnungsbeginn Datum
+    entity_category: config
+    update_interval: 5s
+    lambda: |-
+      const std::string start = id(water_bill_start_date).state;
+      int y = 0, m = 0, d = 0;
+      char extra;
+      if (start.size() != 10 || start[4] != '-' || start[7] != '-' ||
+          sscanf(start.c_str(), "%4d-%2d-%2d%c", &y, &m, &d, &extra) != 3 ||
+          y < 2000 || y > 2099 || m < 1 || m > 12 || d < 1) return {};
+      const int days[] = {31,28,31,30,31,30,31,31,30,31,30,31};
+      const int max_day = days[m-1] + (m == 2 && y % 4 == 0 && (y % 100 != 0 || y % 400 == 0));
+      if (d > max_day) return {};
+      ESPTime result{};
+      result.year = y;
+      result.month = m;
+      result.day_of_month = d;
+      return result;
+    set_action:
+      - lambda: |-
+          if (x.year < 2000 || x.year > 2099) {
+            ESP_LOGW("water", "Abrechnungsjahr ausserhalb 2000-2099.");
+            return;
+          }
+          char value[11];
+          snprintf(value, sizeof(value), "%04u-%02u-%02u",
+                   static_cast<unsigned>(x.year), static_cast<unsigned>(x.month),
+                   static_cast<unsigned>(x.day_of_month));
+          auto call = id(water_bill_start_date).make_call();
+          call.set_value(value);
+          call.perform();
 
 switch:
   - platform: template
@@ -1141,7 +1185,7 @@ text_sensor:
   # Zeitstempel wechselt auch ohne Wasserverbrauch. HA erkennt offline,
   # wenn dieser nicht mehr ankommt (oder die API-Verbindung abbricht).
   - platform: template
-    name: Heartbeat
+    name: "Letztes Lebenszeichen"
     id: water_heartbeat
     device_class: timestamp
     entity_category: diagnostic
@@ -1168,7 +1212,7 @@ text_sensor:
   - platform: template
     name: Wasser Firmware Version
     entity_category: diagnostic
-    lambda: 'return {"2.0"};'
+    lambda: 'return {"2.1-dev"};'
     update_interval: 60s
 
   - platform: version

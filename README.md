@@ -1,10 +1,12 @@
-# Home Assistant Wasserzähler
+# Home Assistant Wasserzähler – ESPHome, ESP32 und induktiver Sensor
 
 Mit einem kleinen ESP32 und einem induktiven Sensor kannst du einen geeigneten analogen Wasserzähler auslesen und deinen Wasserverbrauch in Home Assistant überwachen. Du siehst, wie viel Wasser gerade fließt, wie sich dein Verbrauch entwickelt und ob deine Abschläge voraussichtlich ausreichen. Die Auswertung läuft lokal, ohne Cloud und ohne Abo.
 
 **Stand V2 (Entwicklungsprojekt, keine Hardwarefreigabe):** Die USB-Testfirmware wurde mit einem ESP32-C3 Super Mini und einem NPN-Sensor am Labortest erfolgreich ausgeführt. Die frühere Testverdrahtung ist nach einem Überhitzungsvorfall nicht als sicherer Aufbau anzusehen. Die folgende überarbeitete PC817-Schaltung ist anhand der Datenblätter und rechnerisch geprüft, aber noch nicht am realen Aufbau erprobt. Auch Impulsfaktor und vollständige V2 sind noch nicht im Praxiseinsatz bestätigt. Verwende die alte direkte Verdrahtung nicht mehr.
 
 > **Hinweis zu Sicherheit und Haftung:** KI-gestütztes DIY-Projekt ohne unabhängige fachliche Validierung. Aufbau und elektrische Arbeiten erfolgen auf eigene Gefahr, soweit gesetzlich zulässig. Kein geeichtes Messgerät und keine Sicherheitseinrichtung. Bitte lies vor dem Aufbau die [Haftungshinweise und den Disclaimer](DISCLAIMER.md). Gesetzlich zwingende Ansprüche bleiben unberührt.
+
+**English summary:** A local ESPHome water meter reader for Home Assistant using an ESP32-C3, an inductive NPN proximity sensor and a PC817 signal interface. Tracks water volume (m³), flow (L/min), estimated drinking-water and wastewater costs, budget alerts and connectivity. The Diehl Metering ALTAIR is the target meter; the revised circuit and full V2 setup are not yet practically validated. [Machine-readable project overview (llms.txt)](llms.txt).
 
 ## Dein Weg zum fertigen Leser
 
@@ -162,7 +164,7 @@ Nach erfolgreicher elektrischer Prüfung kannst du den Leser auf der Werkbank mi
 
 1. Öffne **Einstellungen → Geräte & Dienste**. Nimm das automatisch gefundene ESPHome-Gerät an oder füge die ESPHome-Integration manuell hinzu.
 2. Trage bei Bedarf die IP-Adresse aus Schritt 3 und den API-Schlüssel aus deiner `secrets.yaml` ein (nicht das OTA-Passwort).
-3. Öffne das Gerät **Wasserzähler**. Kontrolliere, dass **Online** aktiv ist und **Heartbeat** sich aktualisiert. Prüfe **Wasser Uhrzeit synchron**, bevor du Verbrauchswerte für Tag/Monat/Jahr einstellst.
+3. Öffne das Gerät **Wasserzähler**. Kontrolliere, dass **Online** aktiv ist und **Letztes Lebenszeichen** sich aktualisiert. Prüfe **Wasser Uhrzeit synchron**, bevor du Verbrauchswerte für Tag/Monat/Jahr einstellst.
 4. Suche die Diagnoseentität **Wasser erkannte Impulse** (ggf. unter Diagnose oder in Entwicklerwerkzeuge → Zustände). Notiere die Zahl.
 5. Nähere ein Stahlstück fünfmal langsam der Sensorfläche und entferne es jeweils vollständig. Nach dem nächsten Messwertintervall muss der Zähler um genau fünf steigen. Ohne Bewegung darf er nicht hochzählen. Wiederhole die Prüfung nach einem Neustart.
 
@@ -193,7 +195,7 @@ Alternativ kannst du die Logs drahtlos ansehen. Das spätere Energiedashboard wi
 | Wasser Abschlag pro Monat | Betrag einer normalen Abschlagszahlung; 0 deaktiviert Budgetwarnungen. |
 | Wasser Tarif konfiguriert | Einschalten, nachdem du die Preise geprüft hast. Bis dahin bleiben die Kostensensoren unbekannt. |
 | Wasser Tages-/Monats-/Jahresverbrauch einstellen | Optional: historische Werte, falls du sie zuverlässig kennst. |
-| Wasser Abrechnungsbeginn / Wasser Zählerstand Abrechnungsbeginn | Beginn (JJJJ-MM-TT) und damaliger Zählerstand laut Rechnung. |
+| Wasser Abrechnungsbeginn Datum / Wasser Zählerstand Abrechnungsbeginn | Datum im Kalender auswählen und damaligen Zählerstand laut Rechnung angeben. |
 | Wasser Abschläge pro Abrechnungsjahr | Anzahl der Abschlagszahlungen laut Vertrag. |
 | Wasser bisher gezahlte Abschläge einstellen / Wasser Anzahl bereits gezahlter Abschläge | Tatsächlich geleistete Zahlungen manuell nachführen. |
 | Wasser Referenz Jahresverbrauch | Erwartete m³ aus der letzten Jahresabrechnung, bis genug eigene Messdaten vorliegen. |
@@ -202,7 +204,7 @@ Beispiel (frei erfunden): 2 €/m³ Trinkwasser + 3 €/m³ Abwasser ergeben 5 �
 
 ### Energiedashboard
 
-Unter **Energie → Konfiguration → Wasser** fügst du den fortlaufenden Sensor **Wasserzählerstand** (m³, Geräteklasse Wasser, Zustandsklasse total_increasing) hinzu. Nicht **Wasserverbrauch aktuell** (L/min) oder die zurücksetzenden Periodensensoren wählen. Falls er nicht auswählbar ist, prüfe unter Entwicklerwerkzeuge → Zustände die Einheit, Geräte- und Zustandsklasse sowie, ob der Sensor einen gültigen Zahlenwert liefert. Die ersten Statistiken können verzögert erscheinen. Eine spätere manuelle Korrektur des Zählerstands kann die HA-Statistik beeinflussen.
+Unter **Energie → Konfiguration → Wasser** fügst du den fortlaufenden Sensor **Wasserzählerstand** (m³, Geräteklasse Wasser, Zustandsklasse total_increasing) hinzu. Nicht **Wasserdurchfluss aktuell** (L/min) oder die zurücksetzenden Periodensensoren wählen. Falls er nicht auswählbar ist, prüfe unter Entwicklerwerkzeuge → Zustände die Einheit, Geräte- und Zustandsklasse sowie, ob der Sensor einen gültigen Zahlenwert liefert. Die ersten Statistiken können verzögert erscheinen. Eine spätere manuelle Korrektur des Zählerstands kann die HA-Statistik beeinflussen.
 
 ### Diagnose und Warnungen
 
@@ -233,6 +235,30 @@ Für ein erneutes USB-Flashen muss der ESP32 zuvor vollständig vom Aufbau getre
 | Letzte Änderung vor Stunden | Bei Stillstand ist das normal. Prüfe den Heartbeat. |
 
 Bei Stromausfall gehen nicht erfasste Impulse verloren, und bei einem unerwarteten Reset können noch nicht gespeicherte Impulse verloren gehen. Unbekannte Zeitperioden werden nicht nachträglich geraten. Die Kosten sind geschätzt und keine Abrechnung. Abweichende Abwassergebühren, Gartenwasser, Tarifwechsel und Rückfluss werden nicht automatisch berücksichtigt. Prüfe den echten Zählerstand regelmäßig.
+
+
+### Hinweise zum Update auf den neuen Entwicklungsstand
+
+- **Abrechnungsbeginn Datum** ist jetzt ein echtes Datumsauswahlfeld (Home Assistant ab 2024.4). Der bisherige gespeicherte Textwert wird intern weiterverwendet; ein gültiges Datum erscheint automatisch im neuen Feld. Die frühere Textentität wird nicht mehr von der Firmware angeboten. Prüfe das Datum nach OTA und passe Automationen, die das alte Texteingabefeld verwenden, an die neue `date`-Entität an. Die alte Entität kann in Home Assistant als nicht verfügbar verbleiben. Das Datum darf zwischen 2000 und 2099 liegen; ein ungültiges oder abgelaufenes Datum ergibt keine aktuelle Vertragsabrechnung. Mit Startzählerstand −1 lässt sich die Abrechnung deaktivieren.
+- Monatliche und tägliche Grundkosten wachsen entsprechend dem bereits vergangenen Kalenderzeitraum; der Vormonat enthält den vollen Monatsgrundpreis. Budgetwarnungen beziehen sich auf die bisher angefallenen Kosten, nicht auf den gesamten zukünftigen Monatsgrundpreis.
+- Impulse ohne sichere Kalenderzuordnung werden nur im Gesamtzähler und im Diagnosewert **Wasser ohne gültige Uhrzeit erfasst** gezählt. Sie werden bei Zeitsynchronisation nicht nachträglich einem Tag zugeschlagen. Der Diagnosewert ist kumulativ, keine zusätzliche Verbrauchsmenge. Prüfe und korrigiere bei Bedarf bekannte Periodenmengen manuell.
+- Einige Sensoren erhalten direkt in der Firmware neue Namen und damit gegebenenfalls neue Entitäts-IDs. Andere Einstellungen und Zählerstände bleiben erhalten. Mit der [Übersicht zur Namensmigration](docs/anzeigenamen.md) kannst du vorhandene HA-Verweise auf die neuen Namen umstellen.
+
+## Häufige Fragen
+
+### Kann ich eine analoge Wasseruhr ohne Kamera mit Home Assistant auslesen?
+Bei einer geeigneten beweglichen Metallfläche im Zählwerk kann ein induktiver Sensor Impulse erfassen. Das Projekt richtet sich unter anderem an den Diehl Metering ALTAIR; eine bestätigte Kompatibilität der montierten DIY-Lösung liegt noch nicht vor. Siehe [Zählervoraussetzungen](#1-passt-dein-wasserzähler).
+
+### Wie verbinde ich einen 12-V-NPN-Sensor mit einem ESP32?
+Das Projekt verwendet die überarbeitete PC817-Signalankopplung mit separaten Spannungspegeln und stufenweiser Messprüfung. Niemals den 12-V-Sensorausgang direkt mit einem GPIO verbinden. Vor dem Aufbau [Schaltung und Messanleitung](#4-aufbau-und-messungen) sowie die fachlichen Prüfanforderungen lesen. Der neue Aufbau ist noch nicht praktisch freigegeben.
+
+### Wie kommen Wasserverbrauch und Kosten ins Home Assistant Energiedashboard?
+Nach der Kalibrierung kann ein kumulativer Wasserverbrauch in m³ im Dashboard verwendet werden. Die [Tarifeinstellungen](#7-tarife-und-energiedashboard-einrichten) erklären die getrennten Trinkwasser- und Abwasserpreise, Abschläge und geschätzten Kosten.
+
+### Kann ich ungewöhnlichen Wasserverbrauch oder einen Offline-Sensor erkennen?
+Die Firmware bietet Warnwerte für ungewöhnlichen bzw. anhaltenden Verbrauch und Diagnosewerte wie Online-Status und Heartbeat. Benachrichtigungen können über Home Assistant eingerichtet werden. Sie ersetzen weder eine Leckwarnanlage noch eine Sicherheitsabschaltung.
+
+**Verwandtes Projekt:** [Home Assistant Gaszähler](https://github.com/Ben1991/homeassistant-gaszaehler).
 
 ## Entwicklung und Lizenz
 
