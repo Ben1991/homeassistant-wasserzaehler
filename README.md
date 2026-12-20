@@ -49,6 +49,7 @@ Die voreingestellte Impulsgröße von **1 Liter pro Impuls** ist eine Annahme. K
 |---|---|
 | [ESP32-C3 Super Mini](https://www.amazon.de/s?k=ESP32-C3+Super+Mini&tag=bema19910e-21) | Die Firmware ist für dieses Board und GPIO4 ausgelegt. |
 | [Heschen LJ18A3-8-Z/BX](https://www.amazon.de/s?k=Heschen+LJ18A3-8-Z%2FBX&tag=bema19910e-21) | NPN-Schließer (NO), 10–30 V DC, nominell 8 mm Schaltabstand. |
+| [3D-gedruckte Sensorhalterung für Diehl Altair (Thingiverse)](https://www.thingiverse.com/thing:5431575) | Beispielhalterung zur Montage eines induktiven Sensors am Diehl Altair. Eine gedruckte Halterung kann beim Ersteller des Modells, SirSydom, angefragt bzw. bestellt werden. Vor dem endgültigen Einbau prüfen, ob Sensoraufnahme und Ausrichtung zum verwendeten LJ18A3 passen. |
 | [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Prüfe Eingang, Ausgang, Polarität und Belastbarkeit. |
 | [PC817 DIP-4](https://www.amazon.de/s?k=PC817+DIP4&tag=bema19910e-21) | Einzelbauteil mit vier Pins, kein beliebiges Modul. Pinbelegung anhand des Herstellerdatenblatts prüfen. |
 | [Widerstände 1,5 kΩ, 10 kΩ und 1 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Je einer, mindestens 0,25 W: R1 = 1,5 kΩ (LED), R2 = 10 kΩ (Pull-up), R3 = 1 kΩ (Serienwiderstand zum GPIO). R1 = 2,2 kΩ ist nach erfolgreicher Prüfung als Alternative möglich. |
