@@ -109,6 +109,8 @@ COM5 ist nur ein Beispiel: Ziehe den ESP32 kurz ab und stecke ihn wieder an, um 
 - Der **PC817** überträgt das Sensorsignal mittels Licht auf die 3,3-V-Signalseite des ESP32.
 - **R1 = 1,5 kΩ** begrenzt den LED-Strom im PC817. **R2 = 10 kΩ** zieht das Signal auf 3,3 V, wenn kein Metall erkannt wird (Pull-up). **R3 = 1 kΩ** begrenzt den Strom bei versehentlich als Ausgang konfiguriertem GPIO4; er schützt nicht zuverlässig gegen 12 V. R1 = 2,2 kΩ ist nur nach vollständiger erfolgreicher Prüfung eine Alternative.
 
+Ein Pull-up ist ein Widerstand, der einen Signaleingang auf einen klaren Ruhepegel zieht. Ohne ihn wäre das GPIO-Signal bei offenem Sensor-Ausgang elektrisch „in der Luft“ und könnte zufällig zwischen 0 und 1 wechseln. Hier hält **R2 den Eingang auf 3,3 V**, solange der PC817-Ausgang nicht durchschaltet. Erkennt der Sensor Metall, schaltet der PC817 das Signal gegen GND und GPIO4 liest LOW. R2 begrenzt dabei den Strom auf ungefähr 0,33 mA. Der ESP32-interne Pull-up ist in der Firmware absichtlich ausgeschaltet, weil R2 diese Aufgabe extern und nachvollziehbar übernimmt. **R2 muss daher eingebaut und korrekt mit 3V3 verbunden sein.**
+
 GND ist der elektrische Bezugspunkt (Minus). Bei einem nicht isolierten Wandler können beide Minusanschlüsse zusammenhängen. Das überbrückt den Wandler nicht, bedeutet aber, dass die gesamte Schaltung nicht galvanisch getrennt ist.
 
 ![Anschluss- und Messplan mit M1–M11](docs/messplan-wasserzaehler.svg)
