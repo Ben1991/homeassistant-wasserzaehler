@@ -38,3 +38,12 @@ Kopiere `homeassistant/blueprints/automation/wasserzaehler_alarm_blueprint.yaml`
 `esphome logs wasserzaehler.yaml --device <IP>` zeigt die Logs über WLAN, sofern API und Netzwerk erreichbar sind. Per USB kannst du stattdessen den COM-Port angeben. OTA: `esphome run wasserzaehler.yaml --device <IP>`. Auf Windows mit der bisherigen Installation jeweils `py -3.12 -m` vor `esphome` setzen.
 
 Überprüfe bei jedem Firmware-Update die Impulsgröße, Zählerstand, Kalenderperioden, Preise, Abschläge, Heartbeat und die Warnschwellen. Die standardmäßige Logstufe DEBUG dient der Fehlersuche; sie kann bei Bedarf in der YAML reduziert werden. Bei einem Problem protokolliere Zählertyp, Sensor, Pulsgröße und ESPHome-Version sowie anonymisierte Logs. Niemals echte Zugangsdaten oder Tarifunterlagen öffentlich posten.
+
+
+### Hinweise zum Update auf den neuen Entwicklungsstand
+
+- **Abrechnungsbeginn Datum** ist jetzt ein echtes Datumsauswahlfeld (Home Assistant ab 2024.4). Der bisherige gespeicherte Textwert wird intern weiterverwendet; ein gültiges Datum erscheint automatisch im neuen Feld. Die frühere Textentität wird nicht mehr von der Firmware angeboten. Prüfe das Datum nach OTA und passe Automationen, die das alte Texteingabefeld verwenden, an die neue `date`-Entität an. Die alte Entität kann in Home Assistant als nicht verfügbar verbleiben. Das Datum darf zwischen 2000 und 2099 liegen; ein ungültiges oder abgelaufenes Datum ergibt keine aktuelle Vertragsabrechnung. Mit Startzählerstand −1 lässt sich die Abrechnung deaktivieren.
+- Monatliche und tägliche Grundkosten wachsen entsprechend dem bereits vergangenen Kalenderzeitraum; der Vormonat enthält den vollen Monatsgrundpreis. Budgetwarnungen beziehen sich auf die bisher angefallenen Kosten, nicht auf den gesamten zukünftigen Monatsgrundpreis.
+- Impulse ohne sichere Kalenderzuordnung werden nur im Gesamtzähler und im Diagnosewert **Wasser ohne gültige Uhrzeit erfasst** gezählt. Sie werden bei Zeitsynchronisation nicht nachträglich einem Tag zugeschlagen. Der Diagnosewert ist kumulativ, keine zusätzliche Verbrauchsmenge. Prüfe und korrigiere bei Bedarf bekannte Periodenmengen manuell.
+- Die bisherigen Namen und IDs der übrigen Entitäten bleiben für vorhandene Dashboards und Automationen erhalten. Mit der [Anleitung zu Anzeigenamen](anzeigenamen.md) kannst du die verständlicheren Namen in Home Assistant übernehmen.
+
