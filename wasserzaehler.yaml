@@ -388,7 +388,7 @@ sensor:
       number: ${water_pin}
       mode:
         input: true
-        pullup: true
+        pullup: false
       inverted: true
     internal_filter_mode: PULSE
     internal_filter: ${water_filter}
