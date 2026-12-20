@@ -21,11 +21,13 @@ Nur der PC817-Ausgang über R3 hängt am GPIO. Kein Spannungsteiler und kein dir
 
 ## Freigabecheckliste (noch offen)
 
+Für die Reihenfolge der Arbeiten siehe [Aufbauanleitung](../README.md#4-aufbau-und-messungen) und die [Messanleitung](messanleitung.md). Die statischen Multimeterprüfungen sind nur ein Zwischenschritt.
+
 - [ ] Exakte Bauteile, Schaltplan, Polarität, Pinbelegung, Wandlerlast und Versorgung kontrollieren; nur unbeschädigte Boards.
 - [ ] Durchgangs- und Kurzschlussprüfung stromlos, dann strombegrenzte Versorgung.
 - [ ] 5 V / 12 V / 3,3 V unter Last messen; GPIO4 zunächst getrennt.
 - [ ] PC817 Pin 4: ohne Metall nahe 3,3 V (≥ 2,8 V), mit Metall < 0,5 V; keine Spannung oberhalb der 3V3-Schiene.
-- [ ] R3 eingebaut; Firmware vor Anschluss separat installiert; GPIO4 nach Anschluss erneut messen (LOW ≤ 0,6 V, HIGH ≥ 2,8 V und nicht über 3V3).
+- [ ] R3 eingebaut; Firmware schon vor dem Aufbau separat per USB installiert; GPIO4 nach Anschluss erneut messen (LOW ≤ 0,6 V, HIGH ≥ 2,8 V und nicht über 3V3).
 - [ ] Einschalt-/Ausschaltverhalten und Impulsform per Oszilloskop prüfen, keine unzulässigen Pegel.
 - [ ] Bei metallischem Ziel reproduzierbare Impulse, keine Fehlzählung bei Stillstand oder Neustart.
 - [ ] Am Zähler mehrere Volumenmessungen bei verschiedenen Durchflüssen, Impulsfaktor und Filter prüfen.
