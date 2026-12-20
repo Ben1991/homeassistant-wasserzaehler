@@ -220,7 +220,7 @@ interval:
           const float year_volume = valid ? id(yearly_pulses) * factor : NAN;
           const float run_minutes = id(water_run_active) ? (millis() - id(water_run_start_ms)) / 60000.0f : 0.0f;
           id(water_total).publish_state(id(saved_pulses) * factor);
-          id(water_flow).publish_state(std::isnan(id(water_pulse_meter).state) ? 0.0f : id(water_pulse_meter).state);
+          id(water_flow).publish_state(id(water_pulse_meter).state);
           id(water_today).publish_state(day_volume);
           id(water_month).publish_state(month_volume);
           id(water_year).publish_state(year_volume);
@@ -232,7 +232,10 @@ interval:
               !std::isnan(id(water_pulse_meter).state) && id(water_pulse_meter).state > id(water_high_flow_limit).state);
           id(water_alarm_wifi).publish_state(!std::isnan(id(water_wifi_signal).state) && id(water_wifi_signal).state < id(water_wifi_limit).state);
           id(water_clock_ok).publish_state(valid);
-          id(water_alarm_daily).publish_state(valid && id(water_daily_limit).state > 0 && day_volume > id(water_daily_limit).state);
+          if (!valid && id(water_daily_limit).state > 0)
+            id(water_alarm_daily).invalidate_state();
+          else
+            id(water_alarm_daily).publish_state(valid && id(water_daily_limit).state > 0 && day_volume > id(water_daily_limit).state);
           const bool tariff = id(water_tariff_set).state;
           double daily_cost = NAN, monthly_cost = NAN, yearly_cost = NAN;
           float yesterday = NAN, previous_month = NAN;
@@ -264,11 +267,20 @@ interval:
           id(water_cost_month).publish_state(monthly_cost);
           id(water_cost_year).publish_state(yearly_cost);
           const double payment = id(water_payment).state;
-          const bool budgeting = valid && tariff && payment > 0;
-          id(water_budget_remaining).publish_state(budgeting ? payment - monthly_cost : NAN);
-          id(water_budget_percent).publish_state(budgeting ? 100.0 * monthly_cost / payment : NAN);
-          id(water_budget_warning).publish_state(budgeting && monthly_cost >= payment * id(water_budget_warning_percent).state / 100.0);
-          id(water_budget_exceeded).publish_state(budgeting && std::round(monthly_cost * 100.0) > std::round(payment * 100.0));
+          const bool budgeting = valid && tariff && payment >= 0.01;
+          const double cost_cents = std::round(monthly_cost * 100.0);
+          const double payment_cents = std::round(payment * 100.0);
+          id(water_budget_remaining).publish_state(budgeting ? (payment_cents - cost_cents) / 100.0 : NAN);
+          id(water_budget_percent).publish_state(budgeting ? 100.0 * cost_cents / payment_cents : NAN);
+          if (!valid && tariff && payment >= 0.01) {
+            id(water_budget_exceeded).invalidate_state();
+            if (id(water_budget_warning_percent).state > 0) id(water_budget_warning).invalidate_state();
+            else id(water_budget_warning).publish_state(false);
+          } else {
+            id(water_budget_warning).publish_state(budgeting && id(water_budget_warning_percent).state > 0 &&
+                cost_cents >= std::round(payment_cents * id(water_budget_warning_percent).state / 100.0));
+            id(water_budget_exceeded).publish_state(budgeting && cost_cents > payment_cents);
+          }
 
           // Kalender-Tagesnummer, ohne Sommerzeit-Effekte.
           auto days_in_month = [](int y, int m) -> int {
@@ -297,8 +309,8 @@ interval:
           }
           id(water_avg_7).publish_state(count7 ? sum7 / count7 : NAN);
           id(water_avg_30).publish_state(count30 ? sum30 / count30 : NAN);
-          id(water_avg_7_days).publish_state(count7);
-          id(water_avg_30_days).publish_state(count30);
+          id(water_avg_7_days).publish_state(valid ? static_cast<float>(count7) : NAN);
+          id(water_avg_30_days).publish_state(valid ? static_cast<float>(count30) : NAN);
           const double price = id(water_price).state + id(water_sewer_price).state;
           const double base = id(water_base_price).state;
           id(water_cost_last_month).publish_state(tariff && !std::isnan(previous_month) ? previous_month * price + base : NAN);
@@ -402,7 +414,7 @@ sensor:
               }
               id(water_last_pulse_ms) = tick;
               const auto utc = id(ha_time).utcnow();
-              id(water_last_pulse_epoch) = utc.is_valid() ? static_cast<uint32_t>(utc.timestamp) : 0;
+              if (utc.is_valid()) id(water_last_pulse_epoch) = static_cast<uint32_t>(utc.timestamp);
               id(water_sync_periods).execute();
               const auto now = id(ha_time).now();
               const uint32_t day = now.year * 10000u + now.month * 100u + now.day_of_month;
@@ -526,6 +538,7 @@ sensor:
 
   - platform: template
     id: water_accepted_pulses
+    state_class: total_increasing
     name: "Wasser erkannte Impulse"
     unit_of_measurement: "Impulse"
     accuracy_decimals: 0
@@ -562,19 +575,20 @@ sensor:
   - platform: template
     id: water_avg_7
     name: "Wasser Tagesdurchschnitt 7 Tage"
-    unit_of_measurement: "m³"
+    unit_of_measurement: "m³/d"
     accuracy_decimals: 3
     update_interval: never
 
   - platform: template
     id: water_avg_30
     name: "Wasser Tagesdurchschnitt 30 Tage"
-    unit_of_measurement: "m³"
+    unit_of_measurement: "m³/d"
     accuracy_decimals: 3
     update_interval: never
 
   - platform: template
     id: water_avg_7_days
+    entity_category: diagnostic
     name: "Wasser erfasste Tage 7 Tage"
     unit_of_measurement: "d"
     accuracy_decimals: 0
@@ -582,6 +596,7 @@ sensor:
 
   - platform: template
     id: water_avg_30_days
+    entity_category: diagnostic
     name: "Wasser erfasste Tage 30 Tage"
     unit_of_measurement: "d"
     accuracy_decimals: 0
@@ -697,6 +712,7 @@ number:
   - platform: template
     name: "Wasserzählerstand einstellen"
     id: water_calibration
+    device_class: water
     entity_category: config
     unit_of_measurement: "m³"
     mode: box
@@ -716,6 +732,7 @@ number:
   - platform: template
     name: "Wasser Tagesverbrauch einstellen"
     id: water_day_calibration
+    device_class: water
     entity_category: config
     unit_of_measurement: "m³"
     mode: box
@@ -743,6 +760,7 @@ number:
   - platform: template
     name: "Wasser Monatsverbrauch einstellen"
     id: water_month_calibration
+    device_class: water
     entity_category: config
     unit_of_measurement: "m³"
     mode: box
@@ -770,6 +788,7 @@ number:
   - platform: template
     name: "Wasser Jahresverbrauch einstellen"
     id: water_year_calibration
+    device_class: water
     entity_category: config
     unit_of_measurement: "m³"
     mode: box
@@ -852,7 +871,7 @@ number:
     entity_category: config
     unit_of_measurement: "%"
     mode: box
-    min_value: 1
+    min_value: 0
     max_value: 100
     step: 1
     optimistic: true
@@ -862,6 +881,7 @@ number:
   - platform: template
     name: "Wasser Tageslimit"
     id: water_daily_limit
+    device_class: water
     entity_category: config
     unit_of_measurement: "m³"
     mode: box
@@ -875,6 +895,7 @@ number:
   - platform: template
     name: "Wasser Durchfluss Warnschwelle"
     id: water_high_flow_limit
+    device_class: volume_flow_rate
     entity_category: config
     unit_of_measurement: "L/min"
     mode: box
@@ -888,6 +909,7 @@ number:
   - platform: template
     name: "Wasser Dauerverbrauch Warnschwelle"
     id: water_continuous_limit
+    device_class: duration
     entity_category: config
     unit_of_measurement: "min"
     mode: box
@@ -901,6 +923,7 @@ number:
   - platform: template
     name: "Wasser maximale Pause für Dauerverbrauch"
     id: water_gap_limit
+    device_class: duration
     entity_category: config
     unit_of_measurement: "s"
     mode: box
@@ -914,6 +937,7 @@ number:
   - platform: template
     name: "Wasser WLAN Warnschwelle"
     id: water_wifi_limit
+    device_class: signal_strength
     entity_category: config
     unit_of_measurement: "dBm"
     mode: box
@@ -927,6 +951,7 @@ number:
   - platform: template
     name: "Wasser Zählerstand Abrechnungsbeginn"
     id: water_bill_start_meter
+    device_class: water
     entity_category: config
     unit_of_measurement: "m³"
     mode: box
@@ -940,6 +965,7 @@ number:
   - platform: template
     name: "Wasser Abschläge pro Abrechnungsjahr"
     id: water_installments
+    unit_of_measurement: "Anzahl"
     entity_category: config
     mode: box
     min_value: 1
@@ -952,6 +978,7 @@ number:
   - platform: template
     name: "Wasser Anzahl bereits gezahlter Abschläge"
     id: water_paid_count
+    unit_of_measurement: "Anzahl"
     entity_category: config
     mode: box
     min_value: 0
@@ -964,6 +991,7 @@ number:
   - platform: template
     name: "Wasser bisher gezahlte Abschläge einstellen"
     id: water_paid_setting
+    device_class: monetary
     entity_category: config
     unit_of_measurement: "EUR"
     mode: box
@@ -977,6 +1005,7 @@ number:
   - platform: template
     name: "Wasser Referenz Jahresverbrauch"
     id: water_reference_year_volume
+    device_class: water
     entity_category: config
     unit_of_measurement: "m³"
     mode: box
@@ -990,6 +1019,7 @@ number:
   - platform: template
     name: "Wasser Prognose Nachzahlung Alarmschwelle"
     id: water_forecast_limit
+    device_class: monetary
     entity_category: config
     unit_of_measurement: "EUR"
     mode: box
@@ -1003,6 +1033,7 @@ number:
   - platform: template
     name: "Wasser Meldeintervall"
     id: water_reporting_interval
+    device_class: duration
     entity_category: config
     unit_of_measurement: "s"
     mode: box
@@ -1016,6 +1047,7 @@ number:
   - platform: template
     name: "Wasser Durchfluss Timeout"
     id: water_flow_timeout
+    device_class: duration
     entity_category: config
     unit_of_measurement: "s"
     mode: box
@@ -1093,6 +1125,7 @@ binary_sensor:
   - platform: template
     name: Wasser Abrechnung konfiguriert
     id: water_bill_ready
+    entity_category: diagnostic
 
   - platform: template
     name: Wasser Prognose aus Messwerten
@@ -1154,3 +1187,4 @@ button:
   - platform: restart
     name: Wasser Neustart
     entity_category: diagnostic
+
