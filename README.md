@@ -1,10 +1,12 @@
-# Home Assistant Wasserzähler
+# Home Assistant Wasserzähler – ESPHome, ESP32 und induktiver Sensor
 
 Mit einem kleinen ESP32 und einem induktiven Sensor kannst du einen geeigneten analogen Wasserzähler auslesen und deinen Wasserverbrauch in Home Assistant überwachen. Du siehst, wie viel Wasser gerade fließt, wie sich dein Verbrauch entwickelt und ob deine Abschläge voraussichtlich ausreichen. Die Auswertung läuft lokal, ohne Cloud und ohne Abo.
 
 **Stand V2 (Entwicklungsprojekt, keine Hardwarefreigabe):** Die USB-Testfirmware wurde mit einem ESP32-C3 Super Mini und einem NPN-Sensor am Labortest erfolgreich ausgeführt. Die frühere Testverdrahtung ist nach einem Überhitzungsvorfall nicht als sicherer Aufbau anzusehen. Die folgende überarbeitete PC817-Schaltung ist anhand der Datenblätter und rechnerisch geprüft, aber noch nicht am realen Aufbau erprobt. Auch Impulsfaktor und vollständige V2 sind noch nicht im Praxiseinsatz bestätigt. Verwende die alte direkte Verdrahtung nicht mehr.
 
 > **Hinweis zu Sicherheit und Haftung:** KI-gestütztes DIY-Projekt ohne unabhängige fachliche Validierung. Aufbau und elektrische Arbeiten erfolgen auf eigene Gefahr, soweit gesetzlich zulässig. Kein geeichtes Messgerät und keine Sicherheitseinrichtung. Bitte lies vor dem Aufbau die [Haftungshinweise und den Disclaimer](DISCLAIMER.md). Gesetzlich zwingende Ansprüche bleiben unberührt.
+
+**English summary:** A local ESPHome water meter reader for Home Assistant using an ESP32-C3, an inductive NPN proximity sensor and a PC817 signal interface. Tracks water volume (m³), flow (L/min), estimated drinking-water and wastewater costs, budget alerts and connectivity. The Diehl Metering ALTAIR is the target meter; the revised circuit and full V2 setup are not yet practically validated. [Machine-readable project overview (llms.txt)](llms.txt).
 
 ## Dein Weg zum fertigen Leser
 
@@ -233,6 +235,22 @@ Für ein erneutes USB-Flashen muss der ESP32 zuvor vollständig vom Aufbau getre
 | Letzte Änderung vor Stunden | Bei Stillstand ist das normal. Prüfe den Heartbeat. |
 
 Bei Stromausfall gehen nicht erfasste Impulse verloren, und bei einem unerwarteten Reset können noch nicht gespeicherte Impulse verloren gehen. Unbekannte Zeitperioden werden nicht nachträglich geraten. Die Kosten sind geschätzt und keine Abrechnung. Abweichende Abwassergebühren, Gartenwasser, Tarifwechsel und Rückfluss werden nicht automatisch berücksichtigt. Prüfe den echten Zählerstand regelmäßig.
+
+## Häufige Fragen
+
+### Kann ich eine analoge Wasseruhr ohne Kamera mit Home Assistant auslesen?
+Bei einer geeigneten beweglichen Metallfläche im Zählwerk kann ein induktiver Sensor Impulse erfassen. Das Projekt richtet sich unter anderem an den Diehl Metering ALTAIR; eine bestätigte Kompatibilität der montierten DIY-Lösung liegt noch nicht vor. Siehe [Zählervoraussetzungen](#1-passt-dein-wasserzähler).
+
+### Wie verbinde ich einen 12-V-NPN-Sensor mit einem ESP32?
+Das Projekt verwendet die überarbeitete PC817-Signalankopplung mit separaten Spannungspegeln und stufenweiser Messprüfung. Niemals den 12-V-Sensorausgang direkt mit einem GPIO verbinden. Vor dem Aufbau [Schaltung und Messanleitung](#4-aufbau-und-messungen) sowie die fachlichen Prüfanforderungen lesen. Der neue Aufbau ist noch nicht praktisch freigegeben.
+
+### Wie kommen Wasserverbrauch und Kosten ins Home Assistant Energiedashboard?
+Nach der Kalibrierung kann ein kumulativer Wasserverbrauch in m³ im Dashboard verwendet werden. Die [Tarifeinstellungen](#7-tarife-und-energiedashboard-einrichten) erklären die getrennten Trinkwasser- und Abwasserpreise, Abschläge und geschätzten Kosten.
+
+### Kann ich ungewöhnlichen Wasserverbrauch oder einen Offline-Sensor erkennen?
+Die Firmware bietet Warnwerte für ungewöhnlichen bzw. anhaltenden Verbrauch und Diagnosewerte wie Online-Status und Heartbeat. Benachrichtigungen können über Home Assistant eingerichtet werden. Sie ersetzen weder eine Leckwarnanlage noch eine Sicherheitsabschaltung.
+
+**Verwandtes Projekt:** [Home Assistant Gaszähler](https://github.com/Ben1991/homeassistant-gaszaehler).
 
 ## Entwicklung und Lizenz
 
