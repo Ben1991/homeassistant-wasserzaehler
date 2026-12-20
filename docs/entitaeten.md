@@ -135,3 +135,107 @@ Für die Migration der neuen Sensornamen siehe [Anzeigenamen in Home Assistant](
 Die bisherigen YAML-IDs und gespeicherten Werte bleiben erhalten. Nur die alte Abrechnungsbeginn-Textentität wird intern und durch das neue Datumsauswahlfeld ersetzt. Zusätzlich ändern sich die genannten Sensornamen und damit möglicherweise die HA-Entitätsidentitäten; alle übrigen bleiben unverändert. Bestehende Dashboards nach OTA überprüfen. Die Tabellen wurden mit der YAML und den HA-Geräteklassendefinitionen abgeglichen. Die Firmware wird über die GitHub-CI validiert und kompiliert. Die OTA-Migration, Datumsauswahl und neuen Tarifregeln müssen am echten Gerät und in HA noch praktisch überprüft werden.
 
 Referenzen: [HA Sensor device/state classes](https://developers.home-assistant.io/docs/core/entity/sensor/), [HA Number device classes](https://developers.home-assistant.io/docs/core/entity/number/), [ESPHome Text Sensor](https://esphome.io/components/text_sensor/).
+
+
+## Bedeutung und Zusammenhang jeder Firmware-Entität
+
+Die folgenden Hinweise ergänzen die technische Typ-/Metadaten-Tabelle oben. Einstellbare Werte liegen als Home-Assistant-Konfigurationseingaben vor. Grenzen, Schrittweiten und Startwerte stammen aus `wasserzaehler.yaml`. Tarif-, Warn- und Kalibrierwerte werden dort persistent gespeichert. Die Impulsgröße selbst ist eine Firmware-Substitution und kein Home-Assistant-Regler.
+
+### Messwerte und Verbrauch
+
+| Entity | Bedeutung, Einstellung und Zusammenhang |
+|---|---|
+| Wasserzählerstand | Kumulierte Wassermenge aus gezählten Impulsen plus eingestelltem Startwert. Fortlaufender Zähler für das Energiedashboard. |
+| Wasserdurchfluss aktuell | Aus Impulsabständen berechneter Durchfluss in L/min. Nach dem Durchfluss-Timeout fällt der Wert auf null. |
+| Wasserverbrauch heute | Seit lokalem Tageswechsel erfasste Menge. Mit „Wasser Tagesverbrauch einstellen“ korrigierbar. |
+| Wasserverbrauch Monat | Menge seit Monatsbeginn, über „Wasser Monatsverbrauch einstellen“ korrigierbar. |
+| Wasserverbrauch Jahr | Menge seit Jahresbeginn, über „Wasser Jahresverbrauch einstellen“ korrigierbar. |
+| Wasserverbrauch gestern | Abgeschlossene Menge des vorherigen Kalendertags. |
+| Wasserverbrauch Vormonat | Abgeschlossene Menge des vorherigen Kalendermonats. |
+| Wasserkosten heute | Geschätzte Tageskosten aus Verbrauch, Trinkwasser- und Abwasserpreis sowie zeitanteiligem Grundpreis. |
+| Wasserkosten Monat | Entsprechende Kostenschätzung für den laufenden Monat. |
+| Wasserkosten Jahr | Entsprechende Kostenschätzung seit Jahresbeginn. |
+| Wasser Abschlag verbleibend | Monatlicher Abschlag abzüglich geschätzter laufender Monatskosten. |
+| Wasser Gesamtpreis pro m³ | Summe von Trinkwasser- und Abwasserpreis. Wird zusammen mit Verbrauch zur variablen Kostenschätzung verwendet. |
+| Wasser Abschlag ausgeschöpft | Prozentualer Anteil des monatlichen Abschlags, der durch geschätzte Kosten verbraucht ist. |
+| Wasser erkannte Impulse | Kumulativer Diagnosezähler für vom Sensor erkannte Schaltimpulse. Nützlich zum Testen der Sensorposition. |
+| Wasser ohne gültige Uhrzeit erfasst | Kumulierte Menge, die bei fehlender Zeit nicht einem Tag/Monat/Jahr zugeordnet werden konnte. Sie bleibt im absoluten Zählerstand enthalten. |
+| Dauer des laufenden Wasserverbrauchs | Zeitspanne des aktuellen Verbrauchsereignisses. Die konfigurierbare maximale Impulspause entscheidet, ob ein Ereignis fortbesteht. |
+| Wasser Impulswert | Eingestellte Liter je Impuls, derzeit als Firmware-Konstante. Mit realem Zählerstand validieren, Änderungen erfordern eine Datenmigration. |
+| Wasser Tagesdurchschnitt 7 Tage | Mittelwert über erfasste Tage der letzten sieben Kalendertage. „Wasser erfasste Tage 7 Tage“ zeigt die Zahl der verwendeten Tage. |
+| Wasser Tagesdurchschnitt 30 Tage | Mittelwert im 30-Tage-Fenster. Stichprobengröße steht in „Wasser erfasste Tage 30 Tage“. |
+| Wasser erfasste Tage 7 Tage | Diagnose-Stichprobengröße für den Sieben-Tage-Mittelwert. |
+| Wasser erfasste Tage 30 Tage | Diagnose-Stichprobengröße für den 30-Tage-Mittelwert. |
+| Wasserkosten Vormonat | Geschätzte Kosten des vorherigen Monats einschließlich vollem monatlichem Grundpreis. |
+
+### Tarif und Abrechnung
+
+| Entity | Bedeutung, Einstellung und Zusammenhang |
+|---|---|
+| Wasserverbrauch Abrechnungszeitraum | Differenz zwischen Wasserzählerstand und „Wasser Zählerstand Abrechnungsbeginn“. |
+| Wasserkosten Abrechnungszeitraum | Geschätzte Vertragskosten aus Verbrauch, beiden variablen Preisen und zeitanteiligem Grundpreis. |
+| Wasser geleistete Abschläge | Euro-Summe der bisher gezahlten Beträge, gespeist durch „Wasser bisher gezahlte Abschläge einstellen“. |
+| Wasser geplante Jahresabschläge | Monatsabschlag multipliziert mit „Wasser Abschläge pro Abrechnungsjahr“. |
+| Wasser erwartete Abschlagssumme | Geleistete Beträge plus erwartete verbleibende Abschläge im aktuellen Zeitraum. Hängt von Zahlungsanzahl und bereits gezahlten Raten ab. |
+| Wasser aktueller Abrechnungssaldo | Geschätzte Vertragskosten minus bisher geleistete Abschläge. Positiv bedeutet erwartete Nachzahlung, negativ rechnerisches Guthaben. |
+| Voraussichtlicher Wasser-Jahresverbrauch | Hochrechnung auf ein Abrechnungsjahr anhand der bisher gemessenen Menge und des Zeitfortschritts. „Wasser Referenz Jahresverbrauch“ kann die Prognose stützen. |
+| Wasser Jahreskosten Prognose | Prognostizierte Jahresmenge × Gesamtpreis je m³ plus Grundpreis. |
+| Voraussichtlicher Wasser-Abrechnungssaldo | Prognostizierte Jahreskosten minus erwartete Abschlagssumme. |
+| Empfohlener Betrag je Wasser-Abschlagszahlung | Noch ungedeckter prognostizierter Betrag geteilt durch verbleibende Zahlungen. |
+| Wasser Abrechnungszeitraum Fortschritt | Prozentualer Zeitfortschritt zwischen Startdatum und nächstem Abrechnungsjahrestag. |
+| Wasser Trinkwasserpreis | Eingabe in EUR/m³. Beeinflusst variablen Kostenanteil und Gesamtpreis. |
+| Wasser Abwasserpreis | Eingabe in EUR/m³. Wird zum Trinkwasserpreis addiert. |
+| Wasser Grundpreis pro Monat | Fixer monatlicher Tarifbetrag, in Zeitraumkosten anteilig eingerechnet. |
+| Wasser Abschlag pro Monat | Eingabe der regelmäßigen Zahlung. Grundlage für verbleibendes Budget und Abschlagsprognose. |
+| Wasser Zählerstand Abrechnungsbeginn | Startwert des Vertragszeitraums in m³. Zusammen mit aktuellem Zählerstand ergibt sich der Zeitraumverbrauch. |
+| Wasser Abschläge pro Abrechnungsjahr | Anzahl der erwarteten Zahlungen. Steuert geplante Abschläge und empfohlenen Einzelbetrag. |
+| Wasser Anzahl bereits gezahlter Abschläge | Zahl der bereits geleisteten Raten im Abrechnungszeitraum. |
+| Wasser bisher gezahlte Abschläge einstellen | Manuelle Euro-Summe der bereits geleisteten Zahlungen. Quelle von „Wasser geleistete Abschläge“. |
+| Wasser Referenz Jahresverbrauch | Manuell gepflegter Vergleichswert in m³ für die Jahresprognose. |
+| Wasser Prognose Nachzahlung Alarmschwelle | Euro-Schwelle für „Wasser Nachzahlung erwartet“. |
+| Wasser Abrechnungsbeginn Datum | Vertragsstart als Datumseingabe. Steuert Verbrauch, Kosten, Fortschritt und Prognose des Abrechnungszeitraums. |
+| Wasser Tarif konfiguriert | Schalter zur Aktivierung der Tarif- und Kostenauswertung. Die Impulsmessung selbst läuft unabhängig davon. |
+
+### Kalibrierung, Schwellen und Laufzeitoptionen
+
+| Entity | Bedeutung, Einstellung und Zusammenhang |
+|---|---|
+| Wasserzählerstand einstellen | Setzt den absoluten Zählerstand. Firmware rechnet m³ in gespeicherte Impulse um. Am mechanischen Zähler abgleichen. |
+| Wasser Tagesverbrauch einstellen | Korrigiert den Wert des laufenden Tages. Benötigt gültige Uhrzeit und beeinflusst Tageskosten. |
+| Wasser Monatsverbrauch einstellen | Korrigiert die laufende Monatsmenge und damit Monatskosten sowie Abschlagsstatus. |
+| Wasser Jahresverbrauch einstellen | Korrigiert den laufenden Jahreswert und die Jahreskosten. |
+| Wasser Abschlag Warnschwelle | Prozentwert des Abschlags, ab dem „Wasser Abschlag fast erreicht“ aktiv wird. |
+| Wasser Tageslimit | Tagesmenge in m³, ab der „Wasser hoher Tagesverbrauch“ ausgelöst wird. |
+| Wasser Durchfluss Warnschwelle | Durchfluss in L/min für „Wasser hoher Durchfluss“. |
+| Wasser Dauerverbrauch Warnschwelle | Mindestdauer in Minuten für „Wasser Dauerverbrauch auffällig“. |
+| Wasser maximale Pause für Dauerverbrauch | Sekunden ohne Impuls, die noch zum selben laufenden Verbrauchsereignis zählen. |
+| Wasser WLAN Warnschwelle | Mindestpegel in dBm für die WLAN-Warnung. |
+| Wasser Meldeintervall | Sekunden zwischen ESPHome-Berichten. Kleinere Intervalle führen zu häufigeren Aktualisierungen. |
+| Wasser Durchfluss Timeout | Zeit ohne Impulse, nach der momentaner Durchfluss als null gemeldet wird. |
+
+### Diagnose und Warnungen
+
+| Entity | Bedeutung und Zusammenhang |
+|---|---|
+| Online | Verfügbarkeit der ESPHome-API-Verbindung. Für verzögerte Offline-Erkennung kann der optionale HA-Watchdog das Lebenszeichen bewerten. |
+| Wasser Uhrzeit synchron | Zeigt, ob die Firmware eine gültige Zeit hat. Kalenderverbrauch und Zeitstempel hängen davon ab. |
+| Wasser WLAN schwach | Wird gesetzt, wenn WLAN-Signal unter „Wasser WLAN Warnschwelle“ fällt. |
+| Wasser hoher Tagesverbrauch | Wird gesetzt, wenn Tagesmenge „Wasser Tageslimit“ überschreitet. |
+| Wasser hoher Durchfluss | Vergleich von aktuellem Durchfluss und eingestellter Durchfluss-Warnschwelle. |
+| Wasser Dauerverbrauch auffällig | Vergleich der laufenden Verbrauchsdauer mit der Warnschwelle; Ereignisabgrenzung nutzt die maximale Pause. |
+| Wasser Abschlag fast erreicht | Vorwarnung anhand „Wasser Abschlag Warnschwelle“ und verbrauchtem monatlichem Abschlag. |
+| Wasser Abschlag überschritten | Zeigt an, dass geschätzte Kosten den monatlichen Abschlag übersteigen. |
+| Wasser Abrechnung konfiguriert | Diagnose, ob Vertragsbeginn und benötigte Werte für die Abrechnungsprognose gesetzt sind. |
+| Wasser Prognose aus Messwerten | Zeigt, ob genügend aktuelle Messdaten für die Prognose vorliegen. Sonst kann der Referenzverbrauch herangezogen werden. |
+| Wasser Nachzahlung erwartet | Wird ausgelöst, wenn prognostizierter Saldo die konfigurierte Nachzahlungsschwelle erreicht. |
+| Letztes Lebenszeichen | Regelmäßiger Zeitstempel, auch ohne Wasserverbrauch. Als Heartbeat geeignet; setzt synchronisierte Uhr voraus. |
+| Wasser letzter Impuls | Zeitstempel des letzten mit gültiger Uhr erfassten Wasserimpulses. |
+| Wasser WLAN Signal | Empfangspegel in dBm, Grundlage für WLAN-Schwellenwarnung. |
+| Wasser Betriebszeit | Zeit seit ESP32-Start. Ein Rückgang bedeutet Neustart. |
+| Wasser Firmware Version | In der Konfiguration angegebene Projektversion. |
+| Wasser ESPHome Version | Version der ESPHome-Laufzeit in der installierten Firmware. |
+| Wasser IP-Adresse | Lokale Netzwerkadresse des ESP32. |
+| Wasser WLAN Name | SSID, mit der der ESP32 verbunden ist. |
+| Wasser Neustart | Startet den ESP32 über Home Assistant neu. |
+
+Die optionalen Watchdog-Entities aus der vorherigen Tabelle werden in Home Assistant angelegt und gehören nicht zur ESPHome-Firmware. Sie werten „Letztes Lebenszeichen“ aus. Kosten- und Warnwerte sind Schätzungen und keine geeichte Abrechnung oder Sicherheitseinrichtung.
