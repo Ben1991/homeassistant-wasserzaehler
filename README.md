@@ -47,18 +47,13 @@ Arbeite stromlos auf einer trockenen Werkbank. Öffne das Zählwerk nicht, entfe
 
 Der [Heschen-Sensor](https://heschen.com/de/products/lj18a3-8-z-bx) benötigt eine höhere Spannung als der ESP32. Verbinde niemals 12 V mit GPIO4 oder 3V3. Empfohlen wird eine geeignete Signaltrennung:
 
-```text
-5 V Versorgung ─────────────────── ESP32 5V
-              └── DC/DC IN+       DC/DC OUT+ (12 V) ── Sensor braun
-GND Versorgung ── DC/DC IN−       DC/DC OUT− ──────── Sensor blau
-Sensor schwarz ── 12-V-NPN-kompatibler Optokoppler-Eingang
-Optokoppler-Ausgang:
-3V3 ESP32 ── 2,2 kΩ ──┬── GPIO4
-                       └── Kollektor
-GND ESP32 ──────────────── Emitter
-```
+![Lötplan Wasserzähler: 5-V- und 12-V-Versorgung, NPN-Sensor, Optokoppler, 2,2-kΩ-Pull-up und GPIO4](docs/loetplan-wasserzaehler.png)
 
-Der 12-V-Eingang des Optokopplers muss entsprechend seinem Datenblatt für einen NPN-Senker verschaltet werden. Spannungswandler-Ausgänge vor dem Anschluss messen. Ein direkter Anschluss ohne Optokoppler ist nur bei einem nachweislich 3,3-V-kompatiblen Open-Collector-Signal zulässig; NPN allein garantiert das nicht. Bei einem nicht isolierten Wandler sind die Minusanschlüsse üblicherweise intern verbunden. Prüfe das im stromlosen Zustand.
+[Anschlussplan in voller Auflösung öffnen](docs/loetplan-wasserzaehler.png)
+
+Die braune Sensorader kommt an 12 V (OUT+), die blaue an OUT− und die schwarze an den Signaleingang des Optokopplers. Dessen Ausgang verbindet GPIO4 bei erkanntem Metall mit GND. Der Widerstand liegt zwischen **3V3 und GPIO4**, nicht zwischen 12 V und dem ESP32. Die Grafik stellt die Anschlüsse schematisch dar, nicht die tatsächliche Pin-Anordnung der Platinen.
+
+Der Plan setzt ein fertiges, für 12 V ausgelegtes Optokoppler-Eingangsmodul mit passivem Kollektor-/Emitter-Ausgang voraus, nicht eine nackte Optokoppler-LED. Prüfe die Anschlussbezeichnungen und die NPN-Kompatibilität anhand seines Datenblatts. Bei gemeinsamer Stromversorgung mit nicht isoliertem Wandler besteht keine vollständige galvanische Trennung der Stromkreise. Spannungswandler-Ausgänge vor dem Anschluss messen. Ein direkter Anschluss ohne Optokoppler ist nur bei einem nachweislich 3,3-V-kompatiblen Open-Collector-Signal zulässig; NPN allein garantiert das nicht. Bei einem nicht isolierten Wandler sind die Minusanschlüsse üblicherweise intern verbunden. Prüfe das im stromlosen Zustand.
 
 Lasse GPIO4 zunächst getrennt und prüfe das Ausgangssignal mit Pull-up gegen ESP32-GND: ohne Metall ungefähr 3,3 V, bei Metall ungefähr 0 V. Die Schaltung darf nie eine höhere Spannung an den GPIO abgeben. Ist die Ausgangsschaltung unklar, verwende Signaltrennung statt zu experimentieren.
 
