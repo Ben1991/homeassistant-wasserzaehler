@@ -2,9 +2,18 @@
 
 Mit einem kleinen ESP32 und einem induktiven Sensor kannst du einen geeigneten analogen Wasserzähler auslesen und deinen Wasserverbrauch in Home Assistant überwachen. Du siehst, wie viel Wasser gerade fließt, wie sich dein Verbrauch entwickelt und ob deine Abschläge voraussichtlich ausreichen. Die Auswertung läuft lokal, ohne Cloud und ohne Abo.
 
-**Stand V2:** Die USB-Testfirmware wurde mit einem ESP32-C3 Super Mini und einem NPN-Sensor am Labortest erfolgreich ausgeführt. Die frühere Testverdrahtung ist nach einem Überhitzungsvorfall nicht als sicherer Aufbau anzusehen. Die folgende überarbeitete PC817-Schaltung ist anhand der Datenblätter und rechnerisch geprüft, aber noch nicht am realen Aufbau erprobt. Auch Impulsfaktor und vollständige V2 sind noch nicht im Praxiseinsatz bestätigt. Verwende die alte direkte Verdrahtung nicht mehr.
+**Stand V2 (Entwicklungsprojekt, keine Hardwarefreigabe):** Die USB-Testfirmware wurde mit einem ESP32-C3 Super Mini und einem NPN-Sensor am Labortest erfolgreich ausgeführt. Die frühere Testverdrahtung ist nach einem Überhitzungsvorfall nicht als sicherer Aufbau anzusehen. Die folgende überarbeitete PC817-Schaltung ist anhand der Datenblätter und rechnerisch geprüft, aber noch nicht am realen Aufbau erprobt. Auch Impulsfaktor und vollständige V2 sind noch nicht im Praxiseinsatz bestätigt. Verwende die alte direkte Verdrahtung nicht mehr.
 
-> **Hinweis zu Sicherheit und Haftung:** DIY-Verbrauchsleser, kein geeichtes Messgerät und keine Sicherheitseinrichtung. Bitte lies vor dem Aufbau die [Haftungshinweise und den Disclaimer](DISCLAIMER.md). Gesetzlich zwingende Ansprüche bleiben unberührt.
+> **Hinweis zu Sicherheit und Haftung:** KI-gestütztes DIY-Projekt ohne unabhängige fachliche Validierung. Aufbau und elektrische Arbeiten erfolgen auf eigene Gefahr, soweit gesetzlich zulässig. Kein geeichtes Messgerät und keine Sicherheitseinrichtung. Bitte lies vor dem Aufbau die [Haftungshinweise und den Disclaimer](DISCLAIMER.md). Gesetzlich zwingende Ansprüche bleiben unberührt.
+
+## Dein Weg zum fertigen Leser
+
+1. [Zähler und Bauteile prüfen](#1-passt-dein-wasserzähler).
+2. [Firmware auf den losen ESP32 installieren](#3-firmware-installieren-noch-ohne-sensor).
+3. [Verdrahten und in vier Stufen messen](#4-aufbau-und-messungen).
+4. [Home Assistant verbinden und Impulse testen](#5-home-assistant-verbinden-und-impulse-testen).
+5. [Am Zähler montieren und kalibrieren](#6-am-wasserzähler-montieren-und-kalibrieren).
+6. [Tarife und Energiedashboard einrichten](#7-tarife-und-energiedashboard-einrichten).
 
 ## Was bringt mir das?
 
@@ -39,131 +48,40 @@ Die voreingestellte Impulsgröße von **1 Liter pro Impuls** ist eine Annahme. K
 | [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Prüfe Eingang, Ausgang, Polarität und Belastbarkeit. |
 | [PC817 DIP-4](https://www.amazon.de/s?k=PC817+DIP4&tag=bema19910e-21) | Einzelbauteil mit vier Pins, kein beliebiges Modul. Pinbelegung anhand des Herstellerdatenblatts prüfen. |
 | [Widerstände 1,5 kΩ, 10 kΩ und 1 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Je einer, mindestens 0,25 W: R1 = 1,5 kΩ (LED), R2 = 10 kΩ (Pull-up), R3 = 1 kΩ (Serienwiderstand zum GPIO). R1 = 2,2 kΩ ist nach erfolgreicher Prüfung als Alternative möglich. |
-| [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel](https://www.amazon.de/s?k=USB-C+Datenkabel&tag=bema19910e-21), [5-V-Netzteil](https://www.amazon.de/s?k=USB+Netzteil+5V&tag=bema19910e-21) | Verwende eine ausreichend belastbare Stromversorgung und ein Datenkabel für das Flashen. |
-| [Multimeter](https://www.amazon.de/s?k=Multimeter+Gleichspannung&tag=bema19910e-21), [Lötzubehör](https://www.amazon.de/s?k=L%C3%B6tstation+Elektronik&tag=bema19910e-21), [Schrumpfschlauch](https://www.amazon.de/s?k=Schrumpfschlauch+Sortiment&tag=bema19910e-21) | Zum Prüfen, Verbinden und Isolieren auf der Werkbank. |
+| [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel](https://www.amazon.de/s?k=USB-C+Datenkabel&tag=bema19910e-21), [5-V-Netzteil](https://www.amazon.de/s?k=USB+Netzteil+5V&tag=bema19910e-21) | Verwende eine ausreichend belastbare, sicher netzgetrennte 5-V-Versorgung (z. B. 2 A) und ein USB-Datenkabel. Für den Ersttest eine geeignete strombegrenzte Versorgung. |
+| [Multimeter](https://www.amazon.de/s?k=Multimeter+Gleichspannung&tag=bema19910e-21), [Lötzubehör](https://www.amazon.de/s?k=L%C3%B6tstation+Elektronik&tag=bema19910e-21), [Schrumpfschlauch](https://www.amazon.de/s?k=Schrumpfschlauch+Sortiment&tag=bema19910e-21) | Multimeter für DC-Spannung, Widerstand und Durchgang; Lötwerkzeug und Schrumpfschlauch zum Verbinden und Isolieren. Außerdem eine geeignete Lötunterlage. |
 | [Kunststoffgehäuse](https://www.amazon.de/s?k=Kunststoff+Elektronikgeh%C3%A4use&tag=bema19910e-21), [Montageband](https://www.amazon.de/s?k=abnehmbares+doppelseitiges+Montageband&tag=bema19910e-21) | Halterung und Gehäuse müssen für den Aufstellort geeignet sein. |
 
-### Sicherheit und Anschluss
+## 3. Firmware installieren (noch ohne Sensor)
 
-**Wichtig: Alte direkte Verdrahtung nicht weiterverwenden.** Wenn ein ESP32 sehr heiß geworden ist oder möglicherweise 12 V an einem GPIO anlagen, trenne alle Stromquellen und ersetze das Board. Es kann auch dann beschädigt sein, wenn es noch startet. Nicht erneut am PC anschließen. Bei Hitze, Geruch oder Rauch sofort ausschalten.
+**Lass alle anderen Bauteile zunächst unverbunden.** Für diesen Schritt brauchst du nur den unbeschädigten ESP32 und ein USB-Datenkabel. Das Flashen (Installieren der Firmware) vor dem Löten erleichtert die Fehlersuche. Ein früher überhitztes oder möglicherweise mit 12 V am GPIO beschädigtes Board nicht weiterverwenden oder am PC anschließen.
 
-Arbeite stromlos auf einer trockenen Werkbank mit einem geeigneten 5-V-Kleinspannungsnetzteil (z. B. 2 A) und Strombegrenzung für den Ersttest. Keine Netzspannungsarbeiten. Die Schaltung benötigt ein Multimeter. Wenn du noch nie gelötet oder gemessen hast, lass den Erstaufbau von einer erfahrenen Person kontrollieren. Öffne das Zählwerk nicht und entferne keine Plomben. Das System ist keine Sicherheitseinrichtung.
+### Dateien und Zugangsdaten vorbereiten
 
-#### Warum brauchen wir drei Spannungen?
+1. Lade [das Projekt als ZIP](https://github.com/Ben1991/homeassistant-wasserzaehler/archive/refs/heads/main.zip) herunter und entpacke es. Benötigt werden `wasserzaehler.yaml`, `secrets.example.yaml` und bei der Windows-Variante `requirements.txt`.
+2. Kopiere `secrets.example.yaml` im selben Ordner als `secrets.yaml`. Achte unter Windows darauf, dass der Dateiname nicht auf `.yaml.txt` endet.
+3. Trage unter `wifi_ssid` den Namen deines 2,4-GHz-WLANs und unter `wifi_password` das WLAN-Passwort ein. Setze außerdem `api_encryption_key` (zufällige 32 Bytes als Base64) und `ota_password` (ein starkes individuelles Passwort). Die beiden Schlüssel haben unterschiedliche Zwecke: API verbindet Home Assistant, OTA erlaubt spätere Firmware-Updates.
+4. Lass die Hardwareeinstellungen in `wasserzaehler.yaml` zunächst unverändert. `water_pin: GPIO4` bezeichnet den späteren Signalanschluss. `liters_per_pulse: "1.0"` ist nur ein Startwert, den du in Schritt 6 prüfst.
 
-- **5 V:** Das Netzteil versorgt den ESP32 über seinen 5-V-Anschluss und gleichzeitig den Eingang des Step-up-Wandlers. Die beiden Verbraucher werden parallel angeschlossen, nicht hintereinander.
-- **12 V:** Der Wandler erhöht 5 V auf 12 V, damit der Heschen-Sensor (10–30 V) arbeiten kann. Diese Spannung darf niemals auf ESP32-Pins gelangen.
-- **3,3 V:** Der ESP32 stellt für sein digitales Signal 3,3 V bereit. Der Optokoppler überträgt das Signal mittels Licht: Sein Eingang enthält eine kleine LED, sein Ausgang einen lichtgesteuerten Schalter. Der 1,5-kΩ-Widerstand begrenzt den LED-Strom. Der 10-kΩ-Pull-up zieht die Signalleitung auf 3,3 V, wenn der Schalter offen ist. Erkennt der Sensor Metall, zieht der Optokoppler das Signal auf GND (0 V). Das passt zur invertierten GPIO4-Konfiguration. Zwischen dem Messpunkt (PC817 Pin 4) und GPIO4 sitzt zusätzlich R3 = 1 kΩ. Er begrenzt Strom bei versehentlich als Ausgang konfiguriertem GPIO, schützt aber nicht zuverlässig gegen 12 V.
+Wenn du Python 3.12 installiert hast, kannst du beide Schlüssel lokal erzeugen:
 
-![Vollständiger Anschluss- und Messplan mit M1–M11](docs/messplan-wasserzaehler.svg)
-
-[Anschluss- und Messplan in voller Auflösung öffnen](docs/messplan-wasserzaehler.svg) · [Schritt-für-Schritt-Messanleitung mit Multimeter-Einstellung, Messspitzen und Sollwerten](docs/messanleitung.md)
-
-#### Lötanleitung – eine Verbindung nach der anderen
-
-Alle Verbindungen nur bei ausgeschaltetem Netzteil und abgezogenem USB-Kabel herstellen. Die Grafik zeigt Netze, keine maßstabsgetreue Platinenbelegung. Prüfe die Aufdrucke am tatsächlichen Board und Wandler. Widerstände haben keine Polung.
-
-| Schritt | Verbindung |
-|---|---|
-| 1 | Netzteil +5 V → Wandler IN+ und ESP32 5V (zwei separate Leitungen vom Netzteil). |
-| 2 | Netzteil Minus → Wandler IN− und ESP32 GND. GND bedeutet Bezugspunkt/Minus, nicht +5 V. |
-| 3 | ESP32 noch abtrennen. Wandler auf Polarität und Kurzschluss prüfen (Prüfstufe A). Nur den Wandler einschalten, OUT+ gegen OUT− messen und auf 12,0 V einstellen. Bei festem Wandler die Ausgangsspannung kontrollieren. Ausschalten. |
-| 4 | Sensor Braun → Wandler OUT+; Sensor Blau → Wandler OUT−. |
-| 5 | R1 (1,5 kΩ; alternativ 2,2 kΩ nach erfolgreicher Messprüfung) zwischen Wandler OUT+ und PC817 Pin 1 (Anode) löten. |
-| 6 | Sensor Schwarz → PC817 Pin 2 (Kathode). Schwarz niemals direkt an GPIO4 anschließen. |
-| 7 | PC817 Pin 3 (Emitter) → ESP32 GND. |
-| 8 | PC817 Pin 4 (Kollektor) → ein Ende von R2 (10 kΩ). Das andere Ende → ESP32 3V3. |
-| 9 | R3 (1 kΩ) an PC817 Pin 4 löten. Das freie Ende zeigt zum GPIO4, bleibt aber zunächst **unverbunden**. Lötstellen isolieren und auf Kurzschlüsse kontrollieren. |
-| 10 | Erst nach der unten beschriebenen Spannungsprüfung das freie Ende von R3 stromlos mit GPIO4 verbinden. |
-
-Beim PC817 bedeutet der Punkt auf der Oberseite Pin 1. Von oben betrachtet befindet sich bei Punkt oben links Pin 2 darunter, Pin 3 unten rechts und Pin 4 oben rechts. Nicht von der Lötseite abzählen. Verwende keinen unbekannten Optokoppler-Modulaufbau als Ersatz.
-
-Der Wandler darf über einen gemeinsamen Minusanschluss verfügen: Dadurch wird er nicht überbrückt, weil er die positive Spannung erhöht. Ausgangsminus ist nicht mit der schwarzen Signalleitung gleichzusetzen. Bei einem nicht isolierten Wandler teilen sich beide Stromkreise GND; der Optokoppler schützt durch die getrennten Signalpfade, aber die gesamte Schaltung ist nicht galvanisch isoliert. Keine separate USB-Stromquelle parallel zur externen 5-V-Versorgung anschließen. Für die Erstinstallation den ESP32 vollständig vom übrigen Aufbau trennen.
-
-#### Prüfung: erst wenn alles stimmt, geht es weiter
-
-**Du brauchst ein Multimeter.** Die [ausführliche Messanleitung mit nummerierten Messpunkten M1–M11](docs/messanleitung.md) ist für jede einzelne Messung verbindlich; der folgende Abschnitt fasst die Prüfstufen zusammen. Lege die Schaltung auf eine trockene, nichtleitende Unterlage. Nutze beim ersten Einschalten eine geeignete strombegrenzte 5-V-Versorgung. Im Zweifel lass dir beim Messen helfen.
-
-**Prüfstufe A – ohne Strom**
-
-- Ziehe Netzteil und USB ab. Warte, bis die Schaltung entladen ist, und prüfe auf Gleichspannung 0 V.
-- Widerstände vor dem Einlöten einzeln messen: Multimeter auf Ω stellen, schwarze Leitung in COM, rote in V/Ω. Ein 1,5-kΩ-Widerstand zeigt ca. 1500 Ω; ein 10-kΩ-Widerstand ca. 10000 Ω. 220 Ω (220E) ist nicht 2,2 kΩ. R3 = 1000 Ω. Falls R1 bereits 2,2 kΩ (2200 Ω) ist, zunächst nicht umlöten, sondern die vollständige Prüfung durchführen. R2 bleibt 10 kΩ, R3 bleibt 1 kΩ.
-- Sichtkontrolle: Punkt auf dem PC817 = Pin 1. Keine losen Kupferdrähte, keine Lötbrücke zwischen benachbarten Pins. Prüfe jede Leitung anhand der obigen Tabelle, inklusive Plus und Minus des Wandlers.
-- Durchgangsprüfung bei stromloser Schaltung: einzelne Leitungsverbindungen müssen Durchgang haben. Prüfe auch, dass zwischen +5 V und GND bzw. OUT+ und OUT− keine dauerhaft niederohmige Verbindung besteht. Kurzes Piepen durch Kondensatoren ist möglich; ein anhaltendes Piepen ist Anlass zur Prüfung, nicht zur Inbetriebnahme. Bauteile können die Messung beeinflussen.
-- GPIO4 bleibt abgezogen. USB bleibt abgezogen.
-
-**Prüfstufe B – Wandler allein**
-
-Schwarze Messleitung in COM, rote in V/Ω (niemals A oder mA). Stelle auf Gleichspannung **V DC** (durchgezogene und gestrichelte Linie), bei manueller Bereichswahl zunächst 20 V oder größer. Widerstand und Durchgang nie unter Spannung messen. Halte die Messspitzen so, dass sie nicht zwei Pins gleichzeitig berühren.
-
-| Nummer | Schwarze Messspitze | Rote Messspitze | Erwartung / Weiter? |
-|---|---|---|---|
-| B1 | M2 Wandler IN− | M1 Wandler IN+ | Ca. +5,0 V (4,75–5,25 V als Prüfkorridor). Negativ oder außerhalb: ausschalten. |
-| B2 | M4 Wandler OUT− | M3 Wandler OUT+ | Ca. +12,0 V (11,5–12,5 V als Prüfkorridor). Negativ, 5 V oder zu hoch: ausschalten und Wandler prüfen. Bei einstellbarem Wandler nach Herstelleranleitung einstellen. |
-
-Ausschalten, erst dann Sensor und übrige Verdrahtung anschließen, GPIO4 bleibt abgezogen.
-
-**Prüfstufe C – gesamter Aufbau, GPIO4 noch frei**
-
-Schalte wieder mit Strombegrenzung ein. Wiederhole die Messungen unter Last; bei Geruch, Rauch, Hitze, häufigen Neustarts oder unerwartet hoher Stromaufnahme sofort ausschalten.
-
-| Nummer | Schwarze Messspitze | Rote Messspitze | Sollwert |
-|---|---|---|---|
-| C1 | M6 ESP32 GND | M5 ESP32 5V | +4,75 bis +5,25 V (wenn Board für 5 V ausgelegt). |
-| C2 | M11 Sensor Blau / OUT− | M10 Sensor Braun / OUT+ | +11,5 bis +12,5 V. |
-| C3 | M6 ESP32 GND | M7 ESP32 3V3 | Nahe +3,3 V (3,15–3,45 V als Prüfkorridor). |
-| C4 | M6 ESP32 GND | M8 PC817 Pin 4 (GPIO4 noch frei) | Ohne Metall mindestens 2,8 V, höchstens die gemessene 3V3-Spannung, abgesehen von Messgeräte-Toleranz. |
-| C5 | M6 ESP32 GND | M8 PC817 Pin 4 | Mit einem Stahlstück vor der Sensorfläche: 0 bis 0,5 V. |
-| C6 | M6 ESP32 GND | M8 PC817 Pin 4 | Stahlstück weg: wieder nahe 3,3 V. Mindestens fünfmal wiederholen. |
-
-**STOPP:** Eine Messung passt nicht? Schalte aus. Keinen weiteren Draht anschließen. Das gilt auch, wenn die Sensor-LED leuchtet oder der ESP im WLAN ist: Beides beweist nicht, dass der GPIO-Pegel korrekt ist.
-
-| Typischer Fehler | Was du jetzt prüfst (stromlos) |
-|---|---|
-| Messwert 12 V an Pin 4 / GPIO4 | Falsche Verdrahtung oder falsches Bauteil. Sofort ausschalten. Sensor-Schwarz darf nur an Pin 2. Bei 12 V am ESP-GPIO Board ersetzen. |
-| 0 V oder negativer Wert an der Versorgung | Messspitzen, Netzteil, Kabelfarben und Wandlerpolarität prüfen. |
-| 3V3 fehlt oder ESP wird sehr heiß | Falsche Versorgung, Lötbrücke oder defektes Board. Nicht am PC anschließen. |
-| PC817 Pin 4 immer 0 V | Metall entfernen; falsche Pinorientierung, Kurzschluss oder Sensor-Leckstrom prüfen lassen. |
-| PC817 Pin 4 immer ca. 3,3 V | Prüfe Sensorversorgung, Sensor-LED, Position, R1 und PC817 Pins 1/2/3/4. |
-| Widerstand falsch / 220E | Wert mit Ω-Messung am losen Widerstand prüfen; 220E = 220 Ω, 1,5 kΩ = 1500 Ω, 10 kΩ = 10000 Ω. |
-| Durchgangsprüfer piept zwischen Plus und Minus | Nicht einschalten; starke Lötbrücken/Kurzschluss ausschließen. |
-| Sensor-LED schaltet, ESP zählt nicht oder mehrfach | Erst statische Pegel prüfen, dann Impulsbreite, Entprellung, Verdrahtung und Ausrichtung. Keine Spannung erhöhen oder Filter blind verändern. |
-
-**Prüfstufe D – GPIO4 verbinden und Funktion testen**
-
-Nur nach bestandenen Prüfungen A–C: ESP32 zunächst getrennt flashen (siehe Abschnitt 3), Netzteil ausschalten, das freie Ende von R3 an GPIO4 anschließen, wieder einschalten. Wiederhole die Signalprüfung unter tatsächlicher GPIO-Last direkt am GPIO4 (schwarze Spitze M6, rote Spitze M9, V⎓/20 V): ohne Metall nahe 3,3 V (mindestens 2,8 V, nicht oberhalb 3V3), mit Metall höchstens 0,6 V. Bei Abweichung sofort ausschalten. Im Log oder in Home Assistant den Impulszähler beobachten. Metall fünfmal mit deutlichen Pausen annähern und entfernen: fünf zusätzliche Impulse, keine weiteren bei Stillstand. Mehrfach neu starten und danach kontrollieren, dass kein Verbrauch ohne Bewegung hinzugezählt wird. Für Hardwarefreigabe zusätzlich Einschalt-/Ausschaltverhalten und Signalform per Oszilloskop kontrollieren: Ein Multimeter kann kurze Spitzen nicht erfassen. Am echten Zähler mehrere Volumenmessungen und Temperatur-/Langzeittest durchführen.
-
-Weitere technische Hintergründe, Berechnungen und die Prüfliste zur Hardwarefreigabe findest du in [Hardwareprüfung](docs/hardware-pruefung.md). Die neue Schaltung einschließlich R3 ist noch nicht praktisch freigegeben. Verwende ein geeignetes, kurzschlussgeschütztes 5-V-Kleinspannungsnetzteil mit sicherer Netztrennung und einen für die reale Last spezifizierten Wandler. Vor Dauerbetrieb Überstromschutz passend zur Stromaufnahme und Leitungsbelastbarkeit vorsehen; keine offenen Lötstellen oder losen Steckkontakte in feuchter Umgebung.
-
-## 3. Software installieren
-
-Lade [das Projekt als ZIP](https://github.com/Ben1991/homeassistant-wasserzaehler/archive/refs/heads/main.zip) herunter. Du benötigst die Datei `wasserzaehler.yaml` und eine lokale Kopie von `secrets.example.yaml` namens `secrets.yaml`.
-
-In der Firmware steht oben:
-
-```yaml
-substitutions:
-  liters_per_pulse: "1.0"
-  water_pin: GPIO4
-  water_filter: 20ms
-  report_interval: 5s
-  flow_timeout: 60s
+```powershell
+py -3.12 -c "import secrets,base64; print(base64.b64encode(secrets.token_bytes(32)).decode()); print(secrets.token_urlsafe(24))"
 ```
 
-Lasse die Hardwareeinstellungen zunächst unverändert. Ändere die Impulsgröße erst, nachdem du sie am Zähler gemessen hast, und vor dem Setzen des endgültigen Zählerstands. Bei einer vorhandenen Installation müssen bei einer Änderung bereits gespeicherte Impulswerte migriert werden.
+Die erste Zeile ist der API-Schlüssel, die zweite das OTA-Passwort. Bestehende ESPHome-Secrets anderer Geräte nicht überschreiben: Ergänze fehlende Einträge oder verwende individuelle Schlüsselnamen und passe die passenden `!secret`-Verweise in der YAML an. Veröffentliche weder die Secrets-Datei noch private Firmware-Binaries.
 
-Trage in die lokale `secrets.yaml` den WLAN-Namen und das Passwort sowie einen zufälligen API-Schlüssel (32 Bytes, Base64) und ein starkes OTA-Passwort ein. Bestehende Secrets anderer Geräte dürfen nicht überschrieben werden. Verwende für jeden Leser nach Möglichkeit individuelle Schlüssel und passe bei Namenskollisionen die `!secret`-Verweise in seiner YAML an. Veröffentliche weder die Secrets-Datei noch eigene Firmware-Binaries.
+### Variante A: ESPHome Device Builder
 
-### ESPHome Device Builder in Home Assistant
+1. Installiere und starte den [ESPHome Device Builder](https://esphome.io/install/), sofern deine Home-Assistant-Installationsart ihn unterstützt.
+2. Importiere die YAML (Import from File) oder lege sie im ESPHome-Konfigurationsordner ab. Ergänze die Secrets dort.
+3. Verbinde **nur den ESP32** per USB mit deinem Computer. Wähle **Install** und die USB-Installation. Verwende dafür z. B. Chrome oder Edge. Alternativ lade bei **Manual download** die Factory-Firmware und installiere sie über [ESPHome Web](https://web.esphome.io/).
+4. Warte, bis die Installation beendet ist. Im Log sollte die WLAN-Verbindung mit IP-Adresse erscheinen. Notiere diese IP-Adresse.
+5. Ziehe das USB-Kabel ab. Erst dann beginnt der Hardwareaufbau.
 
-1. Installiere und starte den ESPHome Device Builder, sofern deine HA-Installationsart ihn unterstützt.
-2. Importiere die YAML oder lege sie im ESPHome-Konfigurationsordner ab. Ergänze die Secrets.
-3. Trenne den ESP32 vollständig von Sensor, Wandler und externer Stromversorgung. Verbinde ihn über USB, wähle **Install** und die USB-Installation. Alternativ lade die Factory-Firmware herunter und flashe sie über [ESPHome Web](https://web.esphome.io/).
-4. Nach dem Flashen zeigen die Logs die Verbindung zum WLAN und die IP-Adresse an.
+### Variante B: Windows PowerShell
 
-### Alternativ unter Windows
-
-Installiere Python 3.12 und ESPHome (die CI verwendet die Version aus `requirements.txt`). Öffne PowerShell im entpackten Ordner:
+Installiere Python 3.12. Öffne den entpackten Projektordner im Explorer und gib in die Adressleiste `powershell` ein. Verbinde nur den ESP32 mit dem PC. Führe die Zeilen einzeln aus:
 
 ```powershell
 py -3.12 -m pip install -r requirements.txt
@@ -172,24 +90,97 @@ py -3.12 -m esphome config wasserzaehler.yaml
 py -3.12 -m esphome run wasserzaehler.yaml --device COM5
 ```
 
-COM5 ist nur ein Beispiel. Wähle den Anschluss des Wasserlesers, nicht den eines anderen Geräts. Du kannst einen neuen Schlüssel und ein OTA-Passwort lokal mit Python erzeugen:
+COM5 ist nur ein Beispiel: Ziehe den ESP32 kurz ab und stecke ihn wieder an, um den neu erscheinenden COM-Port zu ermitteln. Die Installation kann beim ersten Mal länger dauern. Erfolgreich ist sie erst, wenn der Upload abgeschlossen ist und die neue Firmware startet. Notiere die WLAN-IP aus dem Log. Beende die Loganzeige mit Strg+C und ziehe das USB-Kabel ab.
 
-```powershell
-py -3.12 -c "import secrets,base64; print(base64.b64encode(secrets.token_bytes(32)).decode()); print(secrets.token_urlsafe(24))"
-```
+**Zwischenziel:** Der ESP32 startet und verbindet sich mit dem WLAN. Bei einem Fehler bleibst du in Schritt 3; noch nichts an GPIO4 anschließen.
 
-## 4. Sensor am Wasserzähler testen
+## 4. Aufbau und Messungen
 
-1. Nach der Spannungsprüfung und stromlosen Verbindung von GPIO4 prüfe zunächst auf der Werkbank, ob der Sensor mit einem Metallstück reproduzierbar schaltet. Der ESP32 muss dabei pro Erkennung einen Impuls zählen.
-2. Befestige den Sensor mit einer geeigneten nichtmetallischen Halterung am Zählwerk, ohne dieses zu verändern. Richte ihn so aus, dass er bei einer Umdrehung der metallischen Fläche einmal ein- und ausschaltet.
-3. Lies den Zähler ab, lass beispielsweise 10–20 Liter Wasser laufen und vergleiche den neuen mechanischen Zählerstand mit den zusätzlich gezählten Impulsen. Berechne: Liter pro Impuls = gemessene Liter / gezählte Impulse. Wiederhole die Messung bei verschiedenen Durchflüssen.
-4. Übernimm den bestätigten Impulsfaktor in der YAML und flashe gegebenenfalls nochmals. Setze danach den digitalen Zählerstand. Die Erkennung einer Bewegung allein bestätigt den korrekten Volumenfaktor nicht.
+> **Sicherheit zuerst:** Löten und Umverdrahten nur bei abgezogenem Netzteil und USB-Kabel. Keine Arbeiten an Netzspannung. Erstaufbau auf einer trockenen, nichtleitenden Unterlage mit strombegrenzter 5-V-Versorgung. Bei fehlender Fachkenntnis oder Unsicherheit eine Elektrofachkraft hinzuziehen. Die neue Schaltung ist noch nicht praktisch freigegeben. Bei Überhitzung, Geruch, Rauch oder falschen Messwerten sofort sicher ausschalten.
 
-## 5. Home Assistant einrichten
+### Was machen die Bauteile?
 
-Öffne **Einstellungen → Geräte & Dienste**. Nimm das automatisch gefundene ESPHome-Gerät an oder füge die ESPHome-Integration über seine IP-Adresse hinzu. Gib den lokalen API-Schlüssel ein.
+- Das **5-V-Netzteil** versorgt den ESP32 und den Step-up-Wandler parallel.
+- Der **Wandler** erhöht 5 V auf 12 V für den Sensor. Die 12 V dürfen niemals an einen ESP32-Anschluss gelangen. Verwende diese Schaltung nur mit 12 V, nicht mit 24 oder 30 V.
+- Der **PC817** überträgt das Sensorsignal mittels Licht auf die 3,3-V-Signalseite des ESP32.
+- **R1 = 1,5 kΩ** begrenzt den LED-Strom im PC817. **R2 = 10 kΩ** zieht das Signal auf 3,3 V, wenn kein Metall erkannt wird (Pull-up). **R3 = 1 kΩ** begrenzt den Strom bei versehentlich als Ausgang konfiguriertem GPIO4; er schützt nicht zuverlässig gegen 12 V. R1 = 2,2 kΩ ist nur nach vollständiger erfolgreicher Prüfung eine Alternative.
 
-Öffne anschließend das Gerät und setze folgende Werte:
+GND ist der elektrische Bezugspunkt (Minus). Bei einem nicht isolierten Wandler können beide Minusanschlüsse zusammenhängen. Das überbrückt den Wandler nicht, bedeutet aber, dass die gesamte Schaltung nicht galvanisch getrennt ist.
+
+![Anschluss- und Messplan mit M1–M11](docs/messplan-wasserzaehler.svg)
+
+[Plan in voller Auflösung](docs/messplan-wasserzaehler.svg) · [Detaillierte Messanleitung](docs/messanleitung.md)
+
+M1–M11 sind Messstellen, keine zusätzlichen Bauteile. Die Grafik zeigt Verbindungen, keine tatsächliche Pinreihenfolge des ESP32 oder Wandlers. Lies die Beschriftung auf deinem Board und die Datenblätter. Beim einzelnen PC817 mit Punkt oben links (Draufsicht) ist Pin 1 oben links, Pin 2 darunter, Pin 3 unten rechts und Pin 4 oben rechts. Von der Lötseite aus wäre die Darstellung gespiegelt.
+
+### 4.1 Erst nur den Wandler anschließen und prüfen
+
+1. Netzteil und USB abziehen. Miss die drei losen Widerstände nach [Prüfung A5–A7](docs/messanleitung.md#2-stufe-a--stromlos-prüfen). 220 Ω (220E) ist nicht 2,2 kΩ.
+2. Verbinde den 5-V-Pluspol der noch abgezogenen Versorgung mit Wandler IN+, Minus mit IN−.
+3. Sensor, PC817 und ESP32 bleiben getrennt. Prüfe den Wandler zunächst stromlos (A1, A2, A14, A15).
+4. Schalte nur die strombegrenzte Versorgung des Wandlers ein und miss gemäß [Stufe B](docs/messanleitung.md#3-stufe-b--wandler-allein-einschalten): Eingang ca. 5 V (M2 schwarz, M1 rot), Ausgang ca. 12 V (M4 schwarz, M3 rot).
+5. Bei einstellbarem Wandler nach Herstelleranleitung 12,0 V einstellen und nachmessen. Bei falscher Spannung ausschalten. Erst bei richtigen Werten Netzteil wieder abziehen.
+
+### 4.2 Sensor, PC817 und ESP32 verdrahten
+
+Stromversorgung bleibt abgezogen. Stelle die folgenden Verbindungen nacheinander her. GND und 5V des ESP32 werden von denselben 5-V-Versorgungspolen wie der Wandlereingang gespeist, nicht vom 12-V-Ausgang.
+
+| Schritt | Von | Nach |
+|---|---|---|
+| 1 | Versorgung +5 V | ESP32 5V (nur für ein Board mit vorgesehenem 5-V-Eingang) |
+| 2 | Versorgung Minus | ESP32 GND |
+| 3 | Sensor Braun | Wandler OUT+ (12 V) |
+| 4 | Sensor Blau | Wandler OUT− |
+| 5 | Wandler OUT+ | Ein Ende von R1 (1,5 kΩ) |
+| 6 | Anderes Ende von R1 | PC817 Pin 1 |
+| 7 | Sensor Schwarz | PC817 Pin 2 |
+| 8 | PC817 Pin 3 | ESP32 GND |
+| 9 | PC817 Pin 4 (M8) | Ein Ende von R2 (10 kΩ) |
+| 10 | Anderes Ende von R2 | ESP32 3V3 |
+| 11 | PC817 Pin 4 (M8) | Ein Ende von R3 (1 kΩ) |
+| 12 | Anderes Ende von R3 | **Noch nirgends anschließen.** Ende isolieren, damit es nichts berührt. |
+
+Widerstände haben keine Polung. Kontrolliere jede Verbindung. Keine losen Drähte, Lötbrücken oder blanken Kontakte. Lege geeignete Messstellen fest, bevor du die übrigen Lötstellen isolierst. **Sensor Schwarz darf nicht direkt an GPIO4, ESP32 5V oder 3V3 angeschlossen werden.**
+
+### 4.3 Gesamten Aufbau prüfen – GPIO4 bleibt frei
+
+1. Führe stromlos erneut [Stufe A](docs/messanleitung.md#2-stufe-a--stromlos-prüfen) für alle jetzt verbundenen Teile aus (Widerstände nur einzeln messen, falls noch nicht geprüft).
+2. Schalte die strombegrenzte Versorgung ein; USB bleibt abgezogen. Führe die [Messungen C1–C6](docs/messanleitung.md#4-stufe-c--vollständiger-aufbau-ohne-gpio4-verbindung) aus. Die Spannung am ESP32 muss korrekt sein und am Messpunkt M8 zwischen ca. 3,3 V (kein Metall) und höchstens 0,5 V (Metall erkannt) wechseln.
+3. **Nicht weiterbauen, wenn auch nur eine Messung abweicht.** Strom trennen und fachkundig prüfen lassen. Die LED am Sensor allein reicht nicht aus.
+
+### 4.4 GPIO4 zuletzt verbinden
+
+Nur wenn A–C vollständig bestanden wurden: Versorgung entfernen, das freie Ende von R3 an GPIO4 (M9) anschließen. Der ESP32 wurde bereits in Schritt 3 geflasht. Schalte die 5-V-Versorgung ein und führe die [Messungen D1–D3](docs/messanleitung.md#5-stufe-d--gpio4-verbinden-und-prüfen) aus. Bei einem falschen Wert sofort ausschalten.
+
+**Zwischenziel:** Alle statischen Messwerte stimmen. Das ist noch keine Freigabe für den Dauerbetrieb. Für Einschaltspitzen, Impulsform und weitere Prüfungen ist die [Hardwareprüfliste](docs/hardware-pruefung.md) maßgeblich; insbesondere reicht ein Multimeter dafür nicht. Lass diese Prüfungen fachkundig durchführen. Erst nach fachkundiger Prüfung der elektrischen Sicherheit auf der Werkbank, des Kurzschluss-/Überstromschutzes, des Gehäuses, der Zugentlastung und der Temperatur kommt eine Montage am Zähler infrage. Die Prüfung des Impulsfaktors folgt am montierten Zähler.
+
+## 5. Home Assistant verbinden und Impulse testen
+
+Nach erfolgreicher elektrischer Prüfung kannst du den Leser auf der Werkbank mit Home Assistant verbinden. USB und externe 5-V-Versorgung niemals gleichzeitig anschließen.
+
+1. Öffne **Einstellungen → Geräte & Dienste**. Nimm das automatisch gefundene ESPHome-Gerät an oder füge die ESPHome-Integration manuell hinzu.
+2. Trage bei Bedarf die IP-Adresse aus Schritt 3 und den API-Schlüssel aus deiner `secrets.yaml` ein (nicht das OTA-Passwort).
+3. Öffne das Gerät **Wasserzähler**. Kontrolliere, dass **Online** aktiv ist und **Heartbeat** sich aktualisiert. Prüfe **Wasser Uhrzeit synchron**, bevor du Verbrauchswerte für Tag/Monat/Jahr einstellst.
+4. Suche die Diagnoseentität **Wasser erkannte Impulse** (ggf. unter Diagnose oder in Entwicklerwerkzeuge → Zustände). Notiere die Zahl.
+5. Nähere ein Stahlstück fünfmal langsam der Sensorfläche und entferne es jeweils vollständig. Nach dem nächsten Messwertintervall muss der Zähler um genau fünf steigen. Ohne Bewegung darf er nicht hochzählen. Wiederhole die Prüfung nach einem Neustart.
+
+Alternativ kannst du die Logs drahtlos ansehen. Das spätere Energiedashboard wird erst nach der Kalibrierung eingerichtet, damit Testimpulse dort nicht als tatsächlicher Verbrauch erscheinen.
+
+## 6. Am Wasserzähler montieren und kalibrieren
+
+1. Nach den bestandenen Hardwareprüfungen ausschalten. Befestige den Sensor mit einer geeigneten nichtmetallischen Halterung von außen am Zähler, ohne Zählwerk, Plomben oder Leitungen zu verändern. Beachte die Vorgaben des Betreibers. Sensorkopf auf die bewegliche Metallfläche ausrichten; der Schaltabstand von 8 mm ist ein Nennwert, keine Garantie durch das Zählerglas. Elektronik trocken und geschützt unterbringen. Erst dann einschalten.
+2. Stelle sicher, dass kein anderes Wasser im Haushalt läuft. Notiere gleichzeitig den mechanischen Zählerstand und **Wasser erkannte Impulse**.
+3. Lass z. B. 10–20 Liter Wasser laufen, stoppe den Durchfluss und warte auf die Aktualisierung. Notiere beide Werte erneut.
+4. Berechne die Literzahl anhand der Differenz des mechanischen Zählers in m³ × 1000. Teile durch die Differenz der Impulszahl. Beispiel: von 116,429 auf 116,449 m³ sind es 20 Liter. Steigt die Diagnose von 50 auf 70 Impulse, sind es 20 Impulse. **20 ÷ 20 = 1 L/Impuls.** Bei 2 Impulsen wären es 10 L/Impuls. Bei 0 Impulsen oder stark wechselnden Ergebnissen stimmt etwas nicht. Erst Ausrichtung und Signal prüfen.
+5. Wiederhole die Messung mit unterschiedlichen Durchflüssen. Ändere erst jetzt ggf. `liters_per_pulse` in der YAML und installiere die Firmware erneut per OTA (siehe Updates). Prüfe **Wasser Impulswert**. Bei einer bestehenden Installation ändern sich die aus gespeicherten Impulsen berechneten Werte; ändere den Faktor nicht ohne Datenmigration.
+6. Stelle über **Wasserzählerstand einstellen** den echten mechanischen Zählerstand in m³ ein (z. B. 116,449). Warte auf die Aktualisierung und vergleiche **Wasserzählerstand**. Die Auflösung hängt vom Impulsfaktor ab. Das aktuelle Eingabefeld unterstützt bis zu 9999,999 m³; bei höheren Ständen ist eine Firmwareanpassung nötig.
+7. Testimpulse können in den Periodenwerten enthalten sein. Setze bei synchronisierter Uhrzeit die drei Einstellungen für Tages-, Monats- und Jahresverbrauch auf tatsächlich bekannte Werte oder bei einer frischen Messung 0. Damit beginnt die Erfassung ab diesem Zeitpunkt; unbekannte historische Verbräuche werden nicht rekonstruiert. Bereits entstandene Diagnose- bzw. Verlaufsdaten werden dadurch nicht gelöscht.
+
+**Zwischenziel:** Der mechanische Zählerstand und der digitale Stand stimmen innerhalb der Impulsauflösung überein, und mehrere Verbrauchsmessungen liefern nachvollziehbare Ergebnisse.
+
+## 7. Tarife und Energiedashboard einrichten
+
+Öffne in Home Assistant das Gerät Wasserzähler. Die Einstellungen befinden sich bei den Konfigurationsentitäten. Die tatsächlich angezeigten Namen können den Gerätenamen als Präfix enthalten. Für die Kostenberechnung brauchst du deine Wasser-/Abwasserrechnung oder deinen Vertrag. Wenn du Werte noch nicht kennst, lass den Schalter **Wasser Tarif konfiguriert** aus.
 
 | Einstellung | Bedeutung |
 |---|---|
@@ -200,16 +191,16 @@ py -3.12 -c "import secrets,base64; print(base64.b64encode(secrets.token_bytes(3
 | Wasser Abschlag pro Monat | Betrag einer normalen Abschlagszahlung; 0 deaktiviert Budgetwarnungen. |
 | Wasser Tarif konfiguriert | Einschalten, nachdem du die Preise geprüft hast. Bis dahin bleiben die Kostensensoren unbekannt. |
 | Wasser Tages-/Monats-/Jahresverbrauch einstellen | Optional: historische Werte, falls du sie zuverlässig kennst. |
-| Wasser Abrechnungsbeginn / Zählerstand Abrechnungsbeginn | Beginn (JJJJ-MM-TT) und damaliger Zählerstand laut Rechnung. |
+| Wasser Abrechnungsbeginn / Wasser Zählerstand Abrechnungsbeginn | Beginn (JJJJ-MM-TT) und damaliger Zählerstand laut Rechnung. |
 | Wasser Abschläge pro Abrechnungsjahr | Anzahl der Abschlagszahlungen laut Vertrag. |
-| Wasser bisher gezahlte Abschläge / Anzahl bereits gezahlter Abschläge | Tatsächlich geleistete Zahlungen manuell nachführen. |
+| Wasser bisher gezahlte Abschläge einstellen / Wasser Anzahl bereits gezahlter Abschläge | Tatsächlich geleistete Zahlungen manuell nachführen. |
 | Wasser Referenz Jahresverbrauch | Erwartete m³ aus der letzten Jahresabrechnung, bis genug eigene Messdaten vorliegen. |
 
-Alle weiteren Schwellenwerte kannst du über die Konfigurationsentitäten ändern. Die Standardwerte sind Beispiele, keine Empfehlung für jeden Haushalt.
+Beispiel (frei erfunden): 2 €/m³ Trinkwasser + 3 €/m³ Abwasser ergeben 5 €/m³ variable Kosten. Bei 120 € jährlichen Fixkosten trägst du 10 € Grundpreis pro Monat ein. Ein Abschlag ist eine Vorauszahlung, nicht der Preis pro m³. Prüfe zuerst die Eingaben, dann aktiviere den Tarif-Schalter. Weitere Schwellenwerte kannst du über die Konfigurationsentitäten einstellen.
 
 ### Energiedashboard
 
-Unter **Energie → Konfiguration → Wasser** fügst du den fortlaufenden Sensor **Wasserzählerstand** hinzu. Er hat die Einheit m³, Geräteklasse Wasser und Zustandsklasse total_increasing. Stelle den tatsächlichen Stand vor dem Hinzufügen ein. Der Momentanverbrauch (L/min) und die zurücksetzenden Periodenwerte sind dafür ungeeignet.
+Unter **Energie → Konfiguration → Wasser** fügst du den fortlaufenden Sensor **Wasserzählerstand** (m³, Geräteklasse Wasser, Zustandsklasse total_increasing) hinzu. Nicht **Wasserverbrauch aktuell** (L/min) oder die zurücksetzenden Periodensensoren wählen. Falls er nicht auswählbar ist, prüfe unter Entwicklerwerkzeuge → Zustände die Einheit, Geräte- und Zustandsklasse sowie, ob der Sensor einen gültigen Zahlenwert liefert. Die ersten Statistiken können verzögert erscheinen. Eine spätere manuelle Korrektur des Zählerstands kann die HA-Statistik beeinflussen.
 
 ### Diagnose und Warnungen
 
@@ -219,7 +210,13 @@ Zur Offline-Erkennung und für Push-Nachrichten findest du fertige Vorlagen im O
 
 ## Updates und Fehlerbehebung
 
-Für ein Update sichere zuerst den Zählerstand, die Periodenwerte, den bisherigen Pulsfaktor und deine Einstellungen. Übernimm deine lokalen Secrets und verwende im ESPHome Device Builder die drahtlose Installation oder die IP-Adresse als `--device`. Die erste Installation aus der USB-Testfirmware muss per USB erfolgen, da diese kein WLAN enthält.
+Für ein Update sichere zuerst den Zählerstand, die Periodenwerte, den bisherigen Pulsfaktor und deine Einstellungen. Übernimm deine lokalen Secrets. Der Leser bleibt an seiner vorgesehenen 5-V-Versorgung; USB nicht zusätzlich anschließen. Wähle im ESPHome Device Builder **Install → Wirelessly** oder führe unter Windows im Projektordner folgenden Befehl aus (IP durch die Adresse deines Lesers ersetzen):
+
+```powershell
+py -3.12 -m esphome run wasserzaehler.yaml --device 192.168.1.123
+```
+
+Für ein erneutes USB-Flashen muss der ESP32 zuvor vollständig vom Aufbau getrennt werden. Die erste Installation aus der USB-Testfirmware muss per USB erfolgen, da diese kein WLAN enthält. Kontrolliere anschließend den Zählerstand und die Impulse.
 
 | Problem | Prüfen |
 |---|---|
