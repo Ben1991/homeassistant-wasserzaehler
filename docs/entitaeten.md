@@ -181,7 +181,7 @@ Die folgenden Hinweise ergänzen die technische Typ-/Metadaten-Tabelle oben. Ein
 | Voraussichtlicher Wasser-Jahresverbrauch | Hochrechnung auf ein Abrechnungsjahr anhand der bisher gemessenen Menge und des Zeitfortschritts. „Wasser Referenz Jahresverbrauch“ kann die Prognose stützen. |
 | Wasser Jahreskosten Prognose | Prognostizierte Jahresmenge × Gesamtpreis je m³ plus Grundpreis. |
 | Voraussichtlicher Wasser-Abrechnungssaldo | Prognostizierte Jahreskosten minus erwartete Abschlagssumme. |
-| Empfohlener Betrag je Wasser-Abschlagszahlung | Noch ungedeckter prognostizierter Betrag geteilt durch verbleibende Zahlungen. |
+| Empfohlener Betrag je Wasser-Abschlagszahlung | Prognostizierte Jahreskosten geteilt durch die insgesamt eingestellte Zahl der Abschläge pro Abrechnungsjahr. Bereits gezahlte Beträge und die Zahl der noch offenen Raten verändern diesen Wert nicht. |
 | Wasser Abrechnungszeitraum Fortschritt | Prozentualer Zeitfortschritt zwischen Startdatum und nächstem Abrechnungsjahrestag. |
 | Wasser Trinkwasserpreis | Eingabe in EUR/m³. Beeinflusst variablen Kostenanteil und Gesamtpreis. |
 | Wasser Abwasserpreis | Eingabe in EUR/m³. Wird zum Trinkwasserpreis addiert. |
