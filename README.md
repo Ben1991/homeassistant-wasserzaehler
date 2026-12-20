@@ -121,11 +121,11 @@ M1–M11 sind Messstellen, keine zusätzlichen Bauteile. Die Grafik zeigt Verbin
 
 ### 4.1 Erst nur den Wandler anschließen und prüfen
 
-1. Beide 5-V-Versorgungen und USB-C abziehen. Miss die drei losen Widerstände nach [Prüfung A5–A7](docs/messanleitung.md#2-stufe-a--stromlos-prüfen). 220 Ω (220E) ist nicht 2,2 kΩ.
-2. Verbinde ausschließlich die 5-V-Quelle des Wandlers mit Wandler IN+ und IN−. Das ESP32-Board bleibt über USB-C und alle anderen Bauteile bleiben getrennt.
+1. USB-C abziehen. Miss die drei losen Widerstände nach [Prüfung A5–A7](docs/messanleitung.md#2-stufe-a--stromlos-prüfen). 220 Ω (220E) ist nicht 2,2 kΩ.
+2. Für den separaten Wandler-Test verbinde eine strombegrenzte 5-V-Quelle mit Wandler IN+ und IN−. ESP32, USB-C und alle anderen Bauteile bleiben getrennt. Das ist nur der Testaufbau; im fertigen Aufbau kommt die Wandler-Versorgung über ESP32-5V/GND.
 3. Sensor, PC817 und ESP32 bleiben getrennt. Prüfe den Wandler zunächst stromlos (A1, A2, A14, A15).
 4. Schalte nur die strombegrenzte Versorgung des Wandlers ein und miss gemäß [Stufe B](docs/messanleitung.md#3-stufe-b--wandler-allein-einschalten): Eingang ca. 5 V (M2 schwarz, M1 rot), Ausgang ca. 12 V (M4 schwarz, M3 rot).
-5. Bei einstellbarem Wandler nach Herstelleranleitung 12,0 V einstellen und nachmessen. Bei falscher Spannung ausschalten. Danach die Wandler-Versorgung abziehen.
+5. Bei einstellbarem Wandler nach Herstelleranleitung 12,0 V einstellen und nachmessen. Bei falscher Spannung ausschalten. Danach die temporäre Testversorgung abziehen.
 
 ### 4.2 Sensor, PC817 und ESP32 verdrahten
 
@@ -216,7 +216,7 @@ Zur Offline-Erkennung und für Push-Nachrichten findest du fertige Vorlagen im O
 
 ## Updates und Fehlerbehebung
 
-Für ein Update sichere zuerst den Zählerstand, die Periodenwerte, den bisherigen Pulsfaktor und deine Einstellungen. Übernimm deine lokalen Secrets. Das Board bleibt über sein USB-C-Netzteil versorgt. Updates erfolgen drahtlos per OTA. Währenddessen kein USB-Datenkabel am PC anschließen. Die separate 5-V-Versorgung des Wandlers bleibt ausschließlich am Wandler. Wähle im ESPHome Device Builder **Install → Wirelessly** oder führe unter Windows im Projektordner folgenden Befehl aus (IP durch die Adresse deines Lesers ersetzen):
+Für ein Update sichere zuerst den Zählerstand, die Periodenwerte, den bisherigen Pulsfaktor und deine Einstellungen. Übernimm deine lokalen Secrets. Das Board bleibt über sein USB-C-Netzteil versorgt. Updates erfolgen drahtlos per OTA. Währenddessen kein USB-Datenkabel am PC anschließen. Der Step-up-Wandler wird über ESP32-5V/GND gespeist. Keine zweite 5-V-Quelle an Board oder Wandler anschließen. Wähle im ESPHome Device Builder **Install → Wirelessly** oder führe unter Windows im Projektordner folgenden Befehl aus (IP durch die Adresse deines Lesers ersetzen):
 
 ```powershell
 py -3.12 -m esphome run wasserzaehler.yaml --device 192.168.1.123
