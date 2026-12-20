@@ -213,6 +213,37 @@ Die folgenden Hinweise ergänzen die technische Typ-/Metadaten-Tabelle oben. Ein
 | Wasser Meldeintervall | Sekunden zwischen ESPHome-Berichten. Kleinere Intervalle führen zu häufigeren Aktualisierungen. |
 | Wasser Durchfluss Timeout | Zeit ohne Impulse, nach der momentaner Durchfluss als null gemeldet wird. |
 
+
+
+### Konkrete Grenzen und Startwerte der Zahleneingaben
+
+Diese Daten sind aus dem aktuellen YAML übernommen. `restore = ja` bedeutet, dass der zuletzt gespeicherte Wert nach Neustart zurückgeladen wird. Kalibrierfelder ohne expliziten Startwert zeigen den aus der Firmware gespeicherten Messstand. Ein Schritt mit `${pulse_volume}` entspricht dem konfigurierten Volumen je Gasimpuls.
+
+| Entity | Einheit | Minimum | Maximum | Schritt | Startwert | Wiederherstellung |
+|---|---:|---:|---:|---:|---:|---|
+| Wasserzählerstand einstellen | m³ | 0 | 9999.999 | 0.001 | kein expliziter Startwert | nein |
+| Wasser Tagesverbrauch einstellen | m³ | 0 | 9999.999 | 0.001 | kein expliziter Startwert | nein |
+| Wasser Monatsverbrauch einstellen | m³ | 0 | 9999.999 | 0.001 | kein expliziter Startwert | nein |
+| Wasser Jahresverbrauch einstellen | m³ | 0 | 9999.999 | 0.001 | kein expliziter Startwert | nein |
+| Wasser Trinkwasserpreis | EUR/m³ | 0 | 30 | 0.001 | 0 | ja |
+| Wasser Abwasserpreis | EUR/m³ | 0 | 30 | 0.001 | 0 | ja |
+| Wasser Grundpreis pro Monat | EUR/Monat | 0 | 500 | 0.01 | 0 | ja |
+| Wasser Abschlag pro Monat | EUR/Monat | 0 | 1000 | 0.01 | 0 | ja |
+| Wasser Abschlag Warnschwelle | % | 0 | 100 | 1 | 80 | ja |
+| Wasser Tageslimit | m³ | 0 | 30 | 0.01 | 1 | ja |
+| Wasser Durchfluss Warnschwelle | L/min | 0 | 100 | 1 | 30 | ja |
+| Wasser Dauerverbrauch Warnschwelle | min | 0 | 1440 | 1 | 30 | ja |
+| Wasser maximale Pause für Dauerverbrauch | s | 10 | 3600 | 1 | 120 | ja |
+| Wasser WLAN Warnschwelle | dBm | -100 | -30 | 1 | -80 | ja |
+| Wasser Zählerstand Abrechnungsbeginn | m³ | -1 | 9999.999 | 0.001 | -1 | ja |
+| Wasser Abschläge pro Abrechnungsjahr | Anzahl | 1 | 12 | 1 | 12 | ja |
+| Wasser Anzahl bereits gezahlter Abschläge | Anzahl | 0 | 12 | 1 | 0 | ja |
+| Wasser bisher gezahlte Abschläge einstellen | EUR | 0 | 30000 | 0.01 | 0 | ja |
+| Wasser Referenz Jahresverbrauch | m³ | 0 | 10000 | 0.001 | 0 | ja |
+| Wasser Prognose Nachzahlung Alarmschwelle | EUR | 0 | 5000 | 1 | 50 | ja |
+| Wasser Meldeintervall | s | 1 | 60 | 1 | 5 | ja |
+| Wasser Durchfluss Timeout | s | 10 | 600 | 1 | 60 | ja |
+
 ### Diagnose und Warnungen
 
 | Entity | Bedeutung und Zusammenhang |
