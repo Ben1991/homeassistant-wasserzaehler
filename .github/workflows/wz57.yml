@@ -24,6 +24,8 @@ jobs:
         run: |
           mkdir -p export/gerber
           kicad-cli sch export pdf -o export/Schaltplan.pdf WZ57.kicad_sch
+          kicad-cli sch erc -o export/erc.txt WZ57.kicad_sch
+          cat export/erc.txt
           kicad-cli sch export netlist -o export/WZ57.net WZ57.kicad_sch
           kicad-cli pcb drc --schematic-parity -o export/drc.txt WZ57.kicad_pcb
           cat export/drc.txt
@@ -33,9 +35,20 @@ jobs:
       - name: Render housing
         working-directory: hardware/wz57
         run: |
-          openscad -D 'part="base"' -o export/Boden.stl Gehaeuse.scad
-          openscad -D 'part="lid"' -o export/Deckel.stl Gehaeuse.scad
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          openscad --export-format binstl -D 'part="base"' -o export/Boden.stl Gehaeuse.scad
+          openscad --export-format binstl -D 'part="lid"' -o export/Deckel.stl Gehaeuse.scad
+      - name: Package prototype
+        working-directory: hardware/wz57/export
+        run: |
+          python3 -m zipfile -c WZ57-Gerber.zip gerber/*
+      - name: Export initial public fabrication files for the repository
+        working-directory: hardware/wz57/export
+        run: |
+          for f in WZ57-Gerber.zip Boden.stl Deckel.stl; do
+            sha256sum "$f"
+            gzip -cn "$f" | base64 -w 1024 | sed "s/^/WZ57.$f /"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: WZ57-Prototyp
           path: hardware/wz57/export/
