@@ -8,6 +8,7 @@ permissions:
 jobs:
   cad:
     runs-on: ubuntu-24.04
+    container: debian:trixie-slim
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -15,8 +16,8 @@ jobs:
           persist-credentials: false
       - name: Install KiCad and OpenSCAD
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends kicad openscad > /dev/null
+          apt-get update -qq
+          apt-get install -y --no-install-recommends kicad openscad ca-certificates fonts-dejavu-core > /dev/null
           kicad-cli version
       - name: Check schematic and board
         working-directory: hardware/wz57
@@ -24,11 +25,11 @@ jobs:
           mkdir -p export/gerber
           kicad-cli sch export pdf -o export/Schaltplan.pdf WZ57.kicad_sch
           kicad-cli sch export netlist -o export/WZ57.net WZ57.kicad_sch
-          kicad-cli pcb drc -o export/drc.txt WZ57.kicad_pcb
+          kicad-cli pcb drc --schematic-parity -o export/drc.txt WZ57.kicad_pcb
           cat export/drc.txt
-          kicad-cli pcb drc --severity-error --exit-code-violations WZ57.kicad_pcb
-          kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,Edge.Cuts -o export/gerber/ WZ57.kicad_pcb
-          kicad-cli pcb export drill --excellon-separate-th -o export/gerber/ WZ57.kicad_pcb
+          kicad-cli pcb drc --schematic-parity --severity-error --exit-code-violations WZ57.kicad_pcb
+          kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,Edge.Cuts -o export/gerber/ WZ57.kicad_pcb
+          kicad-cli pcb export drill -o export/gerber/ WZ57.kicad_pcb
       - name: Render housing
         working-directory: hardware/wz57
         run: |
