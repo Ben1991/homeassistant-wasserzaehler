@@ -8,7 +8,7 @@ Die gestrichelte Strecke zwischen R3 und GPIO4 bleibt bis Stufe D offen. Die vio
 
 ## Wann kommt welche Messung?
 
-Prüfe zuerst [Stromversorgung und Kurzschlussschutz](hardware-pruefung.md#stromversorgung-und-kurzschlussschutz). Ein USB-Netzteil mit 2 A schützt die Leiterbahn zum Wandler nicht automatisch. Die Prüfungen am vollständigen Aufbau setzen eine geeignete strombegrenzte 5-V-Versorgung über USB-C voraus. Ist die Belastbarkeit des Boardanschlusses oder der Schutz bei einem Kurzschluss am Wandlerausgang ungeklärt, hier stoppen.
+Prüfe zuerst [Stromversorgung und Kurzschlussschutz](hardware-pruefung.md#stromversorgung-und-kurzschlussschutz). Für B1, C1 und C8 gilt der Bereich 4,75 bis 5,25 V nur mit einem [dafür spezifizierten Wandler](hardware-pruefung.md#welcher-wandler-passt). Schließe kein Modul mit einer Eingangsgrenze von 5,0 V an diese Versorgung an. Ein USB-Netzteil mit 2 A schützt die Leiterbahn zum Wandler nicht automatisch. Die Prüfungen am vollständigen Aufbau setzen eine geeignete strombegrenzte 5-V-Versorgung über USB-C voraus. Ist die Belastbarkeit des Boardanschlusses oder der Schutz bei einem Kurzschluss am Wandlerausgang ungeklärt, hier stoppen.
 
 Arbeite die [Aufbauanleitung](../README.md#4-aufbau-und-messungen) in dieser Reihenfolge ab. Die Firmware wird vorher auf dem losen ESP32 installiert.
 

@@ -28,7 +28,7 @@ Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Die Amazon-Links �
 | [ESP32-C3 Super Mini](https://www.amazon.de/s?k=ESP32-C3+Super+Mini&tag=bema19910e-21) | Prüfe am Schaltplan deiner Boardvariante, ob der 5V-Pin bei USB-Betrieb den Wandler mitversorgen darf. Der Signaleingang ist GPIO4. |
 | [Heschen LJ18A3-8-Z/BX](https://www.amazon.de/s?k=Heschen+LJ18A3-8-Z%2FBX&tag=bema19910e-21) | Wähle die [M18-Variante mit drei Adern](https://heschen.com/de/products/lj18a3-8-z-bx) und NPN-Schließer (NO) für 10–30 V DC. Hier wird er mit 12 V betrieben. |
 | [3D-gedruckte Sensorhalterung für Diehl Altair (Thingiverse)](https://www.thingiverse.com/thing:5431575) | Das Modell von SirSydom ist ein Beispiel. Prüfe vor dem Druck, ob die Aufnahme zu deinem M18-Sensor passt. Eine gedruckte Halterung kannst du beim Ersteller des Modells anfragen. |
-| [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Der Wandler muss aus 5 V auch unter Last stabile 12 V liefern. Wähle ein Modell mit dokumentiertem Schutz bei einem Kurzschluss am Ausgang. |
+| [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Der Wandler muss den gesamten Eingangsbereich von **4,75 bis 5,25 V** abdecken und auch unter Last stabile 12 V liefern. Wähle ein Modell mit dokumentiertem Schutz bei einem Kurzschluss am Ausgang. |
 | [PC817 DIP-4](https://www.amazon.de/s?k=PC817+DIP4&tag=bema19910e-21) | Verwende einen einzelnen Optokoppler mit vier Beinen. Fertige Module können anders beschaltet sein. |
 | [Widerstände 1,5 kΩ, 10 kΩ und 1 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Du brauchst je einen Widerstand mit mindestens 0,25 W. R1 begrenzt den LED-Strom, R2 hält den Eingang im Ruhezustand auf 3,3 V und R3 liegt in Reihe zu GPIO4. |
 | [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel und 5-V-USB-C-Netzteil](https://www.amazon.de/s?k=USB-C+Netzteil+5V&tag=bema19910e-21) | Zum Flashen brauchst du ein Datenkabel. Für den Betrieb ist ein 5-V-Netzteil mit 2 A ein Richtwert. Prüfe die Belastbarkeit von Kabel, Board und Wandler separat. |
@@ -84,6 +84,8 @@ Die violetten Markierungen zeigen, wo du misst. Die Anschlüsse am Board und am 
 ### Darf der Wandler an den 5V-Pin?
 
 Prüfe **vor dem Einschalten** die [Stromversorgung und den Kurzschlussschutz](docs/hardware-pruefung.md#stromversorgung-und-kurzschlussschutz). Die 2 A auf dem Netzteil sagen nichts darüber aus, wie viel Strom über dein Board fließen darf. Bei einem Kurzschluss zwischen Braun und Blau hilft keiner der Widerstände. Solange die Belastbarkeit des 5V-Pins, die Absicherung der Zuleitung oder der Kurzschlussschutz des Wandlerausgangs unklar sind, **betreibe den Wandler nicht über das Board**. Überbrücke zum Testen niemals Plus und Minus.
+
+**Zum GTIWUNG Mini Boost mit 5/8/9/12 V:** Für die im Zehnerpack angebotene Variante nennen Händler nur 2,5 bis 5,0 V am Eingang. Damit deckt sie den Prüfbereich bis 5,25 V nicht ab. Verwende sie für diesen Aufbau nicht, solange das Datenblatt deiner konkreten Platine den vollen Bereich und den Schutz des Ausgangs bei Kurzschluss nicht bestätigt. [Details zur Wandlerauswahl](docs/hardware-pruefung.md#welcher-wandler-passt).
 
 ### Zuerst den Wandler allein testen
 
@@ -228,6 +230,10 @@ Die Firmware puffert Schreibvorgänge für eine Minute. Bei einem Stromausfall k
 
 Ja, wenn der induktive Sensor die bewegliche Metallfläche zuverlässig erkennt. Ob das an deiner Wasseruhr klappt, zeigt der [Vergleich mit dem mechanischen Zähler](#6-am-wasserzähler-montieren-und-kalibrieren).
 
+### Reicht es, wenn der Wandler im Leerlauf 12 V liefert?
+
+Nein. Prüfe vor dem Anschließen die zulässige Eingangsspannung, den [Kurzschlussschutz](docs/hardware-pruefung.md#stromversorgung-und-kurzschlussschutz) und die Belastbarkeit der 5-V-Zuleitung. Ein einmaliger Messwert sagt nichts über das Verhalten beim Einschalten und unter Last aus.
+
 ### Kann ich den Sensor direkt an GPIO4 anschließen?
 
 Nein. Verwende für den beschriebenen 12-V-Sensor die [Schaltung mit PC817](#4-aufbau-und-messungen). Auch ein zusätzlicher Widerstand allein schützt den Eingang nicht vor 12 V.
@@ -246,4 +252,4 @@ Die [GitHub Actions](.github/workflows/ci.yml) prüfen und kompilieren die Firmw
 
 Der Quellcode steht wie beim [Gaszähler](https://github.com/Ben1991/homeassistant-gaszaehler) unter [GPL-3.0-only mit Commons Clause v1.0](LICENSE). Wegen der Verkaufsbeschränkung gilt das Projekt als Source Available. Eine kommerzielle Lizenz kannst du mit Ben1991 vereinbaren. Für Code-Beiträge gilt die [CLA](CLA.md).
 
-**English summary.** This local ESPHome reader uses an ESP32-C3, an inductive NPN sensor and a PC817 to track water use, flow and estimated costs in Home Assistant. The Diehl ALTAIR is the target meter. The revised circuit, full V2 setup and actual pulse volume still require testing on the meter. See the [project overview](llms.txt).
+**English summary.** This local ESPHome reader uses an ESP32-C3, an inductive NPN sensor and a PC817 to track water use, flow and estimated costs in Home Assistant. The board must support the converter load. The converter must accept the full 4.75 to 5.25 V input range and provide output short-circuit protection. The Diehl ALTAIR is the target meter. The revised circuit, full V2 setup and actual pulse volume still require testing on the meter. See the [project overview](llms.txt).
