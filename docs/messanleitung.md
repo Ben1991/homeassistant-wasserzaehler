@@ -6,6 +6,8 @@
 
 Die gestrichelte Strecke zwischen R3 und GPIO4 bleibt bis Stufe D offen. Die violetten Markierungen zeigen die Stellen, an denen die Messspitzen angesetzt werden. Sie sind keine Bauteile oder zusätzlichen Verbindungen. M8 liegt **vor** R3 (PC817 Pin 4), M9 **nach** R3 (GPIO4). M6 bezeichnet in beiden Positionen den GND-Anschluss desselben ESP32. Der ESP32 wird über USB-C versorgt. Der Step-up-Eingang ist mit ESP32-5V und ESP32-GND verbunden. Die Zeichnung ist ein Anschlussplan, keine maßstabsgetreue Platinenabbildung: Aufdrucke und Datenblätter der tatsächlichen Teile prüfen.
 
+Beim [Aufbau auf der Platine](../hardware/wz57/README.md#4-messen-und-erst-danach-gpio4-verbinden) sitzt PC817-Pin 1 unten rechts auf N15. Verwechsle die Messpunkte nicht mit den Lochkoordinaten. **Messpunkt M7 ist H3 (3V3), Loch M7 ist IN−.** Für C7 misst du auf Lochraster an K21 bei fehlendem Draht 12. Auf der gefertigten Platine misst du am freien Bein von R3, das bis Stufe D außerhalb von K21 bleiben muss.
+
 ## Wann kommt welche Messung?
 
 Prüfe zuerst [Stromversorgung und Kurzschlussschutz](hardware-pruefung.md#stromversorgung-und-kurzschlussschutz). Die Tabellen für B1, C1 und C8 beziehen sich auf die [GTIWUNG-Variante mit maximal 5,0 V Eingang](hardware-pruefung.md#welcher-wandler-passt). Prüfe die Quelle vor dem Anschluss des Wandlers. Toleranz, Messunsicherheit und Einschaltspitzen dürfen nicht dazu führen, dass der Eingang mehr als 5,0 V sieht. Ein USB-Netzteil mit 2 A schützt die Leiterbahn zum Wandler nicht automatisch. Die Prüfungen am vollständigen Aufbau setzen eine geeignete strombegrenzte 5-V-Versorgung über USB-C voraus. Ist die Belastbarkeit des Boardanschlusses oder der Schutz bei einem Kurzschluss am Wandlerausgang ungeklärt, hier stoppen.

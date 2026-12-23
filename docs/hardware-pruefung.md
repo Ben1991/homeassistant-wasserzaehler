@@ -2,6 +2,8 @@
 
 **Status: Datenblatt- und Schaltungsreview, kein bestandener Hardwaretest.** Die frühere Testverdrahtung führte möglicherweise 12 V auf GPIO4; ein stark erhitztes Board nicht weiterverwenden. Die Ursache ist ohne Messung nicht abschließend belegt. Die neue Schaltung muss mit den konkreten Teilen geprüft werden.
 
+Beim [Lochrasteraufbau und der KiCad-Platine](../hardware/wz57/README.md) versorgt der 5V-Pin den Wandler. Auf beiden Trägerplatinen fehlt eine eigene Sicherung. Die Prüfung der Strompfade gilt für beide Varianten. Prüfe beim Aufbau zusätzlich die Einbaurichtung des PC817. Der Punkt sitzt von oben gesehen unten rechts auf N15.
+
 ## Vor dem ersten Einschalten
 
 Der Plan gilt für den **12-V-Aufbau mit dem genannten NPN-Schließer** und einem nicht isolierten Wandler mit gemeinsamer Masse. Er gilt nicht für einen beliebigen 5-V-Sensor, einen PNP-Ausgang oder ein fertig beschaltetes Optokopplermodul. Die Aderfarben müssen mit dem Schaltbild des gelieferten Sensors übereinstimmen.
