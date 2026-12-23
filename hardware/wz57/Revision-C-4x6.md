@@ -18,9 +18,9 @@ Lege die Platine hochkant vor dich. USB-C zeigt nach oben. A1 ist das runde Loch
 | R3 1 kΩ | E11 und I11 | Zwischen Signal und GPIO4 |
 | PC817 DIP-4 | E13, H13, E14, H14 | Pin 3, 2, 4, 1 in dieser Reihenfolge |
 | Wandleranschlüsse | N1, N4, N10 | IN+, IN− und OUT− |
-| Wandler OUT+ | direkt an R1 M13 | Isoliert geführte Leitung vom Wandler |
+| Wandler OUT+ | M13 gemeinsam mit R1 und Sensor braun | R1-Pad ist der 12-V-Knoten |
 | Sensor schwarz | direkt an PC817 Pin 2, H13 | NPN-Schaltausgang |
-| Sensor braun und blau | isolierte Abzweige außerhalb der Platine | Braun an Wandler OUT+; Blau an OUT− |
+| Sensor blau | N10 gemeinsam mit Wandler OUT− | Rückleitung des Sensorausgangs |
 
 Am PC817 liegt Pin 1 bei H14. Den Punkt am Gehäuse vor dem Einsetzen mit der Skizze vergleichen.
 
@@ -36,14 +36,16 @@ Auf der Unterseite sind die Koordinaten links-rechts gespiegelt. USB-C bleibt be
 | 4 | ESP 3V3 I4 | R2 K6 |
 | 5 | ESP GPIO4 I5 | R3 I11 über einen freien Weg um die Pinreihe |
 | 6 | PC817 Pin 1 H14 | R1 M17 |
-| 7 | PC817 Pin 4 E14 | isolierte Signal-Abzweigung |
-| 8 | R2 K10 | isolierte Signal-Abzweigung |
-| 9 | R3 E11 | isolierte Signal-Abzweigung |
-| 10 | Wandler OUT− | Sensor blau und Platinenpunkt N10 über isolierte Abzweigung |
-| 11 | Wandler OUT+ | R1 M13 und Sensor braun über isolierte Abzweigung |
+| 7 | PC817 Pin 4 E14 | gemeinsam mit R2 K10 und R3 E11 auf E14 |
+| 8 | R2 K10 | gemeinsam mit PC817 Pin 4 und R3 E11 auf E14 |
+| 9 | R3 E11 | gemeinsam mit PC817 Pin 4 und R2 K10 auf E14 |
+| 10 | Wandler OUT− und Sensor blau | gemeinsam an Platinenpunkt N10 |
+| 11 | Wandler OUT+ und Sensor braun | gemeinsam am R1-Pad M13 |
 | 12 | Sensor schwarz | PC817 Pin 2 H13 |
 
-Die Abzweigungen für Signal, Sensor blau und Sensor braun liegen **außerhalb der Platine**. Isoliere jede Verbindung vollständig mit passendem Schrumpfschlauch und sichere die Kabel gegen Zug. So müssen keine mehreren Drähte in ein knappes Loch gestopft werden. Der Wandler wird mechanisch und elektrisch isoliert in derselben Einhausung befestigt. Seine genaue Platinenform ist nicht verlässlich dokumentiert, daher ist eine Montage auf diesem 4 × 6 cm Layout nicht zugesichert. Lass ihn nicht an seinen Leitungen hängen.
+Die Signalverzweigung wird am PC817-Pin 4 (E14) angeschlossen. Dort treffen Pinbein und je ein dünner Draht von R2 und R3 zusammen. Am R1-Pad M13 treffen R1-Bein, Wandler-OUT+ und Sensor braun zusammen. An N10 werden Wandler-OUT− und Sensor blau gemeinsam angelötet. Ordne die Drahtenden nebeneinander auf dem Lötauge an und verlöte sie sparsam. Prüfe vorab, dass sie sich sauber unterbringen lassen. Wenn Pinbein und zwei Drähte auf E14 oder M13 nicht sicher passen, führe nur den betreffenden Abzweig als vollständig isolierte Y-Verbindung außerhalb der Platine aus. Drücke keine Litzen gewaltsam in ein zu kleines Loch. Sichere alle Kabel gegen Zug.
+
+Der Wandler wird mechanisch und elektrisch isoliert in derselben Einhausung befestigt. Seine genaue Platinenform ist nicht verlässlich dokumentiert, daher ist eine Montage auf diesem 4 × 6 cm Layout nicht zugesichert. Lass ihn nicht an seinen Leitungen hängen.
 
 Zwischen den Lötaugen verschiedener Bauteile und Anschlüsse hält die Anordnung mindestens ein freies Loch, auch diagonal. Ausnahmen sind die konstruktiv eng liegenden Pins des ESP32 und PC817. Die Abstände wurden für die oben genannten Lochpositionen rechnerisch geprüft. Prüfe nach dem Löten mit Lupe und Multimeter auf Lötbrücken und falsche Verbindungen.
 
