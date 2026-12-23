@@ -33,10 +33,10 @@
 <ellipse cx="1492" cy="807.5" rx="12" ry="25.5" fill="#d9e3e7" stroke="#526b77" stroke-width="2"/>
 <rect x="1377" y="795" width="14" height="25" rx="3" fill="#526b77"/>
 <path d="M1378 807 C1368 807 1368 846 1383 846" fill="none" stroke="#526b77" stroke-width="2"/>
-<text x="1508" y="786" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#a35824" font-weight="700" text-anchor="start" >BRAUN → M13 · OUT+ (12 V)</text>
-<text x="1508" y="813" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#286da8" font-weight="700" text-anchor="start" >BLAU → N10 · OUT−</text>
-<text x="1508" y="840" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#263846" font-weight="700" text-anchor="start" >SCHWARZ → H13 · PC817 Pin 2</text>
-<text x="1383" y="866" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#773c1a" font-weight="600" text-anchor="start" >Braun = +10–30 V · Blau = 0 V · Schwarz = Schaltausgang</text>
+<text x="1508" y="786" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#a35824" font-weight="700" text-anchor="start" >Braun → M13 · +12 V (OUT+)</text>
+<text x="1508" y="813" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#286da8" font-weight="700" text-anchor="start" >Blau → N10 · OUT−</text>
+<text x="1508" y="840" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#263846" font-weight="700" text-anchor="start" >Schwarz → H13 · PC817 Pin 2</text>
+<text x="1383" y="866" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#773c1a" font-weight="600" text-anchor="start" >Sensorversorgung 10–30 V DC · NPN-Schaltausgang</text>
 <text x="46" y="831" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#006c63" font-weight="700" text-anchor="start" >USB-C bleibt beim Umdrehen oben. Die Lötseite ist links-rechts gespiegelt.</text>
 <text x="46" y="866" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#183349" font-weight="600" text-anchor="start" >I3 ist der gemeinsame GND-Punkt. Zwei Drahtenden nebeneinander am Ring anlöten.</text>
 <text x="46" y="900" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#526b77" font-weight="500" text-anchor="start" >Ein Loch Abstand zwischen getrennten Lötpunkten. ESP32- und PC817-Pins bleiben Ausnahmen.</text>
