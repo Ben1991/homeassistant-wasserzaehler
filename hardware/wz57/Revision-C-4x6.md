@@ -28,22 +28,21 @@ Am PC817 liegt Pin 1 bei H14. Den Punkt am Gehäuse vor dem Einsetzen mit der Sk
 
 Auf der Unterseite sind die Koordinaten links-rechts gespiegelt. USB-C bleibt beim Umdrehen oben. Verbinde die Lötpunkte mit isoliertem Draht. Die Farbzüge im Bild zeigen die elektrischen Verbindungen. Wähle den tatsächlichen Verlauf so, dass kein Draht über ein Lötauge eines fremden Netzes gelötet oder eingeklemmt wird.
 
-| Verbindung | Von | Nach |
-|---|---|---|
-| 1 | ESP 5V I2 | Wandler IN+ an N1 |
-| 2 | ESP GND I3 | Wandler IN− an N4 |
-| 3 | ESP GND I3 | PC817 Pin 3 an E13 |
-| 4 | ESP 3V3 I4 | R2 K6 |
-| 5 | ESP GPIO4 I5 | R3 I11 über einen freien Weg um die Pinreihe |
-| 6 | PC817 Pin 1 H14 | R1 M17 |
-| 7 | PC817 Pin 4 E14 | gemeinsam mit R2 K10 und R3 E11 auf E14 |
-| 8 | R2 K10 | gemeinsam mit PC817 Pin 4 und R3 E11 auf E14 |
-| 9 | R3 E11 | gemeinsam mit PC817 Pin 4 und R2 K10 auf E14 |
-| 10 | Wandler OUT− und Sensor blau | gemeinsam an Platinenpunkt N10 |
-| 11 | Wandler OUT+ und Sensor braun | gemeinsam am R1-Pad M13 |
-| 12 | Sensor schwarz | PC817 Pin 2 H13 |
+| Anschluss | Verbindung |
+|---|---|
+| ESP 5V I2 | Wandler IN+ an N1 |
+| ESP GND I3 | Zwei Drähte am selben Pad, je einer zu N4 (Wandler IN−) und E13 (PC817 Pin 3) |
+| ESP 3V3 I4 | R2 K6 |
+| ESP GPIO4 I5 | R3 I11, mit dem Draht um die Pinreihe herum |
+| PC817 Pin 1 H14 | R1 M17 |
+| Signal | PC817 Pin 4 E14, R2 K10 und R3 E11 gemeinsam an E14 |
+| Wandler OUT− und Sensor blau | Gemeinsam an Platinenpunkt N10 |
+| Wandler OUT+ und Sensor braun | Gemeinsam am R1-Pad M13 |
+| Sensor schwarz | PC817 Pin 2 H13 |
 
-Die Signalverzweigung wird am PC817-Pin 4 (E14) angeschlossen. Dort treffen Pinbein und je ein dünner Draht von R2 und R3 zusammen. Am R1-Pad M13 treffen R1-Bein, Wandler-OUT+ und Sensor braun zusammen. An N10 werden Wandler-OUT− und Sensor blau gemeinsam angelötet. Ordne die Drahtenden nebeneinander auf dem Lötauge an und verlöte sie sparsam. Prüfe vorab, dass sie sich sauber unterbringen lassen. Wenn Pinbein und zwei Drähte auf E14 oder M13 nicht sicher passen, führe nur den betreffenden Abzweig als vollständig isolierte Y-Verbindung außerhalb der Platine aus. Drücke keine Litzen gewaltsam in ein zu kleines Loch. Sichere alle Kabel gegen Zug.
+An I3 kommen zwei getrennte GND-Drähte. Löte beide Drahtenden auf der Lötseite nebeneinander an den Ring von I3. Einer führt zu N4, der andere zu E13. Die Drahtenden werden nicht zusätzlich durch das Loch gestopft, in dem bereits der ESP-Pin sitzt. Kontrolliere nach dem Löten, dass kein Zinn I2 oder I4 berührt.
+
+Am PC817-Pin 4 (E14) treffen Pinbein und je ein dünner Draht von R2 und R3 zusammen. Am R1-Pad M13 treffen R1-Bein, Wandler-OUT+ und Sensor braun zusammen. An N10 werden Wandler-OUT− und Sensor blau gemeinsam angelötet. Ordne die Drahtenden nebeneinander auf dem Lötauge an und verlöte sie sparsam. Prüfe vorab, dass sie sich sauber unterbringen lassen. Wenn Pinbein und zwei Drähte auf E14 oder M13 nicht sicher passen, führe nur den betreffenden Abzweig als vollständig isolierte Y-Verbindung außerhalb der Platine aus. Drücke keine Litzen gewaltsam in ein zu kleines Loch. Sichere alle Kabel gegen Zug.
 
 Der Wandler wird mechanisch und elektrisch isoliert in derselben Einhausung befestigt. Seine genaue Platinenform ist nicht verlässlich dokumentiert, daher ist eine Montage auf diesem 4 × 6 cm Layout nicht zugesichert. Lass ihn nicht an seinen Leitungen hängen.
 
