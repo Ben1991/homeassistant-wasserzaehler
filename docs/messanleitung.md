@@ -4,7 +4,7 @@
 
 ![Anschlussplan mit den Messpunkten M1 bis M11](messplan-wasserzaehler.svg)
 
-Die violetten Markierungen zeigen die Stellen, an denen die Messspitzen angesetzt werden. Sie sind keine Bauteile oder zusätzlichen Verbindungen. M8 liegt **vor** R3 (PC817 Pin 4), M9 **nach** R3 (GPIO4). M6 bezeichnet in beiden Positionen den GND-Anschluss desselben ESP32. Der ESP32 wird über USB-C versorgt. Der Step-up-Eingang ist mit ESP32-5V und ESP32-GND verbunden. Die Zeichnung ist ein Anschlussplan, keine maßstabsgetreue Platinenabbildung: Aufdrucke und Datenblätter der tatsächlichen Teile prüfen.
+Die gestrichelte Strecke zwischen R3 und GPIO4 bleibt bis Stufe D offen. Die violetten Markierungen zeigen die Stellen, an denen die Messspitzen angesetzt werden. Sie sind keine Bauteile oder zusätzlichen Verbindungen. M8 liegt **vor** R3 (PC817 Pin 4), M9 **nach** R3 (GPIO4). M6 bezeichnet in beiden Positionen den GND-Anschluss desselben ESP32. Der ESP32 wird über USB-C versorgt. Der Step-up-Eingang ist mit ESP32-5V und ESP32-GND verbunden. Die Zeichnung ist ein Anschlussplan, keine maßstabsgetreue Platinenabbildung: Aufdrucke und Datenblätter der tatsächlichen Teile prüfen.
 
 ## Wann kommt welche Messung?
 
@@ -43,7 +43,7 @@ USB-C-Netzteil abziehen, Entladung abwarten. Die folgenden Tabellen gelten jewei
 | A6 | Ω, 20 kΩ | R2 oberes Bein | R2 unteres Bein | 10 kΩ |
 | A7 | Ω, 20 kΩ | R3 linkes Bein | R3 rechtes Bein | 1 kΩ |
 
-Die Bezeichnungen links/rechts/oben/unten beziehen sich auf die Grafik; Widerstände sind unpolar. Bei A5–A7 Widerstände **vor dem Einlöten** messen oder mindestens ein Bein elektrisch trennen. 220E = 220 Ω, nicht 2,2 kΩ. Die aufgedruckte Toleranz beachten (z. B. ±5 %).
+Die Richtungsangaben beziehen sich auf die Grafik. Widerstände haben keine Polung. Bei A5–A7 Widerstände **vor dem Einlöten** messen oder mindestens ein Bein elektrisch trennen. 220E = 220 Ω, nicht 2,2 kΩ. Die aufgedruckte Toleranz beachten (z. B. ±5 %).
 
 ### Kabel und Kurzschlüsse prüfen
 
@@ -70,11 +70,11 @@ ESP32, Sensor und Optokoppler noch nicht anschließen. Wandler über die strombe
 | B1 | V⎓, 20 V | M2 IN− | M1 IN+ | +4,75 bis +5,25 V |
 | B2 | V⎓, 20 V | M4 OUT− | M3 OUT+ | +11,5 bis +12,5 V; Ziel 12,0 V |
 
-Bei negativem oder falschem Wert ausschalten, Polung und Wandler prüfen. Bei einstellbarem Wandler nach Herstelleranleitung einstellen. Erst stromlos die restliche Schaltung anschließen. Das freie Ende von R3 bleibt von GPIO4 getrennt.
+Die Bereiche für B bis D sind Prüfziele dieses Aufbaus. Sie beschreiben keine garantierten Toleranzen beliebiger Boards oder Wandler. Bei negativem oder falschem Wert ausschalten, Polung und Wandler prüfen. Bei einstellbarem Wandler nach Herstelleranleitung einstellen. Erst stromlos die restliche Schaltung anschließen. Das freie Ende von R3 bleibt von GPIO4 getrennt.
 
 ## 4. Stufe C – vollständiger Aufbau ohne GPIO4-Verbindung
 
-Das 5-V-USB-C-Netzteil des ESP32 einschalten. Über die ESP32-5V-/GND-Pins wird der Wandler versorgt. Kein USB-Datenkabel am PC anschließen. Beide Versorgungsspannungen und die Signalspannung unter Last prüfen. Mit einem Stahlstück vor der blauen Sensorfläche testen; die Messspitzen bleiben dabei unverändert.
+Das 5-V-USB-C-Netzteil des ESP32 einschalten. Über die ESP32-5V-/GND-Pins wird der Wandler versorgt. Kein USB-Datenkabel am PC anschließen. Beide Versorgungsspannungen und die Signalspannung unter Last prüfen. Mit einem Stahlstück vor der aktiven Sensorfläche testen; die Messspitzen bleiben dabei unverändert.
 
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Das 5-V-USB-C-Netzteil des ESP32 einschalten. Über die ESP32-5V-/GND-Pins wird 
 | C2 | V⎓, 20 V | M11 Sensor Blau | M10 Sensor Braun | +11,5 bis +12,5 V |
 | C3 | V⎓, 20 V | M6 ESP-GND | M7 ESP-3V3 | +3,15 bis +3,45 V; tatsächlichen Wert notieren |
 | C4 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Ohne Metall: mindestens 2,8 V, höchstens gemessene 3V3-Spannung (Messgerätetoleranz beachten) |
-| C5 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Mit Metall: 0 bis 0,5 V |
+| C5 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Mit Metall 0 V bis unter 0,5 V |
 | C6 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Metall weg: wie C4; C5/C6 fünfmal wiederholen |
 
 **STOPP:** Bei falschen Pegeln, Hitze, Geruch, Rauch oder Neustarts sofort ausschalten. Auch eine leuchtende Sensor-LED ist kein Beweis für einen korrekten Pegel. 12 V an M8 oder M9 sind ein Verdrahtungsfehler. Ein möglicherweise durch Überspannung beschädigtes oder stark erhitztes ESP32-Board ersetzen und nicht am PC anschließen. R1 = 2,2 kΩ ist nur nach bestandener vollständiger Prüfung eine Alternative zu 1,5 kΩ.
@@ -94,7 +94,7 @@ Erst A–C vollständig bestehen. Die Firmware sollte bereits nach [Schritt 3 de
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
 | D1 | V⎓, 20 V | M6 ESP-GND | M9 GPIO4 | Ohne Metall: ≥ 2,8 V und nicht über 3V3 |
-| D2 | V⎓, 20 V | M6 ESP-GND | M9 GPIO4 | Mit Metall: 0 bis 0,6 V |
+| D2 | V⎓, 20 V | M6 ESP-GND | M9 GPIO4 | Mit Metall 0 V bis einschließlich 0,6 V |
 | D3 | V⎓, 20 V | M6 ESP-GND | M9 GPIO4 | Metall weg: wie D1; D2/D3 fünfmal wiederholen |
 
 Bei Abweichung das USB-C-Netzteil ausschalten. Erst nach bestandener D1–D3 den Impulszähler in [Home Assistant](../README.md#5-home-assistant-verbinden-und-impulse-testen) prüfen: fünf getrennte Annäherungen ergeben fünf zusätzliche Impulse, Stillstand darf keinen weiteren Impuls ergeben. Die Wandler-Eingänge bleiben ausschließlich mit ESP32-5V und ESP32-GND verbunden.

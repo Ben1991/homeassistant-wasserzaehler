@@ -4,10 +4,10 @@ Die Tabelle dokumentiert alle von der ESPHome-Konfiguration veröffentlichten En
 
 ## Was gehört ins Dashboard?
 
-- **Gesamtzähler:** Wasserzählerstand, m³, Geräteklasse `water`, Zustandsklasse `total_increasing`. Nur diesen fortlaufenden Volumenzähler für den Gas-/Wasserverbrauch im Energiedashboard auswählen. Nach manueller Korrektur ggf. HA-Statistiken prüfen.
+- **Gesamtzähler:** Wasserzählerstand, m³, Geräteklasse `water`, Zustandsklasse `total_increasing`. Nur diesen fortlaufenden Volumenzähler für den Wasserverbrauch im Energiedashboard auswählen. Nach manueller Korrektur ggf. HA-Statistiken prüfen.
 - **Momentanwert:** Wasserdurchfluss aktuell ist ein Durchfluss, keine Verbrauchsmenge. Ein einzelner Impuls genügt nicht für eine genaue Rate. Vor der ersten gültigen Rate kann die Anzeige unbekannt sein; nach dem Timeout wird sie null.
 - **Periodenwerte:** Tag, Monat, Jahr und Vertragszeitraum sind bereits aggregierte Werte, die auch manuell korrigiert werden. Sie bekommen bewusst keine `total_increasing`-Statistik. Bei sinkender Kalibrierung würde HA andernfalls einen Reset und zusätzlichen Verbrauch vermuten. Vergangene Perioden, Kosten, Salden und Prognosen sind ebenfalls keine fortlaufenden Summenzähler. Sie sind normale Sensoren; für eine langfristige Verbrauchsstatistik verwende den Gesamtzähler.
-- **Preis und Kosten:** EUR ist ein Geldbetrag; EUR/m³, EUR/kWh und EUR/Monat sind Preise bzw. monatliche Sätze und keine Geräteklasse `monetary`. Positive Abrechnungssalden bedeuten rechnerische Nachzahlung, negative Guthaben. Ein empfohlener Abschlag ist der Betrag je geplanter Zahlung (nicht zwingend zwölf Zahlungen).
+- **Preis und Kosten:** EUR ist ein Geldbetrag; EUR/m³ und EUR/Monat sind Preise bzw. monatliche Sätze und keine Geräteklasse `monetary`. Positive Abrechnungssalden bedeuten rechnerische Nachzahlung, negative Guthaben. Ein empfohlener Abschlag ist der Betrag je geplanter Zahlung (nicht zwingend zwölf Zahlungen).
 - **Einstellwerte** sind `number`, das Abrechnungsdatum ist eine `date`-Entity (der gespeicherte Altwert bleibt intern als Text erhalten), Warnungen sind `binary_sensor`, Zeitstempel und Versionsangaben sind `text_sensor`, Neustart ist `button`.
 - **Online** zeigt API-Verbindung, **Letztes Lebenszeichen** ist ein Zeitstempel und setzt eine gültige Uhrzeit voraus. Die Anzeige des letzten Impulses ist der letzte **zeitlich zuordenbare** Impuls. Bei einer zwischenzeitlich fehlenden Uhrzeit wird der letzte bekannte Zeitstempel beibehalten. Warnungen sind keine Sicherheitseinrichtung.
 
@@ -177,7 +177,7 @@ Die folgenden Hinweise ergänzen die technische Typ-/Metadaten-Tabelle oben. Ein
 | Wasser geleistete Abschläge | Euro-Summe der bisher gezahlten Beträge, gespeist durch „Wasser bisher gezahlte Abschläge einstellen“. |
 | Wasser geplante Jahresabschläge | Monatsabschlag multipliziert mit „Wasser Abschläge pro Abrechnungsjahr“. |
 | Wasser erwartete Abschlagssumme | Geleistete Beträge plus erwartete verbleibende Abschläge im aktuellen Zeitraum. Hängt von Zahlungsanzahl und bereits gezahlten Raten ab. |
-| Wasser aktueller Abrechnungssaldo | Geschätzte Vertragskosten minus bisher geleistete Abschläge. Positiv bedeutet erwartete Nachzahlung, negativ rechnerisches Guthaben. |
+| Wasser aktueller Abrechnungssaldo | Geschätzte Vertragskosten minus bisher geleistete Abschläge. Ein positiver Wert zeigt, um wie viel die bisherigen Kosten die Zahlungen übersteigen. Für die Jahresprognose siehe „Voraussichtlicher Wasser-Abrechnungssaldo“. |
 | Voraussichtlicher Wasser-Jahresverbrauch | Hochrechnung auf ein Abrechnungsjahr anhand der bisher gemessenen Menge und des Zeitfortschritts. „Wasser Referenz Jahresverbrauch“ kann die Prognose stützen. |
 | Wasser Jahreskosten Prognose | Prognostizierte Jahresmenge × Gesamtpreis je m³ plus Grundpreis. |
 | Voraussichtlicher Wasser-Abrechnungssaldo | Prognostizierte Jahreskosten minus erwartete Abschlagssumme. |
@@ -205,10 +205,10 @@ Die folgenden Hinweise ergänzen die technische Typ-/Metadaten-Tabelle oben. Ein
 | Wasser Monatsverbrauch einstellen | Korrigiert die laufende Monatsmenge und damit Monatskosten sowie Abschlagsstatus. |
 | Wasser Jahresverbrauch einstellen | Korrigiert den laufenden Jahreswert und die Jahreskosten. |
 | Wasser Abschlag Warnschwelle | Prozentwert des Abschlags, ab dem „Wasser Abschlag fast erreicht“ aktiv wird. |
-| Wasser Tageslimit | Tagesmenge in m³, ab der „Wasser hoher Tagesverbrauch“ ausgelöst wird. |
+| Wasser Tageslimit | „Wasser hoher Tagesverbrauch“ wird aktiv, wenn die Tagesmenge diesen Wert in m³ überschreitet. |
 | Wasser Durchfluss Warnschwelle | Durchfluss in L/min für „Wasser hoher Durchfluss“. |
 | Wasser Dauerverbrauch Warnschwelle | Mindestdauer in Minuten für „Wasser Dauerverbrauch auffällig“. |
-| Wasser maximale Pause für Dauerverbrauch | Sekunden ohne Impuls, die noch zum selben laufenden Verbrauchsereignis zählen. |
+| Wasser maximale Pause für Dauerverbrauch | Sobald die Pause diese Dauer erreicht, endet der laufende Verbrauchsvorgang. |
 | Wasser WLAN Warnschwelle | Mindestpegel in dBm für die WLAN-Warnung. |
 | Wasser Meldeintervall | Sekunden zwischen ESPHome-Berichten. Kleinere Intervalle führen zu häufigeren Aktualisierungen. |
 | Wasser Durchfluss Timeout | Zeit ohne Impulse, nach der momentaner Durchfluss als null gemeldet wird. |
@@ -217,7 +217,7 @@ Die folgenden Hinweise ergänzen die technische Typ-/Metadaten-Tabelle oben. Ein
 
 ### Konkrete Grenzen und Startwerte der Zahleneingaben
 
-Diese Daten sind aus dem aktuellen YAML übernommen. `restore = ja` bedeutet, dass der zuletzt gespeicherte Wert nach Neustart zurückgeladen wird. Kalibrierfelder ohne expliziten Startwert zeigen den aus der Firmware gespeicherten Messstand. Die Kalibrierfelder verwenden die in der Tabelle angegebene feste Schrittweite von 0,001 m³.
+Diese Daten sind aus dem aktuellen YAML übernommen. `Wiederherstellung = ja` bedeutet, dass der zuletzt gespeicherte Wert nach Neustart zurückgeladen wird. Kalibrierfelder ohne expliziten Startwert zeigen den aus der Firmware gespeicherten Messstand. Die Kalibrierfelder verwenden die in der Tabelle angegebene feste Schrittweite von 0,001 m³.
 
 | Entity | Einheit | Minimum | Maximum | Schritt | Startwert | Wiederherstellung |
 |---|---:|---:|---:|---:|---:|---|
@@ -252,13 +252,13 @@ Diese Daten sind aus dem aktuellen YAML übernommen. `restore = ja` bedeutet, da
 | Wasser Uhrzeit synchron | Zeigt, ob die Firmware eine gültige Zeit hat. Kalenderverbrauch und Zeitstempel hängen davon ab. |
 | Wasser WLAN schwach | Wird gesetzt, wenn WLAN-Signal unter „Wasser WLAN Warnschwelle“ fällt. |
 | Wasser hoher Tagesverbrauch | Wird gesetzt, wenn Tagesmenge „Wasser Tageslimit“ überschreitet. |
-| Wasser hoher Durchfluss | Vergleich von aktuellem Durchfluss und eingestellter Durchfluss-Warnschwelle. |
-| Wasser Dauerverbrauch auffällig | Vergleich der laufenden Verbrauchsdauer mit der Warnschwelle; Ereignisabgrenzung nutzt die maximale Pause. |
+| Wasser hoher Durchfluss | Wird aktiv, wenn der Durchfluss die positive Warnschwelle überschreitet. |
+| Wasser Dauerverbrauch auffällig | Wird aktiv, sobald die laufende Verbrauchsdauer die positive Warnschwelle erreicht. |
 | Wasser Abschlag fast erreicht | Vorwarnung anhand „Wasser Abschlag Warnschwelle“ und verbrauchtem monatlichem Abschlag. |
 | Wasser Abschlag überschritten | Zeigt an, dass geschätzte Kosten den monatlichen Abschlag übersteigen. |
 | Wasser Abrechnung konfiguriert | Diagnose, ob Vertragsbeginn und benötigte Werte für die Abrechnungsprognose gesetzt sind. |
-| Wasser Prognose aus Messwerten | Zeigt, ob genügend aktuelle Messdaten für die Prognose vorliegen. Sonst kann der Referenzverbrauch herangezogen werden. |
-| Wasser Nachzahlung erwartet | Wird ausgelöst, wenn prognostizierter Saldo die konfigurierte Nachzahlungsschwelle erreicht. |
+| Wasser Prognose aus Messwerten | Wird nach 30 vergangenen Tagen im gültigen Abrechnungszeitraum aktiv. Zuvor ist ein positiver Referenzverbrauch erforderlich. |
+| Wasser Nachzahlung erwartet | Wird bei aktivem Tarif und positivem Abschlag ausgelöst, wenn der prognostizierte Saldo die positive Warnschwelle überschreitet. |
 | Letztes Lebenszeichen | Regelmäßiger Zeitstempel, auch ohne Wasserverbrauch. Als Heartbeat geeignet; setzt synchronisierte Uhr voraus. |
 | Wasser letzter Impuls | Zeitstempel des letzten mit gültiger Uhr erfassten Wasserimpulses. |
 | Wasser WLAN Signal | Empfangspegel in dBm, Grundlage für WLAN-Schwellenwarnung. |
