@@ -1,5 +1,7 @@
 # Wasserzähler auf einer 5 × 7 cm großen Platine
 
+Für neue Lochrasteraufbauten gibt es auch die [Revision B mit kürzeren Drahtwegen](Revision-B.md). Die folgende Anleitung und die KiCad-Platine beziehen sich auf Revision A.
+
 Nimm aus dem gemischten Lochrasterset die **5 × 7 cm** große Platine. Der ESP32 sitzt oben links, damit du das USB-C-Kabel von oben einstecken kannst. Rechts daneben sitzt der Wandler. Unten kommen die drei Adern des Sensors an. Für diese Variante brauchst du keine Leiterplatte fertigen zu lassen.
 
 [Gesamtbild](WZ57-Loetplan.png) · [Lötanleitung zum Ausdrucken](WZ57-Loetanleitung.pdf) · [Stückliste](Stueckliste.csv) · [Messanleitung](../../docs/messanleitung.md) · [KiCad und Gehäuse](#alternative-mit-gefertigter-leiterplatte)
