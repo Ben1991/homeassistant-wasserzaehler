@@ -28,11 +28,11 @@ Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Die Amazon-Links �
 | [ESP32-C3 Super Mini](https://www.amazon.de/s?k=ESP32-C3+Super+Mini&tag=bema19910e-21) | Prüfe am Schaltplan deiner Boardvariante, ob der 5V-Pin bei USB-Betrieb den Wandler mitversorgen darf. Der Signaleingang ist GPIO4. |
 | [Heschen LJ18A3-8-Z/BX](https://www.amazon.de/s?k=Heschen+LJ18A3-8-Z%2FBX&tag=bema19910e-21) | Wähle die [M18-Variante mit drei Adern](https://heschen.com/de/products/lj18a3-8-z-bx) und NPN-Schließer (NO) für 10–30 V DC. Hier wird er mit 12 V betrieben. |
 | [3D-gedruckte Sensorhalterung für Diehl Altair (Thingiverse)](https://www.thingiverse.com/thing:5431575) | Das Modell von SirSydom ist ein Beispiel. Prüfe vor dem Druck, ob die Aufnahme zu deinem M18-Sensor passt. Eine gedruckte Halterung kannst du beim Ersteller des Modells anfragen. |
-| [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Der Wandler muss aus 5 V auch unter Last stabile 12 V liefern. Prüfe Polung, Strombedarf und Belastbarkeit. |
+| [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Der Wandler muss aus 5 V auch unter Last stabile 12 V liefern. Wähle ein Modell mit dokumentiertem Schutz bei einem Kurzschluss am Ausgang. |
 | [PC817 DIP-4](https://www.amazon.de/s?k=PC817+DIP4&tag=bema19910e-21) | Verwende einen einzelnen Optokoppler mit vier Beinen. Fertige Module können anders beschaltet sein. |
 | [Widerstände 1,5 kΩ, 10 kΩ und 1 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Du brauchst je einen Widerstand mit mindestens 0,25 W. R1 begrenzt den LED-Strom, R2 hält den Eingang im Ruhezustand auf 3,3 V und R3 liegt in Reihe zu GPIO4. |
 | [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel und 5-V-USB-C-Netzteil](https://www.amazon.de/s?k=USB-C+Netzteil+5V&tag=bema19910e-21) | Zum Flashen brauchst du ein Datenkabel. Für den Betrieb ist ein 5-V-Netzteil mit 2 A ein Richtwert. Prüfe die Belastbarkeit von Kabel, Board und Wandler separat. |
-| [Multimeter](https://www.amazon.de/s?k=Multimeter+Gleichspannung&tag=bema19910e-21), [Lötzubehör](https://www.amazon.de/s?k=L%C3%B6tstation+Elektronik&tag=bema19910e-21), [Schrumpfschlauch](https://www.amazon.de/s?k=Schrumpfschlauch+Sortiment&tag=bema19910e-21) | Für den ersten Test brauchst du zusätzlich eine strombegrenzte 5-V-Quelle, eine trockene, nichtleitende Unterlage und isolierte Messspitzen. |
+| [Multimeter](https://www.amazon.de/s?k=Multimeter+Gleichspannung&tag=bema19910e-21), [Lötzubehör](https://www.amazon.de/s?k=L%C3%B6tstation+Elektronik&tag=bema19910e-21), [Schrumpfschlauch](https://www.amazon.de/s?k=Schrumpfschlauch+Sortiment&tag=bema19910e-21) | Für die Tests brauchst du eine geeignete Strombegrenzung für 5 V, eine trockene, nichtleitende Unterlage und isolierte Messspitzen. |
 | [Kunststoffgehäuse](https://www.amazon.de/s?k=Kunststoff+Elektronikgeh%C3%A4use&tag=bema19910e-21), [Montageband](https://www.amazon.de/s?k=abnehmbares+doppelseitiges+Montageband&tag=bema19910e-21) | Schütze die Elektronik vor Feuchte und sichere die Kabel gegen Zug. |
 
 Der Heschen-Sensor hat einen Nennschaltabstand von **8 mm ± 10 %**. Als Einstellbereich gibt Heschen **0 bis 7 mm** an. Die Abdeckung zählt zum Abstand dazu. Bei einer kleinen Metallfläche kann die Reichweite deutlich geringer ausfallen.
@@ -81,6 +81,10 @@ Warte, bis die Firmware startet und im Log die WLAN-Verbindung erscheint. Notier
 
 Die violetten Markierungen zeigen, wo du misst. Die Anschlüsse am Board und am Wandler sind schematisch angeordnet. Beim **PC817 in Draufsicht** liegt die Markierung an Pin 1 oben links. Darunter liegt Pin 2, unten rechts Pin 3 und oben rechts Pin 4. Von der Lötseite siehst du die Pins spiegelverkehrt.
 
+### Darf der Wandler an den 5V-Pin?
+
+Prüfe **vor dem Einschalten** die [Stromversorgung und den Kurzschlussschutz](docs/hardware-pruefung.md#stromversorgung-und-kurzschlussschutz). Die 2 A auf dem Netzteil sagen nichts darüber aus, wie viel Strom über dein Board fließen darf. Bei einem Kurzschluss zwischen Braun und Blau hilft keiner der Widerstände. Solange die Belastbarkeit des 5V-Pins, die Absicherung der Zuleitung oder der Kurzschlussschutz des Wandlerausgangs unklar sind, **betreibe den Wandler nicht über das Board**. Überbrücke zum Testen niemals Plus und Minus.
+
 ### Zuerst den Wandler allein testen
 
 Miss die drei losen Widerstände nach [A5 bis A7](docs/messanleitung.md#2-stufe-a--stromlos-prüfen). Für R1 ist **1,5 kΩ** vorgesehen. Die [Alternative mit 2,2 kΩ](docs/hardware-pruefung.md#dimensionierung-bei-stabilen-12-v) erfordert eine eigene Prüfung. Ein Aufdruck von `220E` bedeutet nur 220 Ω.
@@ -104,7 +108,7 @@ Ohne Metall hält R2 den Eingang auf 3,3 V. Erkennt der Sensor Metall, leuchtet 
 
 ### Erst an M8 messen, dann GPIO4 anschließen
 
-Wiederhole [Stufe A](docs/messanleitung.md#2-stufe-a--stromlos-prüfen) für alle angeschlossenen Teile. Schalte erst danach das USB-C-Netzteil ein. Verwende für die Messungen am aufgebauten Gerät keinen PC-Anschluss. Die Tabelle fasst die **Prüfbereiche für dieses Projekt** zusammen.
+Prüfe nach dem Löten [Stufe A](docs/messanleitung.md#2-stufe-a--stromlos-prüfen) bis einschließlich A22. Suche insbesondere nach Brücken zwischen 12 V, 5 V, 3V3 und dem Signal. Schalte erst danach die strombegrenzte 5-V-Versorgung über USB-C ein. Verwende für die Messungen am aufgebauten Gerät keinen PC-Anschluss. Die Tabelle fasst die **Prüfbereiche für dieses Projekt** zusammen.
 
 | Stufe | Schwarz | Rot | Erwartete Gleichspannung |
 |---|---|---|---|
@@ -114,9 +118,11 @@ Wiederhole [Stufe A](docs/messanleitung.md#2-stufe-a--stromlos-prüfen) für all
 | C2, Sensor | M11 | M10 | 11,5 bis 12,5 V |
 | C3, Logikversorgung | M6 | M7 | 3,15 bis 3,45 V. Notiere den Messwert. |
 | C4 bis C6, GPIO4 frei | M6 | M8 | Ohne Metall mindestens 2,8 V und höchstens der Wert aus C3. Mit Metall 0 V bis unter 0,5 V. |
+| C7, GPIO4 frei | M6 | Freies Ende von R3 | Gleiche Grenzen wie an M8, mit und ohne Metall. |
+| C8, Wandlereingang unter Last | M2 | M1 | 4,75 bis 5,25 V |
 | D1 bis D3, GPIO4 verbunden | M6 | M9 | Ohne Metall wie bei M8. Mit Metall 0 bis einschließlich 0,6 V. |
 
-Prüfe in [Stufe C](docs/messanleitung.md#4-stufe-c--vollständiger-aufbau-ohne-gpio4-verbindung) fünfmal mit einem Stück Stahl, ob M8 beim Annähern und Entfernen zuverlässig umschaltet. **Erst wenn A bis C bestanden sind**, ziehe das Netzteil ab, prüfe die Spannungsfreiheit und verbinde das freie Ende von R3 mit GPIO4. Schalte wieder ein und wiederhole den Test an M9 gemäß [Stufe D](docs/messanleitung.md#5-stufe-d--gpio4-verbinden-und-prüfen).
+Prüfe in [Stufe C](docs/messanleitung.md#4-stufe-c--vollständiger-aufbau-ohne-gpio4-verbindung) fünfmal mit einem Stück Stahl, ob M8 und das freie Ende von R3 beim Annähern und Entfernen zuverlässig umschalten. Lass noch vor dem Anschluss an GPIO4 mit einem Oszilloskop kontrollieren, dass das Signal auch beim Ein- und Ausschalten und beim Reset zwischen GND und der jeweils anliegenden 3V3-Spannung bleibt. **Erst wenn A bis C bestanden sind**, ziehe das Netzteil ab, prüfe die Spannungsfreiheit und verbinde das freie Ende von R3 mit GPIO4. Prüfe die neue Lötstelle auf Brücken. Schalte wieder ein und wiederhole den Test an M9 gemäß [Stufe D](docs/messanleitung.md#5-stufe-d--gpio4-verbinden-und-prüfen).
 
 Ein Multimeter zeigt kurze Spannungsspitzen und die Form der Impulse nicht zuverlässig. Lass vor der Montage auch das Ein- und Ausschalten, den Überstromschutz, die Temperatur und den mechanischen Schutz nach der [Hardwareprüfliste](docs/hardware-pruefung.md) fachkundig prüfen.
 

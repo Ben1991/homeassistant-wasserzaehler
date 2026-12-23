@@ -8,6 +8,8 @@ Die gestrichelte Strecke zwischen R3 und GPIO4 bleibt bis Stufe D offen. Die vio
 
 ## Wann kommt welche Messung?
 
+Prüfe zuerst [Stromversorgung und Kurzschlussschutz](hardware-pruefung.md#stromversorgung-und-kurzschlussschutz). Ein USB-Netzteil mit 2 A schützt die Leiterbahn zum Wandler nicht automatisch. Die Prüfungen am vollständigen Aufbau setzen eine geeignete strombegrenzte 5-V-Versorgung über USB-C voraus. Ist die Belastbarkeit des Boardanschlusses oder der Schutz bei einem Kurzschluss am Wandlerausgang ungeklärt, hier stoppen.
+
 Arbeite die [Aufbauanleitung](../README.md#4-aufbau-und-messungen) in dieser Reihenfolge ab. Die Firmware wird vorher auf dem losen ESP32 installiert.
 
 | Wann? | Messungen | Was ist angeschlossen? |
@@ -15,8 +17,8 @@ Arbeite die [Aufbauanleitung](../README.md#4-aufbau-und-messungen) in dieser Rei
 | Vor dem Löten | A5–A7 | Nur die einzelnen Widerstände, keine Versorgung |
 | Wandler angeschlossen, noch ohne Strom | A1, A2, A14, A15 | Nur Wandler an der abgezogenen eigenen 5-V-Versorgungsleitung |
 | Wandler einschalten | B1, B2 | Nur Wandler an strombegrenzter 5-V-Versorgung; USB-C am ESP32 abgezogen |
-| Alles außer GPIO4 verdrahtet, wieder ohne Strom | A1–A4, A8–A16 (A5–A7 nur falls noch nicht geprüft) | Gesamter Aufbau, freies R3-Ende isoliert, USB-C-Netzteil abgezogen |
-| Aufbau unter Spannung, GPIO4 noch frei | C1–C6 | USB-C-Netzteil versorgt Board und Wandler über die Boardpins, kein PC-USB |
+| Alles außer GPIO4 verdrahtet, wieder ohne Strom | A1–A4, A8–A22 (A5–A7 nur falls noch nicht geprüft) | Gesamter Aufbau, freies R3-Ende isoliert, USB-C-Netzteil abgezogen |
+| Aufbau unter Spannung, GPIO4 noch frei | C1–C8 | USB-C-Netzteil versorgt Board und Wandler über die Boardpins, kein PC-USB |
 | Nach bestandener Stufe C: stromlos R3 an GPIO4 anschließen | D1–D3 nach erneutem Einschalten | USB-C-Netzteil aktiv, kein PC-USB |
 
 Achte bei jedem Wechsel der Verdrahtung darauf, dass wirklich alle Stromquellen getrennt sind. Bei unklaren oder falsch gemessenen Werten nicht zur nächsten Stufe wechseln.
@@ -39,7 +41,7 @@ USB-C-Netzteil abziehen, Entladung abwarten. Die folgenden Tabellen gelten jewei
 | A2 | V⎓, 20 V | M4 Wandler OUT− | M3 Wandler OUT+ | Nahe 0 V |
 | A3 | V⎓, 20 V | M6 ESP-GND | M5 ESP-5V | Nahe 0 V |
 | A4 | V⎓, 20 V | M6 ESP-GND | M7 ESP-3V3 | Nahe 0 V |
-| A5 | Ω, 20 kΩ | R1 linkes Bein | R1 rechtes Bein | 1,5 kΩ (alternativ 2,2 kΩ) |
+| A5 | Ω, 20 kΩ | R1 linkes Bein | R1 rechtes Bein | 1,5 kΩ für den gezeigten Aufbau |
 | A6 | Ω, 20 kΩ | R2 oberes Bein | R2 unteres Bein | 10 kΩ |
 | A7 | Ω, 20 kΩ | R3 linkes Bein | R3 rechtes Bein | 1 kΩ |
 
@@ -58,8 +60,18 @@ Die Richtungsangaben beziehen sich auf die Grafik. Widerstände haben keine Polu
 | A14 | Durchgang | M2 | M1 | Kein dauerhaft nahezu 0 Ω messbarer Kurzschluss |
 | A15 | Durchgang | M4 | M3 | Kein dauerhaft nahezu 0 Ω messbarer Kurzschluss |
 | A16 | Durchgang | M6 | M5 | Kein dauerhaft nahezu 0 Ω messbarer Kurzschluss |
+| A17 | Ω | M6 | M7 | Kein dauerhafter Kurzschluss von 3V3 nach GND |
+| A18 | Ω | M3 OUT+ | Nacheinander M5, M7, M8 und freies Ende von R3 | Keine niederohmige Brücke von 12 V auf 5 V, 3V3 oder die Signalleitung |
+| A19 | Ω | M5 | Nacheinander M7, M8 und freies Ende von R3 | Keine niederohmige Brücke von 5 V auf 3V3 oder die Signalleitung |
+| A20 | Ω | M3 OUT+ | PC817 Pin 1 | Pfad über R1, nominell 1,5 kΩ wie bei A5 |
+| A21 | Ω | M7 3V3 | M8 PC817 Pin 4 | Pfad über R2, nominell 10 kΩ |
+| A22 | Ω | M8 PC817 Pin 4 | Isoliert geführtes freies Ende von R3 | Pfad über R3, nominell 1 kΩ |
 
-A8–A13 prüfen jeweils eine direkte Leitung; nicht durch Widerstände hindurch auf Durchgang prüfen. Kontrolliere auch alle restlichen Lötverbindungen anhand der Grafik (jeweils beide Enden derselben Leitung). A14–A16 sind nur eine erste Kurzschlusskontrolle; Kondensatoren und Halbleiter können die Anzeige beeinflussen. Bei anhaltendem Piepen, sehr kleinem Widerstand oder unklarem Ergebnis nicht einschalten, sondern den Aufbau fachkundig prüfen lassen. Eine bestandene Durchgangsprüfung allein beweist keine sichere Schaltung.
+Prüfe den Kabelbaum möglichst vor dem Anstecken der Baugruppen. Kontrolliere insbesondere, dass Schwarz nur zu Pin 2 führt und dass keine Lötbrücke zwischen benachbarten PC817-Pins liegt. Die Pin-1-Markierung muss zur Draufsicht passen. Prüfe bei A18 und A19 auch die Leitung zu Pin 2 auf versehentliche direkte Verbindungen mit Versorgungsschienen und M8. An einem nicht isolierten Wandler können IN− und OUT− intern verbunden sein.
+
+A8 bis A13 prüfen direkte Leitungen. Bei A17 bis A22 können andere Strompfade, Dioden und Kondensatoren die Widerstandsanzeige verfälschen. Bei unklaren Ergebnissen trenne die betroffene Baugruppe stromlos ab und prüfe Leitung und Widerstand einzeln. Für die Widerstandswerte ist die Messung am einzelnen Bauteil maßgeblich. Bei abweichenden Werten oder überbrückten Widerständen nicht einschalten.
+
+Kontrolliere auch alle restlichen Lötverbindungen anhand der Grafik (jeweils beide Enden derselben Leitung). A14–A16 sind nur eine erste Kurzschlusskontrolle; Kondensatoren und Halbleiter können die Anzeige beeinflussen. Bei unerwartetem anhaltendem Piepen, unerwartet kleinem Widerstand oder unklarem Ergebnis nicht einschalten, sondern den Aufbau fachkundig prüfen lassen. Eine bestandene Durchgangsprüfung allein beweist keine sichere Schaltung.
 
 ## 3. Stufe B – Wandler allein einschalten
 
@@ -74,7 +86,7 @@ Die Bereiche für B bis D sind Prüfziele dieses Aufbaus. Sie beschreiben keine 
 
 ## 4. Stufe C – vollständiger Aufbau ohne GPIO4-Verbindung
 
-Das 5-V-USB-C-Netzteil des ESP32 einschalten. Über die ESP32-5V-/GND-Pins wird der Wandler versorgt. Kein USB-Datenkabel am PC anschließen. Beide Versorgungsspannungen und die Signalspannung unter Last prüfen. Mit einem Stahlstück vor der aktiven Sensorfläche testen; die Messspitzen bleiben dabei unverändert.
+Erst nach A1 bis A22 und B1 bis B2 die strombegrenzte 5-V-Versorgung über USB-C einschalten. Über die ESP32-5V-/GND-Pins wird der Wandler versorgt. Kein USB-Datenkabel am PC anschließen. Beide Versorgungsspannungen und die Signalspannung unter Last prüfen. Mit einem Stahlstück vor der aktiven Sensorfläche testen; belasse die Messspitzen während jedes Schaltversuchs am jeweiligen Messpunkt. Schalte zum Versetzen der Messklemmen ab und prüfe die Spannungsfreiheit.
 
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
@@ -84,12 +96,16 @@ Das 5-V-USB-C-Netzteil des ESP32 einschalten. Über die ESP32-5V-/GND-Pins wird 
 | C4 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Ohne Metall: mindestens 2,8 V, höchstens gemessene 3V3-Spannung (Messgerätetoleranz beachten) |
 | C5 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Mit Metall 0 V bis unter 0,5 V |
 | C6 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Metall weg: wie C4; C5/C6 fünfmal wiederholen |
+| C7 | V⎓, 20 V | M6 ESP-GND | Freies Ende von R3, von GPIO4 getrennt | Ohne Metall wie C4, mit Metall wie C5. Beide Zustände fünfmal prüfen. |
+| C8 | V⎓, 20 V | M2 Wandler IN− | M1 Wandler IN+ | Unter Last mit und ohne Metall 4,75 bis 5,25 V und innerhalb der Wandler-Spezifikation |
 
-**STOPP:** Bei falschen Pegeln, Hitze, Geruch, Rauch oder Neustarts sofort ausschalten. Auch eine leuchtende Sensor-LED ist kein Beweis für einen korrekten Pegel. 12 V an M8 oder M9 sind ein Verdrahtungsfehler. Ein möglicherweise durch Überspannung beschädigtes oder stark erhitztes ESP32-Board ersetzen und nicht am PC anschließen. R1 = 2,2 kΩ ist nur nach bestandener vollständiger Prüfung eine Alternative zu 1,5 kΩ.
+Kontrolliere auch C1 bis C3 in beiden Schaltzuständen. Für C7 die Messklemme am freien R3-Ende stromlos befestigen, gegen Abrutschen sichern und von GPIO4 fernhalten. Nach der Messung stromlos wieder isolieren. Schon vor dem ersten Anschluss an GPIO4 müssen auch kurze Spannungsspitzen am freien Ende fachkundig per Oszilloskop geprüft werden. Der Messwert muss zwischen GND und der jeweils anliegenden 3V3-Spannung bleiben.
+
+**STOPP:** Bei falschen Pegeln, Hitze, Geruch, Rauch oder Neustarts sofort ausschalten. Auch eine leuchtende Sensor-LED ist kein Beweis für einen korrekten Pegel. 12 V an M8 oder M9 sind ein Verdrahtungsfehler. Ein möglicherweise durch Überspannung beschädigtes oder stark erhitztes ESP32-Board ersetzen und nicht am PC anschließen. Die abweichende Bestückung mit 2,2 kΩ ist in der [Hardwareprüfung](hardware-pruefung.md) separat bewertet. Für den Plan hier gilt 1,5 kΩ.
 
 ## 5. Stufe D – GPIO4 verbinden und prüfen
 
-Erst A–C vollständig bestehen. Die Firmware sollte bereits nach [Schritt 3 der README](../README.md#3-firmware-installieren-noch-ohne-sensor) installiert sein. Falls nicht, zuerst das USB-C-Netzteil abziehen und den ESP32 vollständig vom übrigen Aufbau trennen. Per USB-Datenkabel am PC flashen, dann das Kabel wieder abziehen. Danach den ESP32 stromlos wieder wie im Plan anschließen und die Prüfungen A und C wiederholen. Ziehe das USB-C-Netzteil ab. Verbinde das freie Ende von R3 mit GPIO4 (M9). Schalte danach das USB-C-Netzteil wieder ein.
+Erst A bis C einschließlich der Prüfung auf Spannungsspitzen bestehen. Die Firmware sollte bereits nach [Schritt 3 der README](../README.md#3-firmware-installieren-noch-ohne-sensor) installiert sein. Falls nicht, zuerst das USB-C-Netzteil abziehen und den ESP32 vollständig vom übrigen Aufbau trennen. Per USB-Datenkabel am PC flashen, dann das Kabel wieder abziehen. Danach den ESP32 stromlos wieder wie im Plan anschließen und die Prüfungen A und C wiederholen. Trenne die Versorgung, prüfe A1 bis A4 und verbinde das freie Ende von R3 mit GPIO4 (M9). Prüfe auf Lötbrücken und kontrolliere, dass zwischen M8 und M9 weiterhin R3 liegt. Schalte die strombegrenzte USB-C-Versorgung wieder ein.
 
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
