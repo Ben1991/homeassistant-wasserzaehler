@@ -1,0 +1,10 @@
+Position;Anzahl;Bauteil;Ausführung;Einbau
+U2;1;ESP32-C3 Super Mini;2 × 8 Stifte im Raster 2,54 mm und 15,24 mm Reihenabstand;B1–B8 und H1–H8
+J2;1;GTIWUNG Mini Boost;5 V auf 12 V mit vier isolierten Litzen;K7 IN+ / M7 IN− / O7 OUT− / Q7 OUT+
+J3;1;Heschen LJ18A3-8-Z/BX;NPN Schließer 10–30 V DC bei 12 V;M22 Schwarz / O22 Blau / Q22 Braun
+U1;1;PC817;DIP-4;N15 Pin 1 / N14 Pin 2 / K14 Pin 3 / K15 Pin 4
+R1;1;1,5 kΩ;axial mindestens 0,25 W;P11 und P15
+R2;1;10 kΩ;axial mindestens 0,25 W;G10 und G14
+R3;1;1 kΩ;axial mindestens 0,25 W;K17 und K21 gemäß Prüfreihenfolge
+Platine;1;Lochraster oder WZ57 Revision A;50 × 70 mm;Lochraster mit 18 × 24 einzelnen Lötaugen im Raster 2,54 mm oder gefertigte Platine
+Verdrahtung;12;Isolierte Drahtstücke;Nur für Lochraster;Draht 12 erst nach Prüfung

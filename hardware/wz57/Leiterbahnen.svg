@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1220" viewBox="0 0 1240 1220" role="img"><title>WZ57 A | Leiterbahnen der KiCad-Platine</title><g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1240" height="1220" rx="0" fill="#f2f6f7" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1240" height="100" rx="0" fill="#142e43" stroke="none" stroke-width="2"/>
+<text x="36" y="48" font-size="34" fill="#ffffff" font-weight="700" text-anchor="start">Leiterbahnen der KiCad-Platine</text>
+<text x="37" y="80" font-size="21" fill="#c7dee5" font-weight="400" text-anchor="start">Ansicht von oben · kein Verdrahtungsplan für Lochraster</text>
+<text x="1201" y="53" font-size="28" fill="#f8c460" font-weight="700" text-anchor="end">WZ57   /   A</text>
+<text x="1201" y="80" font-size="17" fill="#ffffff" font-weight="700" text-anchor="end">PROTOTYP</text>
+<rect x="43" y="136" width="712" height="994" rx="16" fill="#e1ece9" stroke="#468d82" stroke-width="3"/>
+<circle cx="65" cy="156" r="12" fill="#f2f6f7" stroke="none" stroke-width="2"/>
+<circle cx="65" cy="1110" r="12" fill="#f2f6f7" stroke="none" stroke-width="2"/>
+<circle cx="733" cy="156" r="12" fill="#f2f6f7" stroke="none" stroke-width="2"/>
+<circle cx="733" cy="1110" r="12" fill="#f2f6f7" stroke="none" stroke-width="2"/>
+<text x="93" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">A</text>
+<text x="93" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">A</text>
+<text x="129" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">B</text>
+<text x="129" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">B</text>
+<text x="165" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">C</text>
+<text x="165" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">C</text>
+<text x="201" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">D</text>
+<text x="201" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">D</text>
+<text x="237" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">E</text>
+<text x="237" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">E</text>
+<text x="273" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">F</text>
+<text x="273" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">F</text>
+<text x="309" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">G</text>
+<text x="309" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">G</text>
+<text x="345" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">H</text>
+<text x="345" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">H</text>
+<text x="381" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">I</text>
+<text x="381" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">I</text>
+<text x="417" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">J</text>
+<text x="417" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">J</text>
+<text x="453" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">K</text>
+<text x="453" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">K</text>
+<text x="489" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">L</text>
+<text x="489" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">L</text>
+<text x="525" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">M</text>
+<text x="525" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">M</text>
+<text x="561" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">N</text>
+<text x="561" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">N</text>
+<text x="597" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">O</text>
+<text x="597" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">O</text>
+<text x="633" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">P</text>
+<text x="633" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">P</text>
+<text x="669" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">Q</text>
+<text x="669" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">Q</text>
+<text x="705" y="193" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">R</text>
+<text x="705" y="1085" font-size="20" fill="#142e43" font-weight="600" text-anchor="middle">R</text>
+<text x="63" y="224" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">1</text>
+<text x="735" y="224" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">1</text>
+<text x="63" y="260" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">2</text>
+<text x="735" y="260" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">2</text>
+<text x="63" y="296" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">3</text>
+<text x="735" y="296" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">3</text>
+<text x="63" y="332" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">4</text>
+<text x="735" y="332" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">4</text>
+<text x="63" y="368" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">5</text>
+<text x="735" y="368" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">5</text>
+<text x="63" y="404" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">6</text>
+<text x="735" y="404" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">6</text>
+<text x="63" y="440" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">7</text>
+<text x="735" y="440" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">7</text>
+<text x="63" y="476" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">8</text>
+<text x="735" y="476" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">8</text>
+<text x="63" y="512" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">9</text>
+<text x="735" y="512" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">9</text>
+<text x="63" y="548" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">10</text>
+<text x="735" y="548" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">10</text>
+<text x="63" y="584" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">11</text>
+<text x="735" y="584" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">11</text>
+<text x="63" y="620" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">12</text>
+<text x="735" y="620" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">12</text>
+<text x="63" y="656" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">13</text>
+<text x="735" y="656" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">13</text>
+<text x="63" y="692" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">14</text>
+<text x="735" y="692" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">14</text>
+<text x="63" y="728" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">15</text>
+<text x="735" y="728" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">15</text>
+<text x="63" y="764" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">16</text>
+<text x="735" y="764" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">16</text>
+<text x="63" y="800" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">17</text>
+<text x="735" y="800" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">17</text>
+<text x="63" y="836" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">18</text>
+<text x="735" y="836" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">18</text>
+<text x="63" y="872" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">19</text>
+<text x="735" y="872" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">19</text>
+<text x="63" y="908" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">20</text>
+<text x="735" y="908" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">20</text>
+<text x="63" y="944" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">21</text>
+<text x="735" y="944" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">21</text>
+<text x="63" y="980" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">22</text>
+<text x="735" y="980" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">22</text>
+<text x="63" y="1016" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">23</text>
+<text x="735" y="1016" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">23</text>
+<text x="63" y="1052" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">24</text>
+<text x="735" y="1052" font-size="17" fill="#142e43" font-weight="600" text-anchor="middle">24</text>
+<g id="W1">
+<polyline points="345,218 453,218 453,434" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="345,218 453,218 453,434" fill="none" stroke="#225aa3" stroke-width="8" />
+</g>
+<g id="W3">
+<polyline points="525,434 525,650 453,650 453,686" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="525,434 525,650 453,650 453,686" fill="none" stroke="#225aa3" stroke-width="8" />
+</g>
+<g id="W4">
+<polyline points="597,434 597,974" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="597,434 597,974" fill="none" stroke="#225aa3" stroke-width="8" />
+</g>
+<g id="W5">
+<polyline points="669,434 633,434 633,578" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="669,434 633,434 633,578" fill="none" stroke="#225aa3" stroke-width="8" />
+</g>
+<g id="W6">
+<polyline points="669,434 669,974" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="669,434 669,974" fill="none" stroke="#225aa3" stroke-width="8" />
+</g>
+<g id="W11">
+<polyline points="453,722 453,794" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="453,722 453,794" fill="none" stroke="#225aa3" stroke-width="8" />
+</g>
+<g id="W12">
+<polyline points="345,326 417,326 417,938 453,938" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="345,326 417,326 417,938 453,938" fill="none" stroke="#225aa3" stroke-width="8" />
+</g>
+<g id="W2">
+<polyline points="345,254 525,254 525,434" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="345,254 525,254 525,434" fill="none" stroke="#c64837" stroke-width="8" />
+</g>
+<g id="W7">
+<polyline points="633,722 561,722" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="633,722 561,722" fill="none" stroke="#c64837" stroke-width="8" />
+</g>
+<g id="W8">
+<polyline points="525,974 489,938 489,614 561,614 561,686" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="525,974 489,938 489,614 561,614 561,686" fill="none" stroke="#c64837" stroke-width="8" />
+</g>
+<g id="W9">
+<polyline points="345,290 381,290 381,542 309,542" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="345,290 381,290 381,542 309,542" fill="none" stroke="#c64837" stroke-width="8" />
+</g>
+<g id="W10">
+<polyline points="309,686 309,722 453,722" fill="none" stroke="#ffffff" stroke-width="14" />
+<polyline points="309,686 309,722 453,722" fill="none" stroke="#c64837" stroke-width="8" />
+</g>
+<circle cx="453" cy="434" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="453" cy="434" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="525" cy="434" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="525" cy="434" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="597" cy="434" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="597" cy="434" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="669" cy="434" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="669" cy="434" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="633" cy="578" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="633" cy="578" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="633" cy="722" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="633" cy="722" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="309" cy="542" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="309" cy="542" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="309" cy="686" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="309" cy="686" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="453" cy="794" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="453" cy="794" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="453" cy="938" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="453" cy="938" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="561" cy="722" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="561" cy="722" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="561" cy="686" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="561" cy="686" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="453" cy="686" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="453" cy="686" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="453" cy="722" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="453" cy="722" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="525" cy="974" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="525" cy="974" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="597" cy="974" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="597" cy="974" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="669" cy="974" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="669" cy="974" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="129" cy="218" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="218" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="129" cy="254" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="254" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="129" cy="290" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="290" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="129" cy="326" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="326" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="129" cy="362" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="362" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="129" cy="398" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="398" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="129" cy="434" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="434" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="129" cy="470" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="470" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="470" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345" cy="470" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="434" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345" cy="434" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="398" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345" cy="398" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="362" r="11" fill="#a2bab9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345" cy="362" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="326" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345" cy="326" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="290" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345" cy="290" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="254" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345" cy="254" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="218" r="14" fill="#c69235" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345" cy="218" r="5" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="778" y="136" width="432" height="994" rx="16" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="805" y="185" font-size="27" fill="#142e43" font-weight="700" text-anchor="start">Zwei Kupferlagen</text>
+<polyline points="815,239 856,239" fill="none" stroke="#c64837" stroke-width="10" />
+<text x="882" y="245" font-size="21" fill="#142e43" font-weight="600" text-anchor="start">Vorderseite</text>
+<polyline points="815,293 856,293" fill="none" stroke="#225aa3" stroke-width="10" />
+<text x="882" y="299" font-size="21" fill="#142e43" font-weight="600" text-anchor="start">Rückseite</text>
+<polyline points="815,347 856,347" fill="none" stroke="#c69235" stroke-width="10" />
+<text x="882" y="353" font-size="21" fill="#142e43" font-weight="600" text-anchor="start">Durchkontaktierung</text>
+<text x="805" y="439" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">Die Platine ist von oben gezeigt.</text>
+<text x="805" y="477" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">Beide Kupferlagen sind bereits</text>
+<text x="805" y="515" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">verbunden. Hier keine Drähte</text>
+<text x="805" y="553" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">aus dem Lochrasterplan ergänzen.</text>
+<text x="805" y="591" font-size="20" fill="#142e43" font-weight="400" text-anchor="start"></text>
+<text x="805" y="629" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">USB-C am ESP32 versorgt den</text>
+<text x="805" y="667" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">Wandler über H1 und H2.</text>
+<text x="805" y="705" font-size="20" fill="#142e43" font-weight="400" text-anchor="start"></text>
+<text x="805" y="743" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">R3 zunächst nur an K17 anlöten.</text>
+<text x="805" y="781" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">Das freie Bein von K21 fernhalten.</text>
+<text x="805" y="819" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">Erst nach Prüfung stromlos in</text>
+<text x="805" y="857" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">K21 einsetzen und verlöten.</text>
+<text x="805" y="895" font-size="20" fill="#142e43" font-weight="400" text-anchor="start"></text>
+<text x="805" y="933" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">Die Bohrungen in den Ecken</text>
+<text x="805" y="971" font-size="20" fill="#142e43" font-weight="400" text-anchor="start">sind für die Befestigung gedacht.</text>
+<rect x="43" y="1152" width="1167" height="47" rx="8" fill="#fee6c5" stroke="none" stroke-width="2"/>
+<text x="626" y="1183" font-size="23" fill="#773c1b" font-weight="600" text-anchor="middle">Nur über USB-C am ESP32 versorgen. Niemals 12 V an einen Boardpin legen.</text>
+</g></svg>

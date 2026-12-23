@@ -9,7 +9,7 @@ Wenn du deine Preise und Abschläge einträgst, siehst du außerdem, wie viel di
 >
 > Die frühere USB-Testfirmware hat auf der Werkbank Impulse gezählt. Der neue Aufbau, die vollständige V2 und die Messung am montierten Zähler müssen noch praktisch geprüft werden. Lies vor dem Aufbau die [Hardwareprüfliste](docs/hardware-pruefung.md) und die [Haftungshinweise](DISCLAIMER.md). Das KI-gestützte DIY-Projekt ist kein geeichtes Messgerät und bietet keinen Schutz vor Wasserschäden. Aufbau und Betrieb erfolgen auf eigene Gefahr, soweit gesetzlich zulässig. Gesetzlich zwingende Ansprüche bleiben unberührt.
 
-[Zähler prüfen](#1-passt-dein-wasserzähler) · [Bauteile](#2-was-brauche-ich) · [Firmware](#3-firmware-installieren-noch-ohne-sensor) · [Anschlussplan](#4-aufbau-und-messungen) · [Impulstest](#5-home-assistant-verbinden-und-impulse-testen) · [Kalibrierung](#6-am-wasserzähler-montieren-und-kalibrieren) · [Kosten und Dashboard](#7-tarife-und-energiedashboard-einrichten)
+[Zähler prüfen](#1-passt-dein-wasserzähler) · [Bauteile](#2-was-brauche-ich) · [Firmware](#3-firmware-installieren-noch-ohne-sensor) · [Anschlussplan](#4-aufbau-und-messungen) · [Lötplan](hardware/wz57/README.md) · [Impulstest](#5-home-assistant-verbinden-und-impulse-testen) · [Kalibrierung](#6-am-wasserzähler-montieren-und-kalibrieren) · [Kosten und Dashboard](#7-tarife-und-energiedashboard-einrichten)
 
 ## 1. Passt dein Wasserzähler?
 
@@ -31,6 +31,7 @@ Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Die Amazon-Links �
 | [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Der Wandler muss zur tatsächlichen Versorgung einschließlich ihrer Toleranzen passen und auch unter Last stabile 12 V liefern. Wähle ein Modell mit dokumentiertem Schutz bei einem Kurzschluss am Ausgang. |
 | [PC817 DIP-4](https://www.amazon.de/s?k=PC817+DIP4&tag=bema19910e-21) | Verwende einen einzelnen Optokoppler mit vier Beinen. Fertige Module können anders beschaltet sein. |
 | [Widerstände 1,5 kΩ, 10 kΩ und 1 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Du brauchst je einen Widerstand mit mindestens 0,25 W. R1 begrenzt den LED-Strom, R2 hält den Eingang im Ruhezustand auf 3,3 V und R3 liegt in Reihe zu GPIO4. |
+| [Lochrasterset mit 5 × 7 cm bei Amazon](https://www.amazon.de/s?k=Lochrasterplatine+2x8+3x7+4x6+5x7+12+St%C3%BCck+2%2C54&tag=bema19910e-21) oder [BerryBase PBS-DS-57](https://www.berrybase.de/lochrasterplatine-doppelseitig-5x7cm-10-stueck) | Für den [Lötplan](hardware/wz57/README.md) brauchst du eine doppelseitige Platine mit 18 × 24 einzelnen, durchkontaktierten Lötaugen im Raster 2,54 mm. Vergleiche das Lochbild vor dem Kauf. |
 | [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel und 5-V-USB-C-Netzteil](https://www.amazon.de/s?k=USB-C+Netzteil+5V&tag=bema19910e-21) | Zum Flashen brauchst du ein Datenkabel. Für den Betrieb ist ein 5-V-Netzteil mit 2 A ein Richtwert. Prüfe die Belastbarkeit von Kabel, Board und Wandler separat. |
 | [Multimeter](https://www.amazon.de/s?k=Multimeter+Gleichspannung&tag=bema19910e-21), [Lötzubehör](https://www.amazon.de/s?k=L%C3%B6tstation+Elektronik&tag=bema19910e-21), [Schrumpfschlauch](https://www.amazon.de/s?k=Schrumpfschlauch+Sortiment&tag=bema19910e-21) | Für die Tests brauchst du eine geeignete Strombegrenzung für 5 V, eine trockene, nichtleitende Unterlage und isolierte Messspitzen. |
 | [Kunststoffgehäuse](https://www.amazon.de/s?k=Kunststoff+Elektronikgeh%C3%A4use&tag=bema19910e-21), [Montageband](https://www.amazon.de/s?k=abnehmbares+doppelseitiges+Montageband&tag=bema19910e-21) | Schütze die Elektronik vor Feuchte und sichere die Kabel gegen Zug. |
@@ -79,7 +80,17 @@ Warte, bis die Firmware startet und im Log die WLAN-Verbindung erscheint. Notier
 
 [Plan vergrößern](docs/messplan-wasserzaehler.svg) · [Alle Messungen mit Position der Messspitzen](docs/messanleitung.md) · [Datenblätter und Berechnungen](docs/hardware-pruefung.md)
 
-Die violetten Markierungen zeigen, wo du misst. Die Anschlüsse am Board und am Wandler sind schematisch angeordnet. Beim **PC817 in Draufsicht** liegt die Markierung an Pin 1 oben links. Darunter liegt Pin 2, unten rechts Pin 3 und oben rechts Pin 4. Von der Lötseite siehst du die Pins spiegelverkehrt.
+Die violetten Markierungen zeigen, wo du misst. Die Anschlüsse am Board und am Wandler sind schematisch angeordnet. Im Anschlussplan liegt beim **PC817 in Draufsicht** die Markierung an Pin 1 oben links. Darunter liegt Pin 2, unten rechts Pin 3 und oben rechts Pin 4. Von der Lötseite siehst du die Pins spiegelverkehrt.
+
+### So sieht der Aufbau auf Lochraster aus
+
+Für den Aufbau auf der **5 × 7 cm großen Universalplatine** nimmst du die gleichen Bauteile und isolierten Draht. Links siehst du die Bauteile von oben. Drehe die Platine seitlich um, sodass USB-C oben bleibt. Jetzt kannst du auf der rechten Zeichnung jede Verbindung von Lötpunkt zu Lötpunkt verfolgen.
+
+[![Bestückung, gespiegelte Lötseite und zwölf Drahtverbindungen für den Wasserzähler](hardware/wz57/WZ57-Loetplan.png)](hardware/wz57/WZ57-Loetplan.png)
+
+[Großes Bild](hardware/wz57/WZ57-Loetplan.png) · [Lötanleitung mit allen Lochpositionen](hardware/wz57/README.md) · [Vier Seiten zum Ausdrucken](hardware/wz57/WZ57-Loetanleitung.pdf) · [KiCad, Gerber und Gehäuse](hardware/wz57/README.md#alternative-mit-gefertigter-leiterplatte)
+
+Der PC817 ist gegenüber dem Anschlussplan um 180° gedreht. Sein Punkt liegt auf der Platine **unten rechts an N15**. Lass Draht 12 zu GPIO4 bis nach dem Signaltest weg. Auf der alternativ gefertigten Platine bleibt stattdessen das zweite Bein von R3 frei. Beide Entwürfe haben keine eigene Sicherung.
 
 ### Darf der Wandler an den 5V-Pin?
 
@@ -226,6 +237,10 @@ Die Firmware puffert Schreibvorgänge für eine Minute. Bei einem Stromausfall k
 
 ## Häufige Fragen
 
+### Muss ich eine Platine fertigen lassen?
+
+Nein. Für den [Lochrasteraufbau](hardware/wz57/README.md) reicht die 5 × 7 cm große Platine aus einem passenden Set. Zähle vor dem Löten die runden Lötaugen und prüfe den Abstand der beiden Stiftleisten am ESP32. Die alternative KiCad-Platine erspart dir die zwölf Drahtverbindungen.
+
 ### Funktioniert das auch ohne Kamera?
 
 Ja, wenn der induktive Sensor die bewegliche Metallfläche zuverlässig erkennt. Ob das an deiner Wasseruhr klappt, zeigt der [Vergleich mit dem mechanischen Zähler](#6-am-wasserzähler-montieren-und-kalibrieren).
@@ -252,4 +267,4 @@ Die [GitHub Actions](.github/workflows/ci.yml) prüfen und kompilieren die Firmw
 
 Der Quellcode steht wie beim [Gaszähler](https://github.com/Ben1991/homeassistant-gaszaehler) unter [GPL-3.0-only mit Commons Clause v1.0](LICENSE). Wegen der Verkaufsbeschränkung gilt das Projekt als Source Available. Eine kommerzielle Lizenz kannst du mit Ben1991 vereinbaren. Für Code-Beiträge gilt die [CLA](CLA.md).
 
-**English summary.** This local ESPHome reader uses an ESP32-C3, an inductive NPN sensor and a PC817 to track water use, flow and estimated costs in Home Assistant. The board must support the converter load. Check the full supply range against the converter rating, including startup transients. For a 5.0 V maximum input, stay at or below 5.0 V. Verify output short-circuit protection separately. The Diehl ALTAIR is the target meter. The revised circuit, full V2 setup and actual pulse volume still require testing on the meter. See the [project overview](llms.txt).
+**English summary.** This local ESPHome reader uses an ESP32-C3, an inductive NPN sensor and a PC817 to track water use, flow and estimated costs in Home Assistant. The [50 × 70 mm perfboard guide and KiCad design](hardware/wz57/README.md) use the USB-powered board’s 5V pin without an onboard fuse on the carrier. Both are untested prototypes. The board must support the converter load. Check the full supply range against the converter rating, including startup transients. For a 5.0 V maximum input, stay at or below 5.0 V. Verify output short-circuit protection separately. The Diehl ALTAIR is the target meter. The revised circuit, full V2 setup and actual pulse volume still require testing on the meter. See the [project overview](llms.txt).

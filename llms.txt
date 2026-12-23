@@ -10,6 +10,7 @@ Development project: the old USB test firmware counted NPN sensor transitions on
 
 ## Documentation
 
+- [50 × 70 mm perfboard wiring, soldering guide, KiCad board and case](https://github.com/Ben1991/homeassistant-wasserzaehler/tree/main/hardware/wz57) — untested prototypes using the ESP32 5V pin with no fuse on the carrier.
 - [German setup guide and compatibility](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/README.md)
 - [ESPHome firmware (source of truth for settings and entities)](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/wasserzaehler.yaml)
 - [Entity reference](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/entitaeten.md)
