@@ -1,0 +1,41 @@
+name: WZ57 CAD
+on:
+  pull_request:
+    paths: ['hardware/wz57/**', '.github/workflows/wz57.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install KiCad and OpenSCAD
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends kicad openscad > /dev/null
+          kicad-cli version
+      - name: Check schematic and board
+        working-directory: hardware/wz57
+        run: |
+          mkdir -p export/gerber
+          kicad-cli sch export pdf -o export/Schaltplan.pdf WZ57.kicad_sch
+          kicad-cli sch export netlist -o export/WZ57.net WZ57.kicad_sch
+          kicad-cli pcb drc -o export/drc.txt WZ57.kicad_pcb
+          cat export/drc.txt
+          kicad-cli pcb drc --severity-error --exit-code-violations WZ57.kicad_pcb
+          kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,Edge.Cuts -o export/gerber/ WZ57.kicad_pcb
+          kicad-cli pcb export drill --excellon-separate-th -o export/gerber/ WZ57.kicad_pcb
+      - name: Render housing
+        working-directory: hardware/wz57
+        run: |
+          openscad -D 'part="base"' -o export/Boden.stl Gehaeuse.scad
+          openscad -D 'part="lid"' -o export/Deckel.stl Gehaeuse.scad
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: WZ57-Prototyp
+          path: hardware/wz57/export/
+          if-no-files-found: error
