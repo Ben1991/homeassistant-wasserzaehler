@@ -1,4 +1,8 @@
-# Wasserzähler auf einer 5 × 7 cm großen Platine
+# Wasserzähler auf Lochraster
+
+Neben der 5 × 7 cm Variante gibt es einen neuen [Lötplan für 4 × 6 cm mit 14 × 20 Löchern](Revision-C-4x6.md). Er nutzt dieselben Bauteile und lässt mindestens ein Loch zwischen unabhängigen Lötpunkten frei. Der Wandler wird bei dieser Variante separat und isoliert befestigt. Die folgende Anleitung und die KiCad-Platine beziehen sich auf Revision A.
+
+## Revision A auf einer 5 × 7 cm großen Platine
 
 Für neue Lochrasteraufbauten gibt es auch die [Revision B mit kürzeren Drahtwegen](Revision-B.md). Die folgende Anleitung und die KiCad-Platine beziehen sich auf Revision A.
 
