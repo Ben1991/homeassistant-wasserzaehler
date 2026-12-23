@@ -6,6 +6,14 @@ Diese Anordnung ist eine Alternative für neue Aufbauten auf 5 × 7 cm Lochraste
 
 ![Bestückung und gespiegelte Lötseite für Revision B](WZ57-RevB-Loetplan.png)
 
+## Wie klein darf die Platine sein?
+
+Für den gezeichneten Aufbau reicht eine 3 × 7 cm Platine nicht aus. Die belegten Lochmitten reichen von B bis R und von Zeile 1 bis 15. Bei 2,54 mm Raster sind das bereits 40,64 × 35,56 mm. Die schmale Seite von 30 mm ist damit zu kurz, auch wenn du die Platine um 90° drehst.
+
+Rechnerisch ergeben sich bei zusätzlich 2,54 mm Abstand von der äußersten Lochmitte zum jeweiligen Platinenrand etwa **46 × 41 mm**. Dafür müsste das belegte Lochfeld an den Rand einer passend gerasterten Platine verschoben und neu beschriftet werden. Die Zahl ist eine geometrische Untergrenze unter dieser Annahme. Der Wandler, USB-C-Stecker, Kabel und die Zugentlastung können mehr Platz brauchen.
+
+Für einen kleineren Aufbau kommt **5 × 5 cm** infrage, wenn mindestens 17 × 15 einzeln isolierte Rundaugen im 2,54-mm-Raster samt Rand vorhanden sind. Miss die Platine und die Module vor dem Kauf oder Löten nach. Bei unveränderter Beschriftung ab A brauchst du 18 Spalten. Die 5 × 7 cm Platine aus dem Plan bleibt die einfachere Wahl. Eine 3 × 7 cm Platine würde einen neu angeordneten und geprüften Lötplan erfordern.
+
 ## Abstand und Drahtwege
 
 Zwischen den Lötaugen verschiedener Bauteile und den einzelnen Drahtanschlüssen liegt im Plan mindestens eine freie Rasterposition. Das gilt auch bei diagonaler Nachbarschaft. **Ausnahmen sind die Stiftleisten des ESP32 und die benachbarten Pins des PC817.** Deren Abstände sind durch die Bauteile vorgegeben. Am selben Lötpunkt können außerdem mehrere Drähte zusammenkommen.
