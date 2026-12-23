@@ -82,11 +82,9 @@ Warte, bis die Firmware startet und im Log die WLAN-Verbindung erscheint. Notier
 
 Die violetten Markierungen zeigen, wo du misst. Die Anschlüsse am Board und am Wandler sind schematisch angeordnet. Im Anschlussplan liegt beim **PC817 in Draufsicht** die Markierung an Pin 1 oben links. Darunter liegt Pin 2, unten rechts Pin 3 und oben rechts Pin 4. Von der Lötseite siehst du die Pins spiegelverkehrt.
 
-### Kürzere Drahtwege für neue Lochrasteraufbauten
+### Lochraster-Alternativen
 
-Die [Revision B](hardware/wz57/Revision-B.md) setzt den Sensoranschluss näher an den Wandler und ordnet die Widerstände sowie den PC817 neu an. Die zwölf Drahtverbindungen haben rechnerisch rund 40 % weniger horizontale und vertikale Abstandssumme. Das Bild und die Lochpositionen findest du in der Anleitung. Die Variante ist noch nicht praktisch erprobt. Bereits aufgebaute Platinen nach Revision A können unverändert bleiben.
-
-Für Revision B beträgt das belegte Lochfeld bereits 40,64 × 35,56 mm. Eine 3 × 7 cm Platine reicht für diesen Plan deshalb nicht. Eine 5 × 5 cm Platine kommt nach Prüfung von Lochfeld und Modulmaßen infrage. Die [Maße und Annahmen](hardware/wz57/Revision-B.md#wie-klein-darf-die-platine-sein) stehen in der Anleitung.
+Die [Revision B](hardware/wz57/Revision-B.md) ordnet Sensor, Wandleranschlüsse, Widerstände und PC817 auf einer 5 × 7 cm Platine neu an. Die [Revision C](hardware/wz57/Revision-C-4x6.md) ist eine kompaktere Alternative für 4 × 6 cm mit 14 × 20 isolierten Lötaugen. Sie hält zwischen voneinander getrennten Lötpunkten mindestens ein freies Loch. Dafür muss der Wandler separat und isoliert in derselben Einhausung befestigt werden, da seine genaue Bauform nicht feststeht. Beide Varianten sind rechnerisch geprüft, aber noch nicht am realen Aufbau getestet.
 
 ### So sieht der Aufbau auf Lochraster aus
 
