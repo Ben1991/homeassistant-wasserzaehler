@@ -1,6 +1,6 @@
 # Weitere Einstellungen
 
-Die vollständige [Entitätenübersicht](entitaeten.md) erklärt Typen, Einheiten, Zustandsklassen, Diagnose und sinnvolle Anzeigenamen. Bestehende Entitätsnamen und IDs bleiben bei diesem Update erhalten.
+Die vollständige [Entitätenübersicht](entitaeten.md) erklärt Typen, Einheiten, Zustandsklassen, Diagnose und sinnvolle Anzeigenamen. Prüfe bei einem Update die [geänderten Sensornamen](anzeigenamen.md).
 
 ## Verbrauch, Kosten und Jahresabrechnung
 
@@ -12,7 +12,7 @@ Die 7-/30-Tage-Durchschnitte werden in m³/Tag (m³/d) dargestellt und beziehen 
 
 Preis pro m³ = Trinkwasserpreis + Abwasserpreis. Laufende Periodenkosten = gemessene Menge × Preis + anteiliger Grundpreis. Der Grundpreis wird beim Tag und Monat entsprechend dem bisherigen Kalenderzeitraum berücksichtigt. Der Vormonat enthält den vollen monatlichen Grundpreis. Der Tarif-Schalter muss gesetzt sein; eine nachträgliche Preisänderung berechnet alle dargestellten Periodenkosten neu. Separate Abwasserzähler, Gartenwasserbefreiungen, gestaffelte Tarife, Niederschlagswasser und abweichende Abrechnungsregeln sind nicht modelliert. Erfasse geeignete Fixkosten in der monatlichen Grundgebühr.
 
-Die Vertragsabrechnung setzt eine gültige Startangabe (JJJJ-MM-TT) sowie den damaligen Stand voraus. Die Abrechnungsmenge ist die Differenz zum aktuellen Stand, die Jahresfixkosten werden nach Zeitanteil zugerechnet. Die Abrechnungsdauer beträgt ein Jahr; bei Beginn am 29. Februar wird im Folgejahr der 28. Februar verwendet. Die Prognose ist zunächst der eingegebene Referenzverbrauch, nach mindestens 30 Tagen die lineare Hochrechnung des beobachteten Vertragsverbrauchs. Sie berücksichtigt weder Saisonalität noch Urlaubs-/Gartenverbrauch; bei Änderungen des Haushalts kann sie abweichen. Bei unbekannter Referenz und weniger als 30 Tagen wird keine Prognose angezeigt.
+Die Vertragsabrechnung setzt eine gültige Startangabe (JJJJ-MM-TT) sowie den damaligen Stand voraus. Die Abrechnungsmenge ist die Differenz zum aktuellen Stand, die Jahresfixkosten werden nach Zeitanteil zugerechnet. Die Abrechnungsdauer beträgt ein Jahr; bei Beginn am 29. Februar wird im Folgejahr der 28. Februar verwendet. In den ersten 30 Tagen ab Vertragsbeginn verwendet die Prognose den höheren Wert aus positivem Referenzverbrauch und bisherigem Vertragsverbrauch. Ab 30 verstrichenen Tagen rechnet sie den bisherigen Vertragsverbrauch linear hoch. Sie berücksichtigt weder Saisonalität noch Urlaubs-/Gartenverbrauch; bei Änderungen des Haushalts kann sie abweichen. Bei unbekannter Referenz und weniger als 30 Tagen wird keine Prognose angezeigt.
 
 Die erwartete Abschlagssumme besteht aus aktuell gezahlten Beträgen plus noch offenen Abschlägen zum eingestellten Betrag. Eine manuelle Eingabe ersetzt keine Bankverbindung. Der empfohlene Abschlag verteilt die geschätzten Jahreskosten auf die eingestellte Anzahl Zahlungen. Aktueller Saldo = Abrechnungskosten minus gezahlte Beträge. Prognostizierter Saldo = Jahreskosten minus erwartete Zahlungssumme; positive Beträge bedeuten rechnerische Nachzahlung, negative Guthaben. Aktualisiere bei einer neuen Rechnung Startdatum, Ausgangsstand und geleistete Zahlungen.
 
@@ -20,11 +20,11 @@ Die erwartete Abschlagssumme besteht aus aktuell gezahlten Beträgen plus noch o
 
 | Einstellung | Beispiel / Voreinstellung |
 |---|---|
-| Tagesverbrauchslimit | 1 m³ pro Tag |
-| Durchfluss-Warnschwelle | 30 L/min |
-| Dauerverbrauch | 30 Minuten; die maximale Impulspause beträgt 120 s. Bei größeren Pausen wird die Dauer zurückgesetzt. |
-| WLAN schwach | −80 dBm |
-| Abschlag fast erreicht | 80 % des Monatsabschlags |
+| Tagesverbrauchslimit | Mehr als 1 m³ pro Tag |
+| Durchfluss-Warnschwelle | Mehr als 30 L/min |
+| Dauerverbrauch | Ab 30 Minuten. Eine Pause ab 120 s beendet den Vorgang. |
+| WLAN schwach | Unter −80 dBm |
+| Abschlag fast erreicht | Ab 80 % des Monatsabschlags |
 | Nachzahlungsprognose | mehr als 50 EUR |
 
 Setze die Verbrauchswarnschwellen passend zu eurem Haushalt. 0 deaktiviert die jeweilige Verbrauchs-/Nachzahlungswarnung (nicht WLAN); auch die Abschlag-Vorwarnung kann mit 0 deaktiviert werden. Dauerverbrauch ist ein Hinweis auf wiederkehrende Impulse, kein verlässlicher Leckdetektor. Besonders langsam tropfende Entnahmestellen können unerkannt bleiben. Ein Offline-Gerät kann selbst keine Warnung senden.
