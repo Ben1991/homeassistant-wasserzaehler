@@ -31,7 +31,7 @@ Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Die Amazon-Links �
 | [5-V-auf-12-V-Step-up-Wandler](https://www.amazon.de/s?k=5V+12V+Step+Up+DC+Wandler&tag=bema19910e-21) | Der Wandler muss zur tatsächlichen Versorgung einschließlich ihrer Toleranzen passen und auch unter Last stabile 12 V liefern. Wähle ein Modell mit dokumentiertem Schutz bei einem Kurzschluss am Ausgang. |
 | [PC817 DIP-4](https://www.amazon.de/s?k=PC817+DIP4&tag=bema19910e-21) | Verwende einen einzelnen Optokoppler mit vier Beinen. Fertige Module können anders beschaltet sein. |
 | [Widerstände 1,5 kΩ, 10 kΩ und 1 kΩ](https://www.amazon.de/s?k=Metallfilm+Widerstand+Sortiment+1%2F4W&tag=bema19910e-21) | Du brauchst je einen Widerstand mit mindestens 0,25 W. R1 begrenzt den LED-Strom, R2 hält den Eingang im Ruhezustand auf 3,3 V und R3 liegt in Reihe zu GPIO4. |
-| [Lochrasterset mit 5 × 7 cm bei Amazon](https://www.amazon.de/s?k=Lochrasterplatine+2x8+3x7+4x6+5x7+12+St%C3%BCck+2%2C54&tag=bema19910e-21) oder [BerryBase PBS-DS-57](https://www.berrybase.de/lochrasterplatine-doppelseitig-5x7cm-10-stueck) | Für den [Lötplan](hardware/wz57/README.md) brauchst du eine doppelseitige Platine mit 18 × 24 einzelnen, durchkontaktierten Lötaugen im Raster 2,54 mm. Vergleiche das Lochbild vor dem Kauf. |
+| [Lochrasterset mit mehreren Größen bei Amazon](https://www.amazon.de/s?k=Lochrasterplatine+2x8+3x7+4x6+5x7+12+St%C3%BCck+2%2C54&tag=bema19910e-21) oder [BerryBase PBS-DS-57](https://www.berrybase.de/lochrasterplatine-doppelseitig-5x7cm-10-stueck) | Revision A und B verwenden 5 × 7 cm mit 18 × 24 Lötaugen. Revision C passt auf 4 × 6 cm mit 14 × 20 Lötaugen. In allen Fällen müssen die einzelnen Lötaugen durchkontaktiert und voneinander isoliert sein. Zähle das Lochfeld vor dem Kauf. |
 | [Jumperkabel](https://www.amazon.de/s?k=Dupont+Jumperkabel&tag=bema19910e-21), [USB-C-Datenkabel und 5-V-USB-C-Netzteil](https://www.amazon.de/s?k=USB-C+Netzteil+5V&tag=bema19910e-21) | Zum Flashen brauchst du ein Datenkabel. Für den Betrieb ist ein 5-V-Netzteil mit 2 A ein Richtwert. Prüfe die Belastbarkeit von Kabel, Board und Wandler separat. |
 | [Multimeter](https://www.amazon.de/s?k=Multimeter+Gleichspannung&tag=bema19910e-21), [Lötzubehör](https://www.amazon.de/s?k=L%C3%B6tstation+Elektronik&tag=bema19910e-21), [Schrumpfschlauch](https://www.amazon.de/s?k=Schrumpfschlauch+Sortiment&tag=bema19910e-21) | Für die Tests brauchst du eine geeignete Strombegrenzung für 5 V, eine trockene, nichtleitende Unterlage und isolierte Messspitzen. |
 | [Kunststoffgehäuse](https://www.amazon.de/s?k=Kunststoff+Elektronikgeh%C3%A4use&tag=bema19910e-21), [Montageband](https://www.amazon.de/s?k=abnehmbares+doppelseitiges+Montageband&tag=bema19910e-21) | Schütze die Elektronik vor Feuchte und sichere die Kabel gegen Zug. |
@@ -84,21 +84,29 @@ Die violetten Markierungen zeigen, wo du misst. Die Anschlüsse am Board und am 
 
 ### Lochraster-Alternativen
 
-Die [Revision B](hardware/wz57/Revision-B.md) ordnet Sensor, Wandleranschlüsse, Widerstände und PC817 auf einer 5 × 7 cm Platine neu an. Die [Revision C](hardware/wz57/Revision-C-4x6.md) ist eine kompaktere Alternative für 4 × 6 cm mit 14 × 20 isolierten Lötaugen. Sie hält zwischen voneinander getrennten Lötpunkten mindestens ein freies Loch. Dafür muss der Wandler separat und isoliert in derselben Einhausung befestigt werden, da seine genaue Bauform nicht feststeht. Beide Varianten sind rechnerisch geprüft, aber noch nicht am realen Aufbau getestet.
+Es gibt drei Lochrasterpläne mit derselben elektrischen Schaltung. Die Koordinaten und Drahtwege sind je Revision unterschiedlich. Nutze für deinen Aufbau nur die zu deiner Grafik gehörende Anleitung.
 
-### So sieht der Aufbau auf Lochraster aus
+| Revision | Platine und Lochfeld | Schwerpunkt | Anleitung |
+|---|---|---|---|
+| A | 5 × 7 cm, 18 × 24 Löcher | Ursprünglicher Plan mit Wandler auf der Trägerplatine | [Revision A und Lötanleitung](hardware/wz57/README.md) |
+| B | 5 × 7 cm, 18 × 24 Löcher | Kürzere Drahtwege und mindestens ein freies Loch zwischen getrennten Lötpunkten | [Revision B](hardware/wz57/Revision-B.md) |
+| C | 4 × 6 cm, 14 × 20 Löcher | Kompakter Aufbau; Wandler separat und isoliert befestigt | [Revision C](hardware/wz57/Revision-C-4x6.md) |
 
-Für den Aufbau auf der **5 × 7 cm großen Universalplatine** nimmst du die gleichen Bauteile und isolierten Draht. Links siehst du die Bauteile von oben. Drehe die Platine seitlich um, sodass USB-C oben bleibt. Jetzt kannst du auf der rechten Zeichnung jede Verbindung von Lötpunkt zu Lötpunkt verfolgen.
+Die Lochrasterpläne sind rechnerisch auf ihre Rasterpositionen geprüft, aber noch nicht an realen Platinen aufgebaut oder unter Spannung getestet. Revision C lässt ein freies Loch zwischen unterschiedlichen Lötpunkten, auch diagonal. Die engen Bauteilpins am ESP32 und PC817 sind konstruktive Ausnahmen.
 
-[![Bestückung, gespiegelte Lötseite und zwölf Drahtverbindungen für den Wasserzähler](hardware/wz57/WZ57-Loetplan.png)](hardware/wz57/WZ57-Loetplan.png)
+### Revision C auf 4 × 6 cm
 
-[Großes Bild](hardware/wz57/WZ57-Loetplan.png) · [Lötanleitung mit allen Lochpositionen](hardware/wz57/README.md) · [Vier Seiten zum Ausdrucken](hardware/wz57/WZ57-Loetanleitung.pdf) · [KiCad, Gerber und Gehäuse](hardware/wz57/README.md#alternative-mit-gefertigter-leiterplatte)
+Die Grafik zeigt die Bestückungsseite von oben und die gespiegelte Lötseite. USB-C bleibt beim Umdrehen oben. Rechts sind der externe GTIWUNG-Wandler und der Heschen-Sensor mit ihren Adern separat gezeichnet.
 
-Der PC817 ist gegenüber dem Anschlussplan um 180° gedreht. Sein Punkt liegt auf der Platine **unten rechts an N15**. Lass Draht 12 zu GPIO4 bis nach dem Signaltest weg. Auf der alternativ gefertigten Platine bleibt stattdessen das zweite Bein von R3 frei. Beide Entwürfe haben keine eigene Sicherung.
+[![Revision C für 4 × 6 cm mit Bestückungsseite, gespiegelter Lötseite, externem Wandler und Heschen-Sensor](hardware/wz57/WZ57-RevC-4x6.svg)](hardware/wz57/WZ57-RevC-4x6.svg)
 
-### Wie löte ich die Drähte auf die Lochrasterplatine?
+[Revision C in voller Größe](hardware/wz57/WZ57-RevC-4x6.svg) · [Revision B als PNG](hardware/wz57/WZ57-RevB-Loetplan.png) · [Revision A als PNG](hardware/wz57/WZ57-Loetplan.png) · [Lochpositionen und Lötanleitung](hardware/wz57/README.md)
 
-Die farbigen Linien im Lötplan stehen für isolierte Drähte. Für H1 nach K7 lötest du beispielsweise je ein Drahtende an jedes der beiden Lötaugen. An gemeinsamen Punkten wie M7, Q7 und K15 kann es eng werden. Zwei Drahtenden dürfen nur gemeinsam ins Loch, wenn sie ohne Druck passen und sauber verlötet werden können. Am besten nutzt du ein freies Nachbarloch mit einer kurzen Drahtbrücke zum vorgesehenen Lötpunkt. Die [Lötanleitung](hardware/wz57/README.md#lötpunkte-ohne-bauteil-verbinden) zeigt passende Beispiele. Ziehe vor dem Löten USB-C ab.
+### Wie verbinde ich Lötpunkte ohne Bauteil?
+
+Die farbigen Linien in den Plänen sind isolierte Drähte. Löte nur die blanken Enden an die angegebenen Lötaugen. Die Isolierung bleibt auf dem Draht und an Kreuzungen erhalten. USB-C muss vor jeder Lötänderung abgezogen sein.
+
+An gemeinsamen Punkten dürfen mehrere Drahtenden nebeneinander am Ring des Lötauges verlötet werden, wenn sie sich ohne Druck sauber unterbringen lassen. Bei Revision C kommen an I3 zwei GND-Drähte zum selben Ring, während der ESP32-Pin bereits im Loch sitzt. Die beiden Drahtenden werden auf der Lötseite nebeneinander angelötet und nicht zusätzlich durch das belegte Loch gesteckt. Prüfe mit Lupe, dass kein Zinn I2 oder I4 berührt. Wenn ein Pad für mehrere Enden zu eng ist, nutze nur die im jeweiligen Revisionsplan beschriebene isolierte Abzweigung oder das vorgesehene Hilfsloch.
 
 ### Darf der Wandler an den 5V-Pin?
 
@@ -247,7 +255,7 @@ Die Firmware puffert Schreibvorgänge für eine Minute. Bei einem Stromausfall k
 
 ### Muss ich eine Platine fertigen lassen?
 
-Nein. Für den [Lochrasteraufbau](hardware/wz57/README.md) reicht die 5 × 7 cm große Platine aus einem passenden Set. Zähle vor dem Löten die runden Lötaugen und prüfe den Abstand der beiden Stiftleisten am ESP32. Die alternative KiCad-Platine erspart dir die zwölf Drahtverbindungen.
+Nein. Du kannst einen der [drei Lochrasterpläne](#lochraster-alternativen) verwenden. Revision A und B brauchen 5 × 7 cm mit 18 × 24 Lötaugen. Die kompakte Revision C braucht 4 × 6 cm mit 14 × 20 Lötaugen und einen separat befestigten Wandler. Zähle die Lötaugen und prüfe den Pinabstand deines ESP32 vor dem Löten.
 
 ### Funktioniert das auch ohne Kamera?
 

@@ -10,7 +10,10 @@ Development project: the old USB test firmware counted NPN sensor transitions on
 
 ## Documentation
 
-- [50 × 70 mm perfboard wiring, soldering guide, KiCad board and case](https://github.com/Ben1991/homeassistant-wasserzaehler/tree/main/hardware/wz57) — untested prototypes using the ESP32 5V pin with no fuse on the carrier.
+- [Perfboard layout A, 50 × 70 mm with 18 × 24 isolated pads](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/hardware/wz57/README.md) — original routing and solder guide.
+- [Perfboard layout B, 50 × 70 mm with shorter wire runs](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/hardware/wz57/Revision-B.md) — separate coordinate plan; at least one free hole between different solder points, with component-pin exceptions.
+- [Perfboard layout C, 40 × 60 mm with 14 × 20 isolated pads](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/hardware/wz57/Revision-C-4x6.md) — compact plan with a separately insulated GTIWUNG converter. Its SVG shows the Heschen sensor leads: brown to M13 / OUT+, blue to N10 / OUT−, and black to H13 / PC817 pin 2. Two GND wires share the I3 annular pad alongside the ESP32 pin.
+- These are distinct, untested prototype layouts. Coordinates are not interchangeable. The hardware has no additional fuse; follow the measurement and safety documents before energizing.
 - [German setup guide and compatibility](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/README.md)
 - [ESPHome firmware (source of truth for settings and entities)](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/wasserzaehler.yaml)
 - [Entity reference](https://github.com/Ben1991/homeassistant-wasserzaehler/blob/main/docs/entitaeten.md)

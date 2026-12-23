@@ -1,10 +1,19 @@
 # Wasserzähler auf Lochraster
 
-Neben der 5 × 7 cm Variante gibt es einen neuen [Lötplan für 4 × 6 cm mit 14 × 20 Löchern](Revision-C-4x6.md). Er nutzt dieselben Bauteile und lässt mindestens ein Loch zwischen unabhängigen Lötpunkten frei. Der Wandler wird bei dieser Variante separat und isoliert befestigt. Die folgende Anleitung und die KiCad-Platine beziehen sich auf Revision A.
+In diesem Ordner liegen drei Lochrasterpläne für dieselbe Schaltung. Wähle die passende Platine und folge nur den Lochkoordinaten der dazugehörigen Revision. Die Koordinaten sind zwischen den Plänen nicht austauschbar.
 
+| Revision | Lochrasterplatine | Besondere Merkmale | Anleitung |
+|---|---|---|---|
+| A | 5 × 7 cm, 18 × 24 einzelne Lötaugen | Ursprünglicher Aufbau, Wandler auf isolierter Unterlage | Diese Seite |
+| B | 5 × 7 cm, 18 × 24 einzelne Lötaugen | Kürzere Drahtwege, Abstand zwischen getrennten Lötpunkten | [Revision B](Revision-B.md) |
+| C | 4 × 6 cm, 14 × 20 einzelne Lötaugen | Mindestens ein freies Loch zwischen unterschiedlichen Lötpunkten; Wandler separat befestigt | [Revision C](Revision-C-4x6.md) |
+
+Alle Varianten benötigen einzeln isolierte, durchkontaktierte Lötaugen im 2,54-mm-Raster. Die Pläne wurden rechnerisch geprüft, aber nicht an realen Platinen aufgebaut oder unter Spannung getestet. Bauteile und Versorgung daher vor dem Einschalten entsprechend der [Hardwareprüfung](../../docs/hardware-pruefung.md) prüfen.
+
+[Revision C mit Sensor und externem Wandler ansehen](WZ57-RevC-4x6.svg)
 ## Revision A auf einer 5 × 7 cm großen Platine
 
-Für neue Lochrasteraufbauten gibt es auch die [Revision B mit kürzeren Drahtwegen](Revision-B.md). Die folgende Anleitung und die KiCad-Platine beziehen sich auf Revision A.
+Dieser Abschnitt beschreibt Revision A. Für kürzere Drahtwege nutze [Revision B](Revision-B.md). Für 4 × 6 cm gibt es [Revision C](Revision-C-4x6.md), deren Wandler separat montiert wird. Die KiCad-Platine und der folgende Aufbau gehören zu Revision A.
 
 Nimm aus dem gemischten Lochrasterset die **5 × 7 cm** große Platine. Der ESP32 sitzt oben links, damit du das USB-C-Kabel von oben einstecken kannst. Rechts daneben sitzt der Wandler. Unten kommen die drei Adern des Sensors an. Für diese Variante brauchst du keine Leiterplatte fertigen zu lassen.
 
