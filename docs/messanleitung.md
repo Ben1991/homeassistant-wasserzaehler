@@ -8,7 +8,7 @@ Die gestrichelte Strecke zwischen R3 und GPIO4 bleibt bis Stufe D offen. Die vio
 
 ## Wann kommt welche Messung?
 
-Prüfe zuerst [Stromversorgung und Kurzschlussschutz](hardware-pruefung.md#stromversorgung-und-kurzschlussschutz). Für B1, C1 und C8 gilt der Bereich 4,75 bis 5,25 V nur mit einem [dafür spezifizierten Wandler](hardware-pruefung.md#welcher-wandler-passt). Schließe kein Modul mit einer Eingangsgrenze von 5,0 V an diese Versorgung an. Ein USB-Netzteil mit 2 A schützt die Leiterbahn zum Wandler nicht automatisch. Die Prüfungen am vollständigen Aufbau setzen eine geeignete strombegrenzte 5-V-Versorgung über USB-C voraus. Ist die Belastbarkeit des Boardanschlusses oder der Schutz bei einem Kurzschluss am Wandlerausgang ungeklärt, hier stoppen.
+Prüfe zuerst [Stromversorgung und Kurzschlussschutz](hardware-pruefung.md#stromversorgung-und-kurzschlussschutz). Die Tabellen für B1, C1 und C8 beziehen sich auf die [GTIWUNG-Variante mit maximal 5,0 V Eingang](hardware-pruefung.md#welcher-wandler-passt). Prüfe die Quelle vor dem Anschluss des Wandlers. Toleranz, Messunsicherheit und Einschaltspitzen dürfen nicht dazu führen, dass der Eingang mehr als 5,0 V sieht. Ein USB-Netzteil mit 2 A schützt die Leiterbahn zum Wandler nicht automatisch. Die Prüfungen am vollständigen Aufbau setzen eine geeignete strombegrenzte 5-V-Versorgung über USB-C voraus. Ist die Belastbarkeit des Boardanschlusses oder der Schutz bei einem Kurzschluss am Wandlerausgang ungeklärt, hier stoppen.
 
 Arbeite die [Aufbauanleitung](../README.md#4-aufbau-und-messungen) in dieser Reihenfolge ab. Die Firmware wird vorher auf dem losen ESP32 installiert.
 
@@ -79,10 +79,10 @@ ESP32, Sensor und Optokoppler noch nicht anschließen. Wandler über die strombe
 
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
-| B1 | V⎓, 20 V | M2 IN− | M1 IN+ | +4,75 bis +5,25 V |
+| B1 | V⎓, 20 V | M2 IN− | M1 IN+ | +4,75 bis +5,00 V |
 | B2 | V⎓, 20 V | M4 OUT− | M3 OUT+ | +11,5 bis +12,5 V; Ziel 12,0 V |
 
-Die Bereiche für B bis D sind Prüfziele dieses Aufbaus. Sie beschreiben keine garantierten Toleranzen beliebiger Boards oder Wandler. Bei negativem oder falschem Wert ausschalten, Polung und Wandler prüfen. Bei einstellbarem Wandler nach Herstelleranleitung einstellen. Erst stromlos die restliche Schaltung anschließen. Das freie Ende von R3 bleibt von GPIO4 getrennt.
+Die Bereiche für B bis D sind Prüfziele dieses Aufbaus. Nur wenn Wandler, Board und übriger Versorgungspfad dafür ausgelegt sind, darf bei B1, C1 und C8 der weitere Projektbereich von 4,75 bis 5,25 V verwendet werden. Sie beschreiben keine garantierten Toleranzen beliebiger Boards oder Wandler. Bei negativem oder falschem Wert ausschalten, Polung und Wandler prüfen. Bei einstellbarem Wandler nach Herstelleranleitung einstellen. Erst stromlos die restliche Schaltung anschließen. Das freie Ende von R3 bleibt von GPIO4 getrennt.
 
 ## 4. Stufe C – vollständiger Aufbau ohne GPIO4-Verbindung
 
@@ -90,14 +90,14 @@ Erst nach A1 bis A22 und B1 bis B2 die strombegrenzte 5-V-Versorgung über USB-C
 
 | Messung | Multimeter | Schwarz | Rot | Sollwert |
 |---|---|---|---|---|
-| C1 | V⎓, 20 V | M6 ESP-GND | M5 ESP-5V | +4,75 bis +5,25 V über USB-C |
+| C1 | V⎓, 20 V | M6 ESP-GND | M5 ESP-5V | +4,75 bis +5,00 V über USB-C |
 | C2 | V⎓, 20 V | M11 Sensor Blau | M10 Sensor Braun | +11,5 bis +12,5 V |
 | C3 | V⎓, 20 V | M6 ESP-GND | M7 ESP-3V3 | +3,15 bis +3,45 V; tatsächlichen Wert notieren |
 | C4 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Ohne Metall: mindestens 2,8 V, höchstens gemessene 3V3-Spannung (Messgerätetoleranz beachten) |
 | C5 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Mit Metall 0 V bis unter 0,5 V |
 | C6 | V⎓, 20 V | M6 ESP-GND | M8 PC817 Pin 4 | Metall weg: wie C4; C5/C6 fünfmal wiederholen |
 | C7 | V⎓, 20 V | M6 ESP-GND | Freies Ende von R3, von GPIO4 getrennt | Ohne Metall wie C4, mit Metall wie C5. Beide Zustände fünfmal prüfen. |
-| C8 | V⎓, 20 V | M2 Wandler IN− | M1 Wandler IN+ | Unter Last mit und ohne Metall 4,75 bis 5,25 V und innerhalb der Wandler-Spezifikation |
+| C8 | V⎓, 20 V | M2 Wandler IN− | M1 Wandler IN+ | Unter Last mit und ohne Metall 4,75 bis 5,00 V |
 
 Kontrolliere auch C1 bis C3 in beiden Schaltzuständen. Für C7 die Messklemme am freien R3-Ende stromlos befestigen, gegen Abrutschen sichern und von GPIO4 fernhalten. Nach der Messung stromlos wieder isolieren. Schon vor dem ersten Anschluss an GPIO4 müssen auch kurze Spannungsspitzen am freien Ende fachkundig per Oszilloskop geprüft werden. Der Messwert muss zwischen GND und der jeweils anliegenden 3V3-Spannung bleiben.
 
