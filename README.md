@@ -84,7 +84,7 @@ Die violetten Markierungen zeigen, wo du misst. Die Anschlüsse am Board und am 
 
 ### Kürzere Drahtwege für neue Lochrasteraufbauten
 
-Die [Revision B](hardware/wz57/Revision-B.md) setzt den Sensoranschluss näher an den Wandler und ordnet die Widerstände sowie den PC817 neu an. Die zwölf Drahtverbindungen haben rechnerisch rund 48 % weniger horizontale und vertikale Abstandssumme. Das Bild und die Lochpositionen findest du in der Anleitung. Die Variante ist noch nicht praktisch erprobt. Bereits aufgebaute Platinen nach Revision A können unverändert bleiben.
+Die [Revision B](hardware/wz57/Revision-B.md) setzt den Sensoranschluss näher an den Wandler und ordnet die Widerstände sowie den PC817 neu an. Die zwölf Drahtverbindungen haben rechnerisch rund 40 % weniger horizontale und vertikale Abstandssumme. Das Bild und die Lochpositionen findest du in der Anleitung. Die Variante ist noch nicht praktisch erprobt. Bereits aufgebaute Platinen nach Revision A können unverändert bleiben.
 
 ### So sieht der Aufbau auf Lochraster aus
 

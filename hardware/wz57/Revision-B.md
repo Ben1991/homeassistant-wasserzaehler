@@ -1,16 +1,20 @@
-# Lochraster mit kürzeren Wegen · Revision B
+# Lochraster mit Abstand zwischen Lötaugen · Revision B
 
-Diese Anordnung ist eine Alternative für neue Aufbauten auf 5 × 7 cm Lochraster mit 18 × 24 einzelnen, durchkontaktierten Lötaugen im Raster 2,54 mm. Die Bauteile und die elektrische Schaltung bleiben gleich. Die [Revision A](README.md) und die dort beschriebene KiCad-Platine bleiben unverändert. Wenn du bereits nach A gelötet hast, musst du nichts umbauen.
+Diese Anordnung ist eine Alternative für neue Aufbauten auf 5 × 7 cm Lochraster mit 18 × 24 einzelnen, durchkontaktierten Lötaugen im Raster 2,54 mm. Die elektrische Schaltung bleibt gleich. Die [Revision A](README.md) und die dort beschriebene KiCad-Platine bleiben unverändert. Wenn du bereits nach A gelötet hast, musst du nichts umbauen.
 
 [Großes Bild als PNG](WZ57-RevB-Loetplan.png) · [Vektorgrafik](WZ57-RevB-Loetplan.svg) · [Zeichenskript](zeichne_loetplan_b.py)
 
 ![Bestückung und gespiegelte Lötseite für Revision B](WZ57-RevB-Loetplan.png)
 
-## Was sich verbessert
+## Abstand und Drahtwege
 
-Der Sensoranschluss liegt jetzt rechts am Rand nahe beim Wandler. Die Widerstände und der PC817 sitzen näher an ihren jeweiligen Anschlüssen. Bei zwölf Verbindungen sinkt die Summe der horizontalen und vertikalen Abstände zwischen den Lötpunkten von 109 auf 57 Rasterabstände, also von rund 277 auf 145 mm. Das sind etwa 48 % weniger nach diesem Vergleichsmaß. Die tatsächlichen Drahtlängen hängen von Führung, Biegungen und Lötzugabe ab.
+Zwischen den Lötaugen verschiedener Bauteile und den einzelnen Drahtanschlüssen liegt im Plan mindestens eine freie Rasterposition. Das gilt auch bei diagonaler Nachbarschaft. **Ausnahmen sind die Stiftleisten des ESP32 und die benachbarten Pins des PC817.** Deren Abstände sind durch die Bauteile vorgegeben. Am selben Lötpunkt können außerdem mehrere Drähte zusammenkommen.
 
-Die Anordnung wurde anhand der Netzverbindungen geprüft. Die konkreten Modulabmessungen, mechanische Passung und das Verhalten unter Spannung wurden noch nicht am realen Aufbau geprüft. Vergleiche deshalb vor dem Löten die Stiftabstände und den Platz für Wandler und Kabel. Der Wandler wird isoliert befestigt und mit vier kurzen Litzen an K7, M7, O7 und Q7 angeschlossen. Die Lage seiner eigenen Pins kann abweichen.
+Löte an den engen Pinreihen sparsam und prüfe mit einer Lupe auf Brücken. Zwei Drähte müssen nicht gemeinsam durch ein Loch passen. Du kannst einen dünnen Draht auf der Lötseite am vorhandenen Lötauge befestigen, wenn dort Platz ist und der Draht gegen Zug gesichert ist. Alternativ kannst du die Drähte vorab zu einer isolierten Abzweigung verbinden. Halte die blanken Stellen vollständig bedeckt.
+
+Der Sensoranschluss liegt jetzt rechts am Rand nahe beim Wandler. Bei zwölf Verbindungen sinkt die Summe der horizontalen und vertikalen Abstände zwischen den Lötpunkten von 109 auf 65 Rasterabstände, also von rund 277 auf 165 mm. Das sind etwa 40 % weniger nach diesem Vergleichsmaß. Die tatsächlichen Drahtlängen hängen von Führung und Lötzugabe ab.
+
+Die Anordnung wurde anhand der Netzverbindungen und Rasterabstände geprüft. Die konkreten Modulabmessungen, mechanische Passung und das Verhalten unter Spannung wurden noch nicht am realen Aufbau geprüft. Vergleiche vor dem Löten die Stiftabstände und den Platz für Wandler und Kabel. Der Wandler wird isoliert befestigt und mit vier kurzen Litzen an K7, M7, O7 und Q7 angeschlossen. Die Lage seiner eigenen Pins kann abweichen.
 
 ## Bauteile von oben
 
@@ -18,14 +22,14 @@ Halte USB-C oben. A1 ist das erste runde Lötauge oben links. Die länglichen Ra
 
 | Bauteil | Lötaugen | Anschluss |
 |---|---|---|
-| R1 1,5 kΩ | Q8 und Q12 | Strombegrenzung der PC817-LED |
-| R2 10 kΩ | H9 und H13 | Pull-up auf 3,3 V |
+| R1 1,5 kΩ | N15 und R15 | Strombegrenzung der PC817-LED |
+| R2 10 kΩ | H10 und H14 | Pull-up auf 3,3 V |
 | R3 1 kΩ | J9 und J13 | In Reihe zu GPIO4 |
-| PC817 DIP-4 | P13, P12, M12, M13 | Pin 1, 2, 3, 4 in dieser Reihenfolge |
+| PC817 DIP-4 | O12, O11, L11, L12 | Pin 1, 2, 3, 4 in dieser Reihenfolge |
 | Wandler | K7, M7, O7, Q7 | IN+, IN−, OUT−, OUT+ |
-| Sensor | R9, R11, R13 | Blau, Braun, Schwarz |
+| Sensor | R9, R11, R13 | Blau, Schwarz, Braun |
 
-Der Punkt am PC817 liegt von oben gesehen unten rechts bei P13. Biege die Widerstandsbeine passend auf 10,16 mm Lochabstand. Prüfe, dass die Körper und Leitungen Platz haben. Der Sensoranschluss liegt am rechten Rand. Sichere das Kabel außerhalb der Lötstellen gegen Zug.
+Der Punkt am PC817 liegt von oben gesehen unten rechts bei O12. Biege die Widerstandsbeine passend auf 10,16 mm Lochabstand. Prüfe, dass die Körper und Leitungen Platz haben. Sichere das Sensorkabel außerhalb der Lötstellen gegen Zug.
 
 ## Unterseite verdrahten
 
@@ -35,18 +39,18 @@ Drehe die Platine seitlich um. USB-C bleibt oben, A1 liegt nun rechts. Löte iso
 |---|---|---|
 | 01 | H1 | K7 |
 | 02 | H2 | M7 |
-| 03 | M7 | M12 |
+| 03 | M7 | L11 |
 | 04 | O7 | R9 |
-| 05 | Q7 | Q8 |
-| 06 | Q8 | R11 |
-| 07 | Q12 | P13 |
-| 08 | R13 | P12 |
-| 09 | H3 | H9 |
-| 10 | H13 | J13 |
-| 11 | J13 | M13 |
+| 05 | Q7 | R13 |
+| 06 | R13 | R15 |
+| 07 | N15 | O12 |
+| 08 | R11 | O11 |
+| 09 | H3 | H10 |
+| 10 | H14 | J13 |
+| 11 | J13 | L12 |
 | 12 | J9 | H4 |
 
-Draht 12 bleibt bis nach der Signalprüfung weg. M7, Q8 und J13 haben mehrere Anschlüsse am selben Lötpunkt. Verteile bei Platzmangel die Enden auf freie Nachbarlöcher und verbinde diese mit kurzen isolierten Drahtbrücken. Beispielsweise kannst du bei M7 das Loch L7, bei Q8 das Loch P8 und bei J13 das Loch I13 verwenden. Die Zusatzbrücken sind nicht eingezeichnet. Prüfe, dass die Löcher tatsächlich frei sind. Stopfe keine mehreren Litzen und Bauteilbeine in ein zu kleines Loch.
+Draht 12 bleibt bis nach der Signalprüfung weg. M7, R13 und J13 haben mehrere Anschlüsse am selben Lötpunkt. Wenn ein Lötauge zu voll wird, verteile die Enden auf freie Lötaugen mit Abstand und verbinde sie mit einer kurzen isolierten Drahtbrücke. Prüfe dabei die Abstände zu allen anderen belegten Löchern. Zusätzliche Brücken sind im Bild nicht eingezeichnet. Stopfe keine mehreren Litzen und Bauteilbeine in ein zu kleines Loch.
 
 ## Prüfen
 
@@ -59,8 +63,8 @@ Die [Messanleitung](../../docs/messanleitung.md) beschreibt die elektrische Reih
 | M1 IN+ | K7 | M2 IN− | M7 |
 | M3 OUT+ | Q7 | M4 OUT− | O7 |
 | M5 5V | H1 | M6 GND | H2 |
-| M7 3V3 | H3 | M8 PC817 Pin 4 | M13 |
+| M7 3V3 | H3 | M8 PC817 Pin 4 | L12 |
 | M9 GPIO4 | H4 | C7 freies R3-Ende | J9 |
-| M10 Braun | R11 | M11 Blau | R9 |
+| M10 Braun | R13 | M11 Blau | R9 |
 
-Messpunkt M7 und Loch M7 sind verschiedene Dinge. Prüfe R1, R2 und R3 vor dem Einlöten einzeln. Für die Durchgangsprüfung liegt PC817 Pin 3 an M12 und Pin 2 an P12. Miss vor dem Anschluss von GPIO4 den Pegel an M13 und J9 gegen H2 mit und ohne Metall. Erst nach bestandener Prüfung A bis C die Versorgung trennen, Spannungsfreiheit prüfen und Draht 12 einsetzen. Danach Stufe D prüfen. Bei abweichenden Werten oder Erwärmung abschalten.
+Messpunkt M7 und Loch M7 sind verschiedene Dinge. Prüfe R1, R2 und R3 vor dem Einlöten einzeln. Für die Durchgangsprüfung liegt PC817 Pin 3 an L11 und Pin 2 an O11. Miss vor dem Anschluss von GPIO4 den Pegel an L12 und J9 gegen H2 mit und ohne Metall. Erst nach bestandener Prüfung A bis C die Versorgung trennen, Spannungsfreiheit prüfen und Draht 12 einsetzen. Danach Stufe D prüfen. Bei abweichenden Werten oder Erwärmung abschalten.

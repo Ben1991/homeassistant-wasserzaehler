@@ -5,15 +5,15 @@ COLS = "ABCDEFGHIJKLMNOPQR"
 WIRES = [
     ("H1", "K7", "5 V", ["H1", "I1", "K7"]),
     ("H2", "M7", "GND", ["H2", "M7"]),
-    ("M7", "M12", "GND", ["M7", "M12"]),
-    ("O7", "R9", "Sensor blau", ["O7", "O6", "R6", "R9"]),
-    ("Q7", "Q8", "12 V", ["Q7", "Q8"]),
-    ("Q8", "R11", "Sensor braun", ["Q8", "Q10", "R11"]),
-    ("Q12", "P13", "PC817 Pin 1", ["Q12", "P13"]),
-    ("R13", "P12", "Sensor schwarz", ["R13", "R14", "O14", "O12", "P12"]),
-    ("H3", "H9", "3,3 V", ["H3", "I3", "I9", "H9"]),
-    ("H13", "J13", "Signal", ["H13", "J13"]),
-    ("J13", "M13", "Signal", ["J13", "M13"]),
+    ("M7", "L11", "GND", ["M7", "L11"]),
+    ("O7", "R9", "Sensor blau", ["O7", "O8", "R8", "R9"]),
+    ("Q7", "R13", "12 V", ["Q7", "Q13", "R13"]),
+    ("R13", "R15", "Sensor braun", ["R13", "R15"]),
+    ("N15", "O12", "PC817 Pin 1", ["N15", "O12"]),
+    ("R11", "O11", "Sensor schwarz", ["R11", "O11"]),
+    ("H3", "H10", "3,3 V", ["H3", "I3", "I10", "H10"]),
+    ("H14", "J13", "Signal", ["H14", "J13"]),
+    ("J13", "L12", "Signal", ["J13", "L12"]),
     ("J9", "H4", "GPIO4 zuletzt", ["J9", "J4", "H4"]),
 ]
 COLORS = ["#d63e49", "#2966a4", "#2966a4", "#2775b8", "#a35824",
@@ -79,18 +79,18 @@ def board(mirror):
     out += [rect(x-9,y-9,u-x+18,v-y+18,"#c9e2d9","#71aa9a",8),
             txt((x+u)/2,(y+v)/2-7,"GTIWUNG",19,"#174d43",700,"middle"),
             txt((x+u)/2,(y+v)/2+16,"isoliert befestigen",13,"#174d43",400,"middle")]
-    out += [body("Q8","Q12","R1"),body("H9","H13","R2"),body("J9","J13","R3")]
-    x,y=coord("M12");u,v=coord("P13")
+    out += [body("N15","R15","R1"),body("H10","H14","R2"),body("J9","J13","R3")]
+    x,y=coord("L11");u,v=coord("O12")
     out += [rect(x-10,y-10,u-x+20,v-y+20,"#203949","#799b9c",5),
             txt((x+u)/2,(y+v)/2+5,"PC817",13,"#ffffff",700,"middle")]
-    pads=["K7","M7","O7","Q7","Q8","Q12","H9","H13","J9","J13",
-          "M12","M13","P12","P13","R9","R11","R13"]
+    pads=["K7","M7","O7","Q7","N15","R15","H10","H14","J9","J13",
+          "L11","L12","O11","O12","R9","R11","R13"]
     for p in pads:
         x,y=coord(p);out += [circ(x,y,7,"#f4be56","#795a2d",1.5),circ(x,y,2.5,"#183349")]
     for j in range(8):
         for c in ["B","H"]:
             x,y=coord(c+str(j+1));out += [circ(x,y,6,"#f4be56"),circ(x,y,2.2,"#183349")]
-    x,y=coord("P13");out.append(circ(x-10,y+10,3,"#ffffff"))
+    x,y=coord("O12");out.append(circ(x-10,y+10,3,"#ffffff"))
     for p,label in [("K7","IN+"),("M7","IN−"),("O7","OUT−"),("Q7","OUT+")]:
         x,y=coord(p);out.append(txt(x-1,y-11,label,11,"#183349",700,"middle"))
     return "".join(out)
@@ -116,14 +116,14 @@ def main():
               f'<path d="M 1260 {y-5} h 32" stroke="{COLORS[i]}" stroke-width="7" stroke-linecap="round"/>',
               txt(1308,y,f"{p} → {q}",18,"#183349",700),
               txt(1460,y,net,15,"#456477")]
-    a += [txt(1220,755,"R1  1,5 kΩ · Q8–Q12",16,"#183349",700),
-          txt(1220,782,"R2  10 kΩ · H9–H13",16,"#183349",700),
+    a += [txt(1220,755,"R1  1,5 kΩ · N15–R15",16,"#183349",700),
+          txt(1220,782,"R2  10 kΩ · H10–H14",16,"#183349",700),
           txt(1220,809,"R3  1 kΩ · J9–J13",16,"#183349",700),
-          txt(1220,837,"PC817 Punkt an P13",16,"#006c63",700),
+          txt(1220,837,"PC817 Punkt an O12",16,"#006c63",700),
           txt(1220,864,"Draht 12 erst nach Pegeltest.",15,"#99441a",700),
           txt(28,918,"USB-C bleibt beim Umdrehen oben. Die Leitungen sind isoliert.",18,"#006c63",700),
-          txt(28,948,"Sensor rechts: R9 blau · R11 braun · R13 schwarz. PC817 Pin 1 an P13.",17,"#183349",600),
-          txt(28,978,"Linien zeigen den Verlauf als Hilfe. Kreuzungen bleiben isoliert. Mehrere Enden bei Bedarf über freie Lötaugen verteilen.",16,"#456477"),
+          txt(28,948,"Sensor rechts: R9 blau · R11 schwarz · R13 braun. PC817 Pin 1 an O12.",17,"#183349",600),
+          txt(28,978,"Getrennte Lötaugen haben Abstand. Die engen Pins von ESP32 und PC817 bleiben Ausnahmen. Kreuzungen isolieren.",16,"#456477"),
           rect(28,997,1664,38,"#fee6c5",r=8),
           txt(43,1022,"Ohne Sicherung. Strom vor Änderungen trennen. 12 V niemals an GPIO. Versorgung und Schutz vor Betrieb prüfen.",17,"#773c1b",700),
           '</g></svg>']
