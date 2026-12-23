@@ -56,7 +56,19 @@ Drehe die Platine seitlich um, wie eine Buchseite. USB-C bleibt oben, A1 liegt j
 | 11 | K15 | K17 | PC817 Pin 4 an R3 |
 | **12** | **H4** | **K21** | **Erst nach den Prüfungen A bis C** |
 
-Isoliere nur die Enden knapp ab. Verzinne Litzen dünn und löte sie an die vorhandenen Anschlüsse. M7, Q7 und K15 nehmen jeweils zwei Drahtenden auf. Erzwinge keinen zweiten Draht im selben Loch. Erwärme Anschluss und Lötauge zusammen und gib etwas Lot an die Kontaktstelle. Halte den Draht ruhig, bis das Lot fest ist. Kürze überstehende Enden und prüfe mit einer Lupe, ob einzelne Litzen oder Lot das nächste Lötauge berühren.
+### Lötpunkte ohne Bauteil verbinden
+
+Für Draht 01 von H1 nach K7 schneidest du ein Stück isolierten Draht passend zu. Entferne an beiden Enden etwa 2 bis 3 mm Isolierung. Bei Jumperkabeln kannst du die Stecker abschneiden. Stecke je ein Ende durch H1 und K7 und verlöte es auf der Unterseite mit dem jeweiligen Lötauge. Dazwischen bleibt die Isolierung am Draht. Bei Kreuzungen müssen sich die blanken Stellen fernbleiben.
+
+Erwärme Draht und Lötauge zusammen und gib etwas Elektroniklot an die Kontaktstelle. Halte den Draht ruhig, bis das Lot fest ist. Kürze überstehende Enden und prüfe mit einer Lupe, ob einzelne Litzen oder Lot das nächste Lötauge berühren. Prüfe bei abgezogenem USB-Kabel den Durchgang zwischen H1 und K7 mit dem Multimeter. Löte die übrigen Verbindungen ebenso.
+
+### Dürfen zwei Drähte in ein Loch?
+
+Zwei dünne Drahtenden können in ein Loch passen, wenn beide ohne Druck hineingehen und sich sauber mit demselben Lötauge verlöten lassen. Bei Litzen müssen alle Einzeldrähte in der Lötstelle bleiben. Für diesen Aufbau ist **ein Draht oder Bauteilbein pro Loch** die bessere Wahl. Stopfe keine zwei Drähte hinein. An einem belegten Loch kannst du den Draht auf der Lötseite an das vorhandene Lötauge anlöten, sofern dort genug Platz bleibt und die Verbindung mechanisch gesichert ist.
+
+M7, Q7 und K15 sind im Plan gemeinsame Lötpunkte. An K15 steckt bereits ein Bein des PC817. Wenn die Drahtenden dort zu eng werden, nutze ein freies Nachbarloch und verbinde dessen Lötauge mit einem kurzen isolierten Draht mit dem vorgesehenen Punkt. Beispielsweise kannst du bei M7 das freie Loch L7, bei Q7 das Loch P7 und bei K15 das Loch J15 nutzen. Die zusätzlichen Drahtbrücken sind im Bild nicht eingezeichnet. Prüfe, dass die Hilfslöcher frei sind und ausschließlich mit dem jeweils vorgesehenen Punkt verbunden sind. Die übrigen Lötaugen sind auf Lochraster einzeln und haben untereinander keine Verbindung.
+
+Arbeite immer bei abgezogener Versorgung. Prüfe nach dem Löten den Durchgang jeder Verbindung und ob benachbarte, getrennt geplante Lötaugen frei von Lötbrücken sind.
 
 ## 4. Messen und erst danach GPIO4 verbinden
 
