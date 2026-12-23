@@ -95,7 +95,46 @@ def board(mirror):
         x,y=coord(p);out.append(txt(x-1,y-11,label,11,"#183349",700,"middle"))
     return "".join(out)
 
+def pruefen():
+    # Die festen Pinabstände von ESP32 und PC817 sind Ausnahmen.
+    gruppen = [
+        [f"{c}{n}" for c in ("B","H") for n in range(1,9)],
+        ["L11","L12","O11","O12"],
+        ["K7","M7","O7","Q7"],
+        ["N15","R15"], ["H10","H14"], ["J9","J13"],
+        ["R9","R11","R13"],
+    ]
+    def abstand(a,b):
+        return max(abs(COLS.index(a[0])-COLS.index(b[0])),
+                   abs(int(a[1:])-int(b[1:])))
+    for i, gruppe in enumerate(gruppen):
+        for j in range(i,len(gruppen)):
+            if i == j and i in (0,1):
+                continue
+            for a in gruppe:
+                for b in gruppen[j]:
+                    if (i != j or a != b) and abstand(a,b) < 2:
+                        raise ValueError(f"Zu nah: {a} und {b}")
+    netze = [
+        ["H1","K7"], ["H2","M7","L11"], ["O7","R9"],
+        ["Q7","R13","R15"], ["N15","O12"], ["R11","O11"],
+        ["H3","H10"], ["H14","J13","L12"], ["J9","H4"],
+    ]
+    zuordnung = {p:i for i,netz in enumerate(netze) for p in netz}
+    for a,b,_,_ in WIRES:
+        if zuordnung.get(a) is None or zuordnung.get(a) != zuordnung.get(b):
+            raise ValueError(f"Falsche Verbindung: {a} und {b}")
+    for netz in netze:
+        erreicht = {netz[0]}
+        for _ in WIRES:
+            for a,b,_,_ in WIRES:
+                if a in erreicht or b in erreicht:
+                    erreicht.update((a,b))
+        if not set(netz) <= erreicht:
+            raise ValueError(f"Verbindung fehlt: {netz}")
+
 def main():
+    pruefen()
     a=['<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1050" viewBox="0 0 1720 1050" role="img">',
        '<title>WZ57 Revision B, Lötplan für Lochraster</title>',
        '<g font-family="Arial, Helvetica, sans-serif">',rect(0,0,1720,1050,"#f2f6f7"),
