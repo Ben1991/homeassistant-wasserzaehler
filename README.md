@@ -92,6 +92,10 @@ Für den Aufbau auf der **5 × 7 cm großen Universalplatine** nimmst du die gle
 
 Der PC817 ist gegenüber dem Anschlussplan um 180° gedreht. Sein Punkt liegt auf der Platine **unten rechts an N15**. Lass Draht 12 zu GPIO4 bis nach dem Signaltest weg. Auf der alternativ gefertigten Platine bleibt stattdessen das zweite Bein von R3 frei. Beide Entwürfe haben keine eigene Sicherung.
 
+### Wie löte ich die Drähte auf die Lochrasterplatine?
+
+Die farbigen Linien im Lötplan stehen für isolierte Drähte. Für H1 nach K7 lötest du beispielsweise je ein Drahtende an jedes der beiden Lötaugen. An gemeinsamen Punkten wie M7, Q7 und K15 kann es eng werden. Zwei Drahtenden dürfen nur gemeinsam ins Loch, wenn sie ohne Druck passen und sauber verlötet werden können. Am besten nutzt du ein freies Nachbarloch mit einer kurzen Drahtbrücke zum vorgesehenen Lötpunkt. Die [Lötanleitung](hardware/wz57/README.md#lötpunkte-ohne-bauteil-verbinden) zeigt passende Beispiele. Ziehe vor dem Löten USB-C ab.
+
 ### Darf der Wandler an den 5V-Pin?
 
 Prüfe **vor dem Einschalten** die [Stromversorgung und den Kurzschlussschutz](docs/hardware-pruefung.md#stromversorgung-und-kurzschlussschutz). Die 2 A auf dem Netzteil sagen nichts darüber aus, wie viel Strom über dein Board fließen darf. Bei einem Kurzschluss zwischen Braun und Blau hilft keiner der Widerstände. Solange die Belastbarkeit des 5V-Pins, die Absicherung der Zuleitung oder der Kurzschlussschutz des Wandlerausgangs unklar sind, **betreibe den Wandler nicht über das Board**. Überbrücke zum Testen niemals Plus und Minus.
