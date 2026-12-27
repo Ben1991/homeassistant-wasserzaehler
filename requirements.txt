@@ -1,2 +1,2 @@
 # ESPHome version used by CI. Update via reviewed Dependabot PRs.
-esphome==2026.12.1
+esphome==2026.12.2
