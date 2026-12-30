@@ -8,7 +8,7 @@ In diesem Ordner liegen drei Lochrasterpläne für dieselbe Schaltung. Wähle di
 | B | 5 × 7 cm, 18 × 24 einzelne Lötaugen | Kürzere Drahtwege, Abstand zwischen getrennten Lötpunkten | [Revision B](Revision-B.md) |
 | C | 4 × 6 cm, 14 × 20 einzelne Lötaugen | Mindestens ein freies Loch zwischen unterschiedlichen Lötpunkten; Wandler separat befestigt | [Revision C](Revision-C-4x6.md) |
 
-Alle Varianten benötigen einzeln isolierte, durchkontaktierte Lötaugen im 2,54-mm-Raster. Die Pläne wurden rechnerisch geprüft, aber nicht an realen Platinen aufgebaut oder unter Spannung getestet. Bauteile und Versorgung daher vor dem Einschalten entsprechend der [Hardwareprüfung](../../docs/hardware-pruefung.md) prüfen.
+Alle Varianten benötigen einzeln isolierte, durchkontaktierte Lötaugen im 2,54-mm-Raster. Revision C wurde auf einer realen Platine aufgebaut und am Wasserzähler erfolgreich getestet. Revision A und B sind nicht als praktisch getestet dokumentiert. Das Testergebnis gilt für den konkreten Revision-C-Aufbau und die verwendeten Komponenten. Prüfe Bauteile und Versorgung vor dem Einschalten entsprechend der [Hardwareprüfung](../../docs/hardware-pruefung.md).
 
 [Revision C mit Sensor und externem Wandler ansehen](WZ57-RevC-4x6.svg)
 ## Revision A auf einer 5 × 7 cm großen Platine
