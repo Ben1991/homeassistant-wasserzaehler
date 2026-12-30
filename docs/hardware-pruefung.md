@@ -1,6 +1,6 @@
 # Hardwareprüfung – PC817-Schaltung
 
-**Status: Datenblatt- und Schaltungsreview, kein bestandener Hardwaretest.** Die frühere Testverdrahtung führte möglicherweise 12 V auf GPIO4; ein stark erhitztes Board nicht weiterverwenden. Die Ursache ist ohne Messung nicht abschließend belegt. Die neue Schaltung muss mit den konkreten Teilen geprüft werden.
+**Status: Revision C wurde aufgebaut und am Wasserzähler erfolgreich getestet.** Das bestätigt den Funktionstest des konkreten Aufbaus. Es ersetzt nicht die Prüfung der Strombelastbarkeit, des Kurzschlussschutzes und der tatsächlichen Bauteilvarianten bei einem eigenen Aufbau. Die frühere Testverdrahtung führte möglicherweise 12 V auf GPIO4; ein stark erhitztes Board nicht weiterverwenden. Die Ursache ist ohne Messung nicht abschließend belegt.
 
 Beim [Lochrasteraufbau und der KiCad-Platine](../hardware/wz57/README.md) versorgt der 5V-Pin den Wandler. Auf beiden Trägerplatinen fehlt eine eigene Sicherung. Die Prüfung der Strompfade gilt für beide Varianten. Prüfe beim Aufbau zusätzlich die Einbaurichtung des PC817. Der Punkt sitzt von oben gesehen unten rechts auf N15.
 
