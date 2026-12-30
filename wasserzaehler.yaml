@@ -564,6 +564,7 @@ sensor:
     accuracy_decimals: 1
     device_class: duration
     state_class: measurement
+    entity_category: diagnostic
     update_interval: never
 
   - platform: template
