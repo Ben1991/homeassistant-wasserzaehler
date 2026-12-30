@@ -32,7 +32,7 @@ Die Tabelle dokumentiert alle von der ESPHome-Konfiguration veröffentlichten En
 | Wasser Abschlag ausgeschöpft | sensor | % | – | – | – |
 | Wasser erkannte Impulse | sensor | Impulse | – | total_increasing | diagnostic |
 | Wasser ohne gültige Uhrzeit erfasst | sensor | m³ | water | total_increasing | diagnostic |
-| Dauer des laufenden Wasserverbrauchs | sensor | min | duration | measurement | – |
+| Dauer des laufenden Wasserverbrauchs | sensor | min | duration | measurement | diagnostic |
 | Wasser Impulswert | sensor | L/Impuls | – | – | diagnostic |
 | Wasser Tagesdurchschnitt 7 Tage | sensor | m³/d | – | – | – |
 | Wasser Tagesdurchschnitt 30 Tage | sensor | m³/d | – | – | – |
@@ -160,7 +160,7 @@ Die folgenden Hinweise ergänzen die technische Typ-/Metadaten-Tabelle oben. Ein
 | Wasser Abschlag ausgeschöpft | Prozentualer Anteil des monatlichen Abschlags, der durch geschätzte Kosten verbraucht ist. |
 | Wasser erkannte Impulse | Kumulativer Diagnosezähler für vom Sensor erkannte Schaltimpulse. Nützlich zum Testen der Sensorposition. |
 | Wasser ohne gültige Uhrzeit erfasst | Kumulierte Menge, die bei fehlender Zeit nicht einem Tag/Monat/Jahr zugeordnet werden konnte. Sie bleibt im absoluten Zählerstand enthalten. |
-| Dauer des laufenden Wasserverbrauchs | Zeitspanne des aktuellen Verbrauchsereignisses. Die konfigurierbare maximale Impulspause entscheidet, ob ein Ereignis fortbesteht. |
+| Dauer des laufenden Wasserverbrauchs | Diagnosesensor für die Zeitspanne des aktuellen Verbrauchsereignisses. Die konfigurierbare maximale Impulspause entscheidet, ob ein Ereignis fortbesteht. |
 | Wasser Impulswert | Eingestellte Liter je Impuls, derzeit als Firmware-Konstante. Mit realem Zählerstand validieren, Änderungen erfordern eine Datenmigration. |
 | Wasser Tagesdurchschnitt 7 Tage | Mittelwert über erfasste Tage der letzten sieben Kalendertage. „Wasser erfasste Tage 7 Tage“ zeigt die Zahl der verwendeten Tage. |
 | Wasser Tagesdurchschnitt 30 Tage | Mittelwert im 30-Tage-Fenster. Stichprobengröße steht in „Wasser erfasste Tage 30 Tage“. |
